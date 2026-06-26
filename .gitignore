@@ -1,0 +1,12 @@
+# Secrets — never commit
+.env
+*.env
+!.env.example
+
+# Local tooling caches / tokens (gstack runtime junk)
+.gstack/
+
+# OS / editor clutter
+.DS_Store
+.idea/
+.vscode/
