@@ -1,0 +1,9 @@
+data/
+scripts/
+plans/
+memory/
+*.py
+__pycache__/
+node_modules/
+.git/
+README.md

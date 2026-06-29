@@ -1,9 +1,10 @@
 # Meal Planner
 
 Personal lunch planner. Picks lunches from a menu, balances ~1/3 of daily nutrition,
-diffs against the pantry, and fills Frisco / Kuchnie Świata carts (semi-automated,
-user approves before checkout). Local-first: plain JSON + a lightweight web app +
-Claude Code CLI operating on the same files.
+diffs against the pantry, and produces a shopping list of product **names + quantities**
+(not fixed product IDs). A separate cart-fill step chooses the concrete products in
+Frisco / Kuchnie Świata (semi-automated, you approve before checkout). Local-first:
+plain JSON + a lightweight web app + Claude Code CLI operating on the same files.
 
 ## Data model
 
@@ -55,11 +56,16 @@ python3 scripts/build_site_data.py
 ```
 
 ## Pantry (spiżarnia)
-Tracks what you have at home. Stored in `data/pantry.json`. Two roles:
-- **Trwałe** (long-life lunch staples) — qty on hand; the planner computes shortfalls.
-- **Śniadaniowo-kolacyjne** (breakfast/dinner items) — `min`/`docelowy` thresholds; when
-  qty < min they appear under **Do kupienia** and get folded into the weekly cart.
-Fresh lunch ingredients are not kept permanently — they're added at cart-fill time.
+Tracks what you have at home. Stored in `data/pantry.json`. Two kinds of items:
+- **Śniadaniowo-kolacyjne** (breakfast/dinner set) — each has a target `cel`. These are the
+  ONLY items that auto-top-up: the planner buys enough to reach `cel`. This set is reserved
+  for breakfast/dinner, so it's **counted double** — the weekly list buys the `cel` top-up
+  PLUS whatever a lunch dish needs of the same item (e.g. eggs), without drawing down the
+  breakfast stock.
+- **Everything else** (lunch ingredients, durable sauces/oils/spices) — added only AFTER you
+  fill the cart, via the `/record-cart` skill, with **no `cel`** (they don't auto-replenish;
+  they're bought again only when a plan needs them and the pantry is short). Consumption is
+  tracked (cooking deducts them) so future plans know what's already on hand.
 
 **The pantry page needs the local server** (it reads/writes `data/pantry.json`):
 ```
@@ -70,13 +76,35 @@ python3 scripts/serve.py     # then open http://localhost:8000/
 - The menu page still also works by double-clicking `site/index.html` (file://).
 - Re-seed an empty pantry: `python3 scripts/seed_pantry.py` (`--force` to overwrite).
 
+## Hosting on Vercel (menu + pantry + plan for you & your brother)
+The site is deployable to Vercel. Static pages from `site/`, data in **Vercel KV** via
+serverless functions in `api/` (`pantry`, `plan`, `cook`), protected by a shared password.
+Plan generation + cart filling stay in local Claude, which syncs with the host.
+
+Deploy (one-time):
+1. `npx vercel login`
+2. From the project: `npx vercel link` then `npx vercel` (creates the project).
+3. In the Vercel dashboard → your project → **Storage → Create → KV (Upstash Redis) → Connect**
+   (auto-sets `KV_REST_API_URL` / `KV_REST_API_TOKEN`).
+4. Set env var **`APP_PASSWORD`** (shared password) — `npx vercel env add APP_PASSWORD` or in the dashboard.
+5. `npx vercel --prod` → you get a URL.
+6. Regenerate bundled data after menu changes: `python3 scripts/build_api_data.py`.
+
+Use locally with the host as the single source of truth:
+```
+export MEALPLANNER_API="https://<your>.vercel.app"
+export MEALPLANNER_KEY="<APP_PASSWORD>"
+python3 scripts/plan.py        # reads the hosted pantry, pushes the plan to the host
+```
+The hosted Plan page is view-only + "zrobione" (deducts the shared pantry); swapping/generating is local.
+
 ## Build status (2026-06-25)
 - [x] Architecture, schema, Frisco + Kuchnie Świata price-scraping pipelines (via gstack `browse`)
 - [x] All 61 dishes complete, priced & validated; 90-ingredient catalog; Polish recipes; photos
 - [x] Menu viewer site (`site/index.html`) with nav bar
 - [x] Pantry tracker (`site/pantry.html` + `scripts/serve.py`, `data/pantry.json`)
-- [x] Weekly planner (`scripts/plan.py`, `site/plan.html`) — picks 3, diffs pantry, checks Frisco availability
-- [ ] Cart filling (semi-auto add to Frisco/KŚ carts from the plan, you approve)
+- [x] Weekly planner (`scripts/plan.py`, `site/plan.html`) — picks 3, diffs pantry, emits a name+quantity shopping list
+- [x] Cart filling + pantry recording as separate skills (`/fill-cart`, `/record-cart`)
 
 ## Weekly planner
 Generate a 6-day plan (3 dishes × 2 portions), nutrition-optimised and complete:
@@ -87,9 +115,11 @@ python3 scripts/plan.py --include bo-kho,pad-thai   # force dishes
 ```
 - Targets ~1000 kcal & ≥50 g protein per lunch; prefers variety (cuisines, proteins)
   and includes a fish/seafood/tofu dish for micronutrient variety when nutritionally viable.
-- Builds a full shopping list: lunch ingredients minus what's in the pantry (whole packs),
-  plus breakfast/dinner restock (everyday items below their `cel`), grouped by shop with costs.
-- Verifies Frisco availability so the cart is fillable.
+- Builds the shopping list as **names + quantities** (not product IDs): lunch ingredients
+  minus what the pantry already has (excluding the breakfast set — see Pantry), plus
+  breakfast/dinner restock to each item's `cel`, grouped by shop. Pack count + price are
+  **estimates only** (from the catalog); the concrete product is chosen later by `/fill-cart`.
+- Availability is confirmed during cart-fill, not at plan time.
 - Writes `data/plan.json` (+ history in `data/plans/`). View it at
   **http://localhost:8000/plan.html** (Plan tab).
 
@@ -100,7 +130,20 @@ On the Plan page you can:
   (open-pack model: a pack only drops when fully used; pantry shows "napoczęte −X%"). Undo refunds.
 
 Interactive planning (in chat): ask me to "ułóż plan" — I propose 3 dishes and ask which to
-swap (multiple choice), auto-pick replacements, and loop until you accept, then move to cart filling.
+swap (multiple choice), auto-pick replacements, and loop until you accept, then run `/fill-cart`.
+
+## Cart filling & recording (two separate skills)
+The plan only lists **what** to buy. Turning that into a cart, and later into pantry stock,
+are two independent, user-triggered steps — they never run back-to-back automatically.
+
+- **`/fill-cart`** — reads `data/plan.json`, searches Frisco / KŚ **by product name**, and
+  chooses the concrete product itself (reasonable/cheaper option; big packs fine for trwałe;
+  pack must cover the needed quantity). Adds **only** items on the list, stops before checkout,
+  never pays, never touches the pantry. (This is what controls cost now — the catalog no longer
+  pins a product into the cart.)
+- **`/record-cart`** — run only when you decide. Reads the real cart and writes bought items
+  into the pantry as **no-`cel`** tracked items (so they don't auto-replenish; future plans
+  subtract what's on hand). Breakfast-set items already in the pantry get their qty bumped.
 
 ## Scraping notes
 Frisco prices read without login/postcode. Product tiles: `.product-box-layout`;

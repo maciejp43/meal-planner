@@ -12,9 +12,24 @@ Usage:
 Nutrition target (lunch ~= 1/3 of day, lean bulk): ~1000 kcal & >=50 g protein.
 """
 import json, os, math, argparse, datetime, itertools, random
+import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def load(p): return json.load(open(os.path.join(ROOT, p), encoding="utf-8"))
+
+# Remote mode: when MEALPLANNER_API is set, read the shared pantry from the hosted
+# site and push generated plans there (single source of truth across you + browser).
+API = os.environ.get("MEALPLANNER_API", "").rstrip("/")
+KEY = os.environ.get("MEALPLANNER_KEY", "")
+def _remote(method, path, body=None):
+    req = urllib.request.Request(API + path, method=method)
+    req.add_header("Content-Type", "application/json")
+    if KEY: req.add_header("x-mp-key", KEY)
+    data = json.dumps(body).encode() if body is not None else None
+    with urllib.request.urlopen(req, data, timeout=30) as r:
+        return json.loads(r.read().decode())
+def load_pantry():
+    return _remote("GET", "/api/pantry") if API else load("data/pantry.json")
 
 KCAL_TARGET = 1000          # per lunch
 PROTEIN_TARGET = 50         # g per lunch
@@ -114,30 +129,35 @@ def build(menu, ing, pantry, dishes):
     for d in dishes:
         for it in d["ingredients"]:
             needs[it["ref"]] = needs.get(it["ref"], 0) + it["qty"]
-    # --- what the pantry already has (qty is packs; convert to base amount) ---
+    # --- what the pantry already has, to subtract from LUNCH needs (qty is packs).
+    #     Skip the breakfast/dinner set: its stock is reserved for breakfast/dinner,
+    #     so lunches always buy their full need ON TOP of topping that set up to its
+    #     cel (the breakfast set is counted double on purpose: cel + plan need). ---
     have = {}
     for it in pantry["items"]:
+        if it.get("typ") == "śniadaniowo-kolacyjne":
+            continue
         ref = it.get("ref")
         if ref and ref in cat:
             have[ref] = have.get(ref, 0) + it["qty"] * cat[ref]["pack_size"]
-    # --- buy list for lunch ingredients (fresh = have 0 -> buy all; staples = shortfall) ---
+    # --- buy list for lunch ingredients: NAMES + QUANTITY only. The cart-fill skill
+    #     picks the concrete product (no pid/brand pinned here). Fresh = have 0 -> buy
+    #     all; staples = shortfall. Pack count + price are ESTIMATES from the catalog,
+    #     used only for the weekly total — not an instruction on what to buy. ---
     buy = []
     for ref, need in needs.items():
         c = cat[ref]
         h = have.get(ref, 0)
         short = max(0, need - h)
-        packs = math.ceil(short / c["pack_size"]) if short > 1e-9 else 0
-        line = {
+        if short <= 1e-9:
+            continue
+        est_packs = math.ceil(short / c["pack_size"])
+        buy.append({
             "ref": ref, "nazwa": c["name_pl"], "kategoria": c["category"],
-            "need": round(need, 2), "have": round(h, 2), "unit": c["unit"],
-            "pack_size": c["pack_size"], "packs": packs,
-            "pack_price_pln": c["pack_price_pln"], "line_pln": round(packs * c["pack_price_pln"], 2),
-            "shop": c["shop"], "produkt": c["product"], "brand": c["brand"],
-            "pid": c.get("pid"), "ks_id": c.get("ks_id"), "url": c.get("url"),
-            "source": "obiad",
-        }
-        if packs > 0:
-            buy.append(line)
+            "need": round(need, 2), "have": round(h, 2), "to_buy": round(short, 2),
+            "unit": c["unit"], "shop": c["shop"], "source": "obiad",
+            "est_pln": round(est_packs * c["pack_price_pln"], 2),  # estimate only
+        })
     # --- breakfast/dinner restock (only everyday items below target) ---
     for it in pantry["items"]:
         if it.get("typ") == "śniadaniowo-kolacyjne" and it.get("cel") is not None and it["qty"] < it["cel"]:
@@ -148,14 +168,8 @@ def build(menu, ing, pantry, dishes):
                 "ref": ref, "nazwa": it["nazwa"], "kategoria": it["kategoria"],
                 "opakowanie": it.get("opakowanie"),
                 "packs": need_packs,
-                "pack_price_pln": c["pack_price_pln"] if c else None,
-                "line_pln": round(need_packs * c["pack_price_pln"], 2) if c else None,
                 "shop": (c["shop"] if c else (it.get("sklep") or "ręcznie")),
-                "produkt": c["product"] if c else it["nazwa"],
-                "brand": c["brand"] if c else None,
-                "pid": (c.get("pid") if c else it.get("produkt_sklep")),
-                "ks_id": c.get("ks_id") if c else None,
-                "url": c.get("url") if c else None,
+                "est_pln": round(need_packs * c["pack_price_pln"], 2) if c else None,
                 "source": "śniadania/kolacje",
             })
     # --- group by shop ---
@@ -170,7 +184,7 @@ def build(menu, ing, pantry, dishes):
     missing = [r for r in needs if r not in cat]
     uncovered = [r for r in needs if needs[r] > have.get(r, 0) and r not in {b["ref"] for b in buy if b.get("ref")}]
 
-    total = round(sum((b.get("line_pln") or 0) for b in buy), 2)
+    total = round(sum((b.get("est_pln") or 0) for b in buy), 2)
     plan = {
         "created": datetime.date.today().isoformat(),
         "days": 6, "portions": 6,
@@ -220,18 +234,23 @@ def report(plan):
           f"-> kcal {'OK' if nu['kcal_ok'] else 'UWAGA'}, białko {'OK' if nu['protein_ok'] else 'UWAGA'}")
     print(f"    różnorodność: kuchnie {nu['cuisines']}, białka {nu['proteins']}, "
           f"mikro-różnorodność (ryba/owoce morza/tofu): {'tak' if nu['has_micro_variety'] else 'NIE'}")
-    print(f"\n  Lista zakupów ({plan['totals']['items_to_buy']} pozycji, ~{plan['totals']['shopping_pln']:.2f} zł):")
+    print(f"\n  Lista zakupów ({plan['totals']['items_to_buy']} pozycji, ~{plan['totals']['shopping_pln']:.2f} zł szac.):")
     for shop, items in plan["shopping"].items():
         if not items: continue
         print(f"   [{shop}]")
         for b in items:
-            price = f"{b['line_pln']:.2f} zł" if b.get("line_pln") is not None else "—"
-            cap = b.get("opakowanie") or (f"{b['pack_size']} {b['unit']}" if b.get("pack_size") else "")
-            print(f"      {b['packs']:>2}× {b['nazwa']} ({cap})  {price}  [{b['source']}]")
+            price = f"~{b['est_pln']:.2f} zł" if b.get("est_pln") is not None else "—"
+            if b.get("to_buy") is not None:        # lunch ingredient: show quantity needed
+                qty = f"{b['to_buy']:g} {b['unit']}"
+            else:                                   # breakfast/dinner: show pack count
+                qty = f"{b['packs']}× {b.get('opakowanie') or ''}".strip()
+            print(f"      {qty:>14}  {b['nazwa']}  {price}  [{b['source']}]")
     c = plan["completeness"]
     print(f"\n  Kompletność: {'OK — wszystkie składniki pokryte' if c['ok'] else 'PROBLEM: '+str(c)}")
 
 def save_plan(plan):
+    if API:
+        _remote("POST", "/api/plan", plan)   # push to the hosted site
     json.dump(plan, open(os.path.join(ROOT, "data", "plan.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=2)
     hist_dir = os.path.join(ROOT, "data", "plans"); os.makedirs(hist_dir, exist_ok=True)
@@ -240,7 +259,7 @@ def save_plan(plan):
 
 def make_plan(dish_ids):
     """Rebuild the plan for an explicit, ordered list of dish ids (used by the swap UI)."""
-    menu = load("data/menu.json"); ing = load("data/ingredients.json"); pantry = load("data/pantry.json")
+    menu = load("data/menu.json"); ing = load("data/ingredients.json"); pantry = load_pantry()
     by_id = {d["id"]: d for d in menu["dishes"]}
     dishes = [by_id[i] for i in dish_ids if i in by_id]
     if len(dishes) != 3:
@@ -252,7 +271,7 @@ def make_plan(dish_ids):
 def plan_with(keep_ids=(), avoid_ids=()):
     """Rebuild a plan keeping `keep_ids`, auto-picking the rest (best by score),
     avoiding `avoid_ids` (e.g. dishes you already rejected). Used by the interactive swap loop."""
-    menu = load("data/menu.json"); ing = load("data/ingredients.json"); pantry = load("data/pantry.json")
+    menu = load("data/menu.json"); ing = load("data/ingredients.json"); pantry = load_pantry()
     by_id = {d["id"]: d for d in menu["dishes"] if d.get("status") == "complete"}
     forced = [by_id[i] for i in keep_ids if i in by_id]
     recent = recent_dish_ids()
@@ -327,7 +346,7 @@ def cook_dish(dish_id, undo=False):
 
 if __name__ == "__main__":
     args = parse_args()
-    menu = load("data/menu.json"); ing = load("data/ingredients.json"); pantry = load("data/pantry.json")
+    menu = load("data/menu.json"); ing = load("data/ingredients.json"); pantry = load_pantry()
     dishes = pick_dishes(menu, args)
     plan = build(menu, ing, pantry, dishes)
     save_plan(plan)

@@ -6,6 +6,10 @@
 # Local tooling caches / tokens (gstack runtime junk)
 .gstack/
 
+# Python caches
+__pycache__/
+*.pyc
+
 # OS / editor clutter
 .DS_Store
 .idea/

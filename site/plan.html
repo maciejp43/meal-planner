@@ -95,6 +95,7 @@
 <script src="data.js"></script>
 <script src="measures.js"></script>
 <script src="dish-modal.js"></script>
+<script src="api.js"></script>
 <script>
 let PLAN=null, swapSlot=null;
 const FLAGS={vietnam:"🇻🇳",thailand:"🇹🇭",china:"🇨🇳",korea:"🇰🇷",japan:"🇯🇵"};
@@ -103,7 +104,7 @@ function fmt(n){return (n==null)?"—":Number(n).toLocaleString('pl-PL',{minimum
 
 async function load(){
   let p;
-  try{const r=await fetch('/api/plan',{cache:"no-store"});if(!r.ok)throw 0;p=await r.json();}
+  try{const r=await mpFetch('/api/plan',{cache:"no-store"});if(!r.ok)throw 0;p=await r.json();}
   catch(e){
     document.getElementById('main').innerHTML=`<div class="banner warn">Brak planu. Wygeneruj go: <code>python3 scripts/plan.py</code>, potem odśwież.</div>`;
     return;
@@ -143,7 +144,7 @@ function render(p){
       <span class="bd">${d.rating?("⭐ "+d.rating):"N/A"}</span></div>
       <div class="actions">
         <button class="cook ${d.cooked?'done':''}" onclick="event.stopPropagation();toggleCook('${d.id}',${d.cooked?1:0})">${d.cooked?'✓ Zrobione (cofnij)':'Zaznacz: zrobione'}</button>
-        <button class="swap" onclick="event.stopPropagation();openSwap(${i})">⇄ Wymień</button>
+        ${window.MP_LOCAL?`<button class="swap" onclick="event.stopPropagation();openSwap(${i})">⇄ Wymień</button>`:''}
       </div></div></div>`;
   });
   h+=`</div>`;
@@ -154,22 +155,24 @@ function render(p){
     const items=(p.shopping[shop]||[]); if(!items.length)return;
     let sub=0;
     const rows=items.map(b=>{
-      sub+=b.line_pln||0;
-      const cap=b.opakowanie||((b.pack_size!=null)?`${b.pack_size} ${b.unit}`:"");
+      sub+=b.est_pln||0;
+      // lunch ingredient -> quantity needed; breakfast/dinner -> pack count
+      const qty=(b.to_buy!=null)?`${(+b.to_buy).toLocaleString("pl")} ${b.unit}`:`${b.packs}×`;
+      const cap=b.opakowanie||"";
       const av=b.available===true?`<span class="av y">✓ dostępne</span>`:(b.available===false?`<span class="av n">✗ brak</span>`:`<span class="av u">—</span>`);
-      const q=encodeURIComponent(b.produkt||b.nazwa);
+      const q=encodeURIComponent(b.nazwa);
       const link=shop==="frisco"?`https://www.frisco.pl/q,${q}/stn,searchResults`:(shop==="kuchnie_swiata"?`https://sklep.kuchnieswiata.com.pl/search.php?text=${q}`:null);
       const name=link?`<a href="${link}" target="_blank" rel="noopener" style="color:var(--acc)">${b.nazwa}</a>`:b.nazwa;
-      return `<tr><td class="r">${b.packs}×</td><td>${name}${cap?` <span style="color:var(--mut)">(${cap})</span>`:""}</td>
-        <td><span class="src">${b.source}</span></td><td>${av}</td><td class="r">${fmt(b.line_pln)} zł</td></tr>`;
+      return `<tr><td class="r">${qty}</td><td>${name}${cap?` <span style="color:var(--mut)">(${cap})</span>`:""}</td>
+        <td><span class="src">${b.source}</span></td><td>${av}</td><td class="r">${b.est_pln!=null?"~"+fmt(b.est_pln)+" zł":"—"}</td></tr>`;
     }).join("");
     grand+=sub;
-    h+=`<div class="shop"><div class="head"><span>${SHOPNAME[shop]||shop}</span><span>${fmt(sub)} zł</span></div>
-      <table><thead><tr><th class="r">Ilość</th><th>Produkt</th><th>Cel</th><th>Dostępność</th><th class="r">Koszt</th></tr></thead>
+    h+=`<div class="shop"><div class="head"><span>${SHOPNAME[shop]||shop}</span><span>~${fmt(sub)} zł</span></div>
+      <table><thead><tr><th class="r">Ilość</th><th>Produkt</th><th>Cel</th><th>Dostępność</th><th class="r">Szac.</th></tr></thead>
       <tbody>${rows}</tbody></table></div>`;
   });
-  h+=`<div class="grand"><span>Razem zakupy: <b>${fmt(p.totals.shopping_pln)} zł</b></span></div>
-    <div class="note">Składniki trwałe, które masz już w spiżarni, są odjęte. Produkty śniadaniowo-kolacyjne poniżej celu dołączone automatycznie. Generowanie nowego planu: <code>python3 scripts/plan.py</code> (─reroll N dla innej propozycji).</div>`;
+  h+=`<div class="grand"><span>Razem zakupy (szac.): <b>~${fmt(p.totals.shopping_pln)} zł</b></span></div>
+    <div class="note">Lista to <b>nazwy + ilości</b> — konkretny produkt dobiera krok wypełniania koszyka. Cena jest szacunkowa. Składniki, które masz już w spiżarni, są odjęte; produkty śniadaniowo-kolacyjne poniżej celu dołączone automatycznie. Nowy plan: <code>python3 scripts/plan.py</code> (--reroll N dla innej propozycji).</div>`;
   m.innerHTML=h;
 }
 
@@ -177,7 +180,7 @@ function toast(msg){let t=document.getElementById('toast');if(!t){t=document.cre
   t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600);}
 async function toggleCook(id,isCooked){
   try{
-    const r=await fetch('/api/cook',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({dish_id:id,undo:!!isCooked})});
+    const r=await mpFetch('/api/cook',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({dish_id:id,undo:!!isCooked})});
     const j=await r.json();
     if(j.ok){render(j.plan); toast(isCooked?'Cofnięto — składniki zwrócone do spiżarni':'Zrobione ✓ — odjęto składniki ze spiżarni');}
     else alert('Błąd: '+(j.error||''));
@@ -212,7 +215,7 @@ function renderSwapList(){
 async function doSwap(newId){
   const ids=PLAN.dishes.map(d=>d.id); ids[swapSlot]=newId;
   try{
-    const r=await fetch('/api/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({dish_ids:ids})});
+    const r=await mpFetch('/api/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({dish_ids:ids})});
     const j=await r.json();
     if(j.ok){closeSwap();render(j.plan);window.scrollTo(0,0);}
     else alert('Nie udało się wymienić: '+(j.error||''));

@@ -80,6 +80,7 @@
 <main id="main"></main>
 
 <script src="data.js"></script>
+<script src="api.js"></script>
 <script>
 const API="/api/pantry";
 const CAT=(window.MEAL_DATA&&window.MEAL_DATA.ingredients&&window.MEAL_DATA.ingredients.ingredients)||{};
@@ -90,7 +91,7 @@ function setSave(t){$("#save").textContent=t;}
 
 async function load(){
   try{
-    const r=await fetch(API,{cache:"no-store"}); if(!r.ok)throw 0;
+    const r=await mpFetch(API,{cache:"no-store"}); if(!r.ok)throw 0;
     data=await r.json(); if(!data.items)data.items=[];
     render();
   }catch(e){
@@ -104,7 +105,7 @@ function scheduleSave(){
   setSave("zapisywanie…"); clearTimeout(saveTimer);
   saveTimer=setTimeout(async()=>{
     try{
-      const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+      const r=await mpFetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
       const j=await r.json();
       setSave(j.ok?("zapisano ✓ "+(j.updated_at||"").replace("T"," ")):"błąd zapisu");
     }catch(e){setSave("błąd zapisu");}

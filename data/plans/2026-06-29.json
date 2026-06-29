@@ -1,0 +1,484 @@
+{
+  "created": "2026-06-29",
+  "days": 6,
+  "portions": 6,
+  "dishes": [
+    {
+      "id": "thit-kho-tau",
+      "name": "Thịt kho tàu",
+      "name_en": "Caramelised pork belly & eggs",
+      "cuisine": "vietnam",
+      "protein": "pork",
+      "reheat": 3,
+      "prep_time_min": 75,
+      "rating": null,
+      "photo": "img/thit-kho-tau.jpg",
+      "recipe_link": "https://vickypham.com/blog/braised-pork-and-boiled-eggs-in-coconut-juice-thit-kho-tau/",
+      "nutrition_per_portion": {
+        "kcal": 1100,
+        "protein_g": 55,
+        "carbs_g": 65,
+        "fat_g": 60
+      },
+      "price_per_portion_pln": 17.08
+    },
+    {
+      "id": "chicken-katsu",
+      "name": "Chicken katsu",
+      "name_en": "Panko chicken cutlet",
+      "cuisine": "japan",
+      "protein": "chicken",
+      "reheat": 2,
+      "prep_time_min": 35,
+      "rating": null,
+      "photo": "img/chicken-katsu.jpg",
+      "recipe_link": "https://www.justonecookbook.com/chicken-katsu/",
+      "nutrition_per_portion": {
+        "kcal": 900,
+        "protein_g": 50,
+        "carbs_g": 100,
+        "fat_g": 35
+      },
+      "price_per_portion_pln": 9.98
+    },
+    {
+      "id": "pad-thai",
+      "name": "Pad Thai",
+      "name_en": "Pad Thai",
+      "cuisine": "thailand",
+      "protein": "prawn",
+      "reheat": 2,
+      "prep_time_min": 35,
+      "rating": null,
+      "photo": "img/pad-thai.jpg",
+      "recipe_link": "https://hot-thai-kitchen.com/best-pad-thai/",
+      "nutrition_per_portion": {
+        "kcal": 780,
+        "protein_g": 38,
+        "carbs_g": 100,
+        "fat_g": 24
+      },
+      "price_per_portion_pln": 21.21
+    }
+  ],
+  "nutrition": {
+    "per_lunch_avg": {
+      "kcal": 927,
+      "protein_g": 48,
+      "carbs_g": 88,
+      "fat_g": 40
+    },
+    "target": {
+      "kcal": 1000,
+      "protein_g": 50
+    },
+    "protein_ok": true,
+    "kcal_ok": true,
+    "cuisines": [
+      "japan",
+      "thailand",
+      "vietnam"
+    ],
+    "proteins": [
+      "chicken",
+      "pork",
+      "prawn"
+    ],
+    "has_micro_variety": true
+  },
+  "shopping": {
+    "frisco": [
+      {
+        "ref": "pork_belly",
+        "nazwa": "Boczek wieprzowy bez skóry",
+        "kategoria": "meat",
+        "need": 500,
+        "have": 0,
+        "to_buy": 500,
+        "unit": "g",
+        "shop": "frisco",
+        "source": "obiad",
+        "est_pln": 38.49
+      },
+      {
+        "ref": "eggs",
+        "nazwa": "Jaja (M, wolny wybieg)",
+        "kategoria": "dairy",
+        "need": 7,
+        "have": 0,
+        "to_buy": 7,
+        "unit": "szt",
+        "shop": "frisco",
+        "source": "obiad",
+        "est_pln": 12.99
+      },
+      {
+        "ref": "coconut_water",
+        "nazwa": "Woda kokosowa",
+        "kategoria": "asian_pantry",
+        "need": 250,
+        "have": 0,
+        "to_buy": 250,
+        "unit": "ml",
+        "shop": "frisco",
+        "source": "obiad",
+        "est_pln": 7.99
+      },
+      {
+        "ref": "fish_sauce",
+        "nazwa": "Sos rybny",
+        "kategoria": "asian_pantry",
+        "need": 65,
+        "have": 0,
+        "to_buy": 65,
+        "unit": "ml",
+        "shop": "frisco",
+        "source": "obiad",
+        "est_pln": 10.99
+      },
+      {
+        "ref": "sugar",
+        "nazwa": "Cukier biały",
+        "kategoria": "pantry",
+        "need": 50,
+        "have": 0,
+        "to_buy": 50,
+        "unit": "g",
+        "shop": "frisco",
+        "source": "obiad",
+        "est_pln": 2.49
+      },
+      {
+        "ref": "garlic",
+        "nazwa": "Czosnek",
+        "kategoria": "vegetable",
+        "need": 22,
+        "have": 0,
+        "to_buy": 22,
+        "unit": "g",
+        "shop": "frisco",
+        "source": "obiad",
+        "est_pln": 1.29
+      },
+      {
+        "ref": "shallot",
+        "nazwa": "Szalotka",
+        "kategoria": "vegetable",
+        "need": 40,
+        "have": 0,
+        "to_buy": 40,
+        "unit": "g",
+        "shop": "frisco",
+        "source": "obiad",
+        "est_pln": 3.99
+      },
+      {
+        "ref": "black_pepper",
+        "nazwa": "Pieprz czarny mielony",
+        "kategoria": "spice",
+        "need": 2,
+        "have": 0,
+        "to_buy": 2,
+        "unit": "g",
+        "shop": "frisco",
+        "source": "obiad",
+        "est_pln": 2.55
+      },
+      {
+        "ref": "soy_sauce_dark",
+        "nazwa": "Sos sojowy ciemny",
+        "kategoria": "asian_pantry",
+        "need": 10,
+        "have": 0,
+        "to_buy": 10,
+        "unit": "ml",
+        "shop": "frisco",
+        "source": "obiad",
+        "est_pln": 5.75
+      },
+      {
+        "ref": "oil_rapeseed",
+        "nazwa": "Olej rzepakowy",
+        "kategoria": "pantry",
+        "need": 80,
+        "have": 0,
+        "to_buy": 80,
+        "unit": "ml",
+        "shop": "frisco",
+        "source": "obiad",
+        "est_pln": 19.99
+      },
+      {
+        "ref": "jasmine_rice",
+        "nazwa": "Ryż jaśminowy",
+        "kategoria": "pantry",
+        "need": 350,
+        "have": 0,
+        "to_buy": 350,
+        "unit": "g",
+        "shop": "frisco",
+        "source": "obiad",
+        "est_pln": 20.89
+      },
+      {
+        "ref": "chicken_breast",
+        "nazwa": "Filet z piersi kurczaka",
+        "kategoria": "meat",
+        "need": 400,
+        "have": 0,
+        "to_buy": 400,
+        "unit": "g",
+        "shop": "frisco",
+        "source": "obiad",
+        "est_pln": 13.89
+      },
+      {
+        "ref": "panko",
+        "nazwa": "Panierka panko",
+        "kategoria": "pantry",
+        "need": 80,
+        "have": 0,
+        "to_buy": 80,
+        "unit": "g",
+        "shop": "frisco",
+        "source": "obiad",
+        "est_pln": 9.99
+      },
+      {
+        "ref": "flour",
+        "nazwa": "Mąka pszenna",
+        "kategoria": "pantry",
+        "need": 40,
+        "have": 0,
+        "to_buy": 40,
+        "unit": "g",
+        "shop": "frisco",
+        "source": "obiad",
+        "est_pln": 3.99
+      },
+      {
+        "ref": "cabbage",
+        "nazwa": "Kapusta pekińska",
+        "kategoria": "vegetable",
+        "need": 120,
+        "have": 0,
+        "to_buy": 120,
+        "unit": "g",
+        "shop": "frisco",
+        "source": "obiad",
+        "est_pln": 6.49
+      },
+      {
+        "ref": "prawns",
+        "nazwa": "Krewetki surowe",
+        "kategoria": "fish",
+        "need": 200,
+        "have": 0,
+        "to_buy": 200,
+        "unit": "g",
+        "shop": "frisco",
+        "source": "obiad",
+        "est_pln": 26.99
+      },
+      {
+        "ref": "rice_noodle_flat",
+        "nazwa": "Makaron ryżowy szeroki (pho)",
+        "kategoria": "asian_pantry",
+        "need": 200,
+        "have": 0,
+        "to_buy": 200,
+        "unit": "g",
+        "shop": "frisco",
+        "source": "obiad",
+        "est_pln": 6.49
+      },
+      {
+        "ref": "tofu",
+        "nazwa": "Tofu naturalne",
+        "kategoria": "vegetable",
+        "need": 100,
+        "have": 0,
+        "to_buy": 100,
+        "unit": "g",
+        "shop": "frisco",
+        "source": "obiad",
+        "est_pln": 6.29
+      },
+      {
+        "ref": "bean_sprouts",
+        "nazwa": "Kiełki fasoli mung",
+        "kategoria": "vegetable",
+        "need": 100,
+        "have": 0,
+        "to_buy": 100,
+        "unit": "g",
+        "shop": "frisco",
+        "source": "obiad",
+        "est_pln": 4.99
+      },
+      {
+        "ref": "peanuts",
+        "nazwa": "Orzeszki ziemne (niesolone)",
+        "kategoria": "pantry",
+        "need": 30,
+        "have": 0,
+        "to_buy": 30,
+        "unit": "g",
+        "shop": "frisco",
+        "source": "obiad",
+        "est_pln": 9.59
+      },
+      {
+        "ref": "tamarind_paste",
+        "nazwa": "Tamaryndowiec (pasta)",
+        "kategoria": "asian_pantry",
+        "need": 25,
+        "have": 0,
+        "to_buy": 25,
+        "unit": "g",
+        "shop": "frisco",
+        "source": "obiad",
+        "est_pln": 18.99
+      },
+      {
+        "ref": "lime",
+        "nazwa": "Limonka",
+        "kategoria": "fruit",
+        "need": 35,
+        "have": 0,
+        "to_buy": 35,
+        "unit": "g",
+        "shop": "frisco",
+        "source": "obiad",
+        "est_pln": 4.99
+      },
+      {
+        "ref": "spring_onion",
+        "nazwa": "Cebula dymka",
+        "kategoria": "vegetable",
+        "need": 20,
+        "have": 0,
+        "to_buy": 20,
+        "unit": "g",
+        "shop": "frisco",
+        "source": "obiad",
+        "est_pln": 3.09
+      },
+      {
+        "ref": "eggs",
+        "nazwa": "Jajka",
+        "kategoria": "Nabiał i jaja",
+        "opakowanie": "10 szt",
+        "packs": 1,
+        "shop": "frisco",
+        "est_pln": 12.99,
+        "source": "śniadania/kolacje"
+      }
+    ],
+    "kuchnie_swiata": [],
+    "ręcznie": [
+      {
+        "ref": null,
+        "nazwa": "Ser żółty",
+        "kategoria": "Nabiał i jaja",
+        "opakowanie": "300 g",
+        "packs": 2,
+        "shop": "ręcznie",
+        "est_pln": null,
+        "source": "śniadania/kolacje"
+      },
+      {
+        "ref": null,
+        "nazwa": "Szynka / wędlina",
+        "kategoria": "Mięso i wędliny",
+        "opakowanie": "200 g",
+        "packs": 2,
+        "shop": "ręcznie",
+        "est_pln": null,
+        "source": "śniadania/kolacje"
+      },
+      {
+        "ref": null,
+        "nazwa": "Twaróg",
+        "kategoria": "Nabiał i jaja",
+        "opakowanie": "250 g",
+        "packs": 2,
+        "shop": "ręcznie",
+        "est_pln": null,
+        "source": "śniadania/kolacje"
+      },
+      {
+        "ref": null,
+        "nazwa": "Jogurt naturalny",
+        "kategoria": "Nabiał i jaja",
+        "opakowanie": "150 g",
+        "packs": 6,
+        "shop": "ręcznie",
+        "est_pln": null,
+        "source": "śniadania/kolacje"
+      },
+      {
+        "ref": null,
+        "nazwa": "Mleko",
+        "kategoria": "Nabiał i jaja",
+        "opakowanie": "1 l",
+        "packs": 2,
+        "shop": "ręcznie",
+        "est_pln": null,
+        "source": "śniadania/kolacje"
+      },
+      {
+        "ref": null,
+        "nazwa": "Banany",
+        "kategoria": "Owoce",
+        "opakowanie": null,
+        "packs": 6,
+        "shop": "ręcznie",
+        "est_pln": null,
+        "source": "śniadania/kolacje"
+      },
+      {
+        "ref": null,
+        "nazwa": "Jabłka",
+        "kategoria": "Owoce",
+        "opakowanie": null,
+        "packs": 6,
+        "shop": "ręcznie",
+        "est_pln": null,
+        "source": "śniadania/kolacje"
+      },
+      {
+        "ref": null,
+        "nazwa": "Pomidor",
+        "kategoria": "Warzywa",
+        "opakowanie": null,
+        "packs": 3,
+        "shop": "ręcznie",
+        "est_pln": null,
+        "source": "śniadania/kolacje"
+      },
+      {
+        "ref": null,
+        "nazwa": "Ogórek",
+        "kategoria": "Warzywa",
+        "opakowanie": null,
+        "packs": 2,
+        "shop": "ręcznie",
+        "est_pln": null,
+        "source": "śniadania/kolacje"
+      }
+    ]
+  },
+  "totals": {
+    "shopping_pln": 256.18,
+    "lunch_cost_pln": 96.54,
+    "items_to_buy": 33
+  },
+  "completeness": {
+    "all_ingredients_in_catalog": true,
+    "missing_refs": [],
+    "uncovered_ingredients": [],
+    "ok": true
+  },
+  "availability_checked": false
+}
