@@ -308,13 +308,13 @@ function render(){
 
 function openModal(d){
   const n=d.nutrition_per_portion;
-  let rows="",total=0;
+  let rows="";
   d.ingredients.forEach(i=>{
-    const c=ING[i.ref];const cost=unitCostPerPortion(i.ref,i.qty);total+=cost;
+    const c=ING[i.ref];
     const shop=c?(c.shop==="frisco"?'<span class="fr">Frisco</span>':'<span class="ks">Kuchnie Świata</span>'):"?";
     const hh=household(i.ref,i.qty);
     rows+=`<tr><td>${c?c.name_pl:i.ref}${i.note?` <span class="note">(${i.note})</span>`:""}</td>`+
-      `<td>${i.qty} ${i.unit}${hh?` <span class="note">(≈ ${hh})</span>`:""}</td><td>${shop}</td><td class="r">${fmt(cost)} zł</td></tr>`;
+      `<td>${i.qty} ${i.unit}${hh?` <span class="note">(≈ ${hh})</span>`:""}</td><td>${shop}</td></tr>`;
   });
   const steps=(d.recipe_steps||[]).map(s=>`<li>${annotateStep(s,d)}</li>`).join("");
   document.getElementById('modal').innerHTML=
@@ -331,10 +331,9 @@ function openModal(d){
         `<div class="m"><b>${d.prep_time_min} min</b><span>czas (1 gotowanie)</span></div>`+
         `<div class="m"><b>${d.rating?("⭐ "+d.rating+"/10"):"N/A"}</b><span>moja ocena</span></div>`+
       `</div>`+
-      `<h4>Składniki — na 2 porcje</h4>`+
-      `<table><thead><tr><th>Składnik</th><th>Ilość</th><th>Sklep</th><th class="r">Koszt/porcję</th></tr></thead>`+
-      `<tbody>${rows}</tbody>`+
-      `<tfoot><tr><td colspan="3">Razem za porcję (×2 = ${fmt(d.price.per_recipe_pln)} zł na danie)</td><td class="r">${fmt(total)} zł</td></tr></tfoot></table>`+
+      `<h4>Składniki — na 4 porcje</h4>`+
+      `<table><thead><tr><th>Składnik</th><th>Ilość</th><th>Sklep</th></tr></thead>`+
+      `<tbody>${rows}</tbody></table>`+
       `<h4>Przepis krok po kroku</h4><ol class="steps">${steps}</ol>`+
       `<a class="recipe-link" href="${d.recipe_link}" target="_blank" rel="noopener">Pełny przepis (źródło) ↗</a>`+
     `</div>`;

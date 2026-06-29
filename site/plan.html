@@ -150,29 +150,23 @@ function render(p){
   h+=`</div>`;
   // shopping
   h+=`<h2>Lista zakupów · ${p.totals.items_to_buy} pozycji</h2>`;
-  let grand=0;
   ["frisco","kuchnie_swiata","ręcznie"].forEach(shop=>{
     const items=(p.shopping[shop]||[]); if(!items.length)return;
-    let sub=0;
     const rows=items.map(b=>{
-      sub+=b.est_pln||0;
       // lunch ingredient -> quantity needed; breakfast/dinner -> pack count
       const qty=(b.to_buy!=null)?`${(+b.to_buy).toLocaleString("pl")} ${b.unit}`:`${b.packs}×`;
       const cap=b.opakowanie||"";
-      const av=b.available===true?`<span class="av y">✓ dostępne</span>`:(b.available===false?`<span class="av n">✗ brak</span>`:`<span class="av u">—</span>`);
       const q=encodeURIComponent(b.nazwa);
       const link=shop==="frisco"?`https://www.frisco.pl/q,${q}/stn,searchResults`:(shop==="kuchnie_swiata"?`https://sklep.kuchnieswiata.com.pl/search.php?text=${q}`:null);
       const name=link?`<a href="${link}" target="_blank" rel="noopener" style="color:var(--acc)">${b.nazwa}</a>`:b.nazwa;
       return `<tr><td class="r">${qty}</td><td>${name}${cap?` <span style="color:var(--mut)">(${cap})</span>`:""}</td>
-        <td><span class="src">${b.source}</span></td><td>${av}</td><td class="r">${b.est_pln!=null?"~"+fmt(b.est_pln)+" zł":"—"}</td></tr>`;
+        <td><span class="src">${b.source}</span></td></tr>`;
     }).join("");
-    grand+=sub;
-    h+=`<div class="shop"><div class="head"><span>${SHOPNAME[shop]||shop}</span><span>~${fmt(sub)} zł</span></div>
-      <table><thead><tr><th class="r">Ilość</th><th>Produkt</th><th>Cel</th><th>Dostępność</th><th class="r">Szac.</th></tr></thead>
+    h+=`<div class="shop"><div class="head"><span>${SHOPNAME[shop]||shop}</span></div>
+      <table><thead><tr><th class="r">Ilość</th><th>Produkt</th><th>Cel</th></tr></thead>
       <tbody>${rows}</tbody></table></div>`;
   });
-  h+=`<div class="grand"><span>Razem zakupy (szac.): <b>~${fmt(p.totals.shopping_pln)} zł</b></span></div>
-    <div class="note">Lista to <b>nazwy + ilości</b> — konkretny produkt dobiera krok wypełniania koszyka. Cena jest szacunkowa. Składniki, które masz już w spiżarni, są odjęte; produkty śniadaniowo-kolacyjne poniżej celu dołączone automatycznie. Nowy plan: <code>python3 scripts/plan.py</code> (--reroll N dla innej propozycji).</div>`;
+  h+=`<div class="note">Lista to <b>nazwy + ilości</b> — konkretny produkt dobiera krok wypełniania koszyka (ceny i opakowania są realne dopiero z koszyka). Składniki, które masz już w spiżarni, są odjęte; set śniadaniowo-kolacyjny poniżej celu dołączony automatycznie. Nowy plan: <code>python3 scripts/plan.py</code> (--reroll N dla innej propozycji).</div>`;
   m.innerHTML=h;
 }
 

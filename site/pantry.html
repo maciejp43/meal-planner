@@ -148,7 +148,7 @@ function rowHTML(it){
   const cel=it.typ==="śniadaniowo-kolacyjne"
     ? `<div class="mins" title="cel — do ilu uzupełniać">cel<input type="number" min="0" value="${it.cel??""}" onchange="setCel('${it.id}',this.value)"></div>`
     : `<div class="mins"></div>`;
-  const ps=(it.ref&&CAT[it.ref])?CAT[it.ref].pack_size:null;
+  const ps=it.pack_size||null;
   const open=(it.used&&it.used>0&&ps)?` <span class="open">· napoczęte −${Math.round(it.used/ps*100)}%</span>`:"";
   return `<div class="row ${isLow(it)?'low':''}">
     <div class="rname">${it.nazwa}${it.opakowanie?` <span class="pack">(${it.opakowanie})</span>`:""} <span class="badge">${badge}</span>${open}</div>

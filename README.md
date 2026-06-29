@@ -107,7 +107,9 @@ The hosted Plan page is view-only + "zrobione" (deducts the shared pantry); swap
 - [x] Cart filling + pantry recording as separate skills (`/fill-cart`, `/record-cart`)
 
 ## Weekly planner
-Generate a 6-day plan (3 dishes × 2 portions), nutrition-optimised and complete:
+Generate a 6-day plan for **2 people**: 3 dishes × **4 portions each** (2 people × 2 portions) =
+12 lunches. Recipes are stored for 2 portions, so the planner scales ingredient needs ×2
+(`SERVINGS_MULT` in `plan.py`). Nutrition-optimised and complete:
 ```
 python3 scripts/plan.py            # best plan
 python3 scripts/plan.py --reroll 1 # next-best (rotate)
@@ -132,18 +134,19 @@ On the Plan page you can:
 Interactive planning (in chat): ask me to "ułóż plan" — I propose 3 dishes and ask which to
 swap (multiple choice), auto-pick replacements, and loop until you accept, then run `/fill-cart`.
 
-## Cart filling & recording (two separate skills)
-The plan only lists **what** to buy. Turning that into a cart, and later into pantry stock,
-are two independent, user-triggered steps — they never run back-to-back automatically.
+## Cart filling & recording (two skills)
+The plan only lists **what** to buy. Filling the cart and saving the pantry are separate:
+the cart-fill auto-stages the pantry, but **persisting** the pantry is a separate step you trigger.
 
 - **`/fill-cart`** — reads `data/plan.json`, searches Frisco / KŚ **by product name**, and
-  chooses the concrete product itself (reasonable/cheaper option; big packs fine for trwałe;
-  pack must cover the needed quantity). Adds **only** items on the list, stops before checkout,
-  never pays, never touches the pantry. (This is what controls cost now — the catalog no longer
-  pins a product into the cart.)
-- **`/record-cart`** — run only when you decide. Reads the real cart and writes bought items
-  into the pantry as **no-`cel`** tracked items (so they don't auto-replenish; future plans
-  subtract what's on hand). Breakfast-set items already in the pantry get their qty bumped.
+  chooses the concrete product itself (reasonable/cheaper option; **buy the bigger value pack for
+  popular long-life staples** like soy sauce/oil/rice — better zł/unit; pack must cover the need).
+  Adds **only** items on the list — including the breakfast/dinner restock — stops before checkout,
+  never pays. On finish it **auto-stages** the cart into `data/pantry_pending.json` but does NOT
+  save the pantry. (This skill controls cost now — the catalog no longer pins a product.)
+- **`/record-cart`** — run only when you decide. **Commits** `data/pantry_pending.json` into
+  `data/pantry.json` as **no-`cel`** tracked items (they don't auto-replenish; future plans
+  subtract what's on hand). Breakfast-set items get their qty bumped. Then clears the pending file.
 
 ## Scraping notes
 Frisco prices read without login/postcode. Product tiles: `.product-box-layout`;

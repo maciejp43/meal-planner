@@ -68,13 +68,13 @@
     const d=(window.MEAL_DATA.menu.dishes||[]).find(x=>x.id===id);
     if(!d)return;
     const ing=ING(),n=d.nutrition_per_portion;
-    let rows="",total=0;
+    let rows="";
     d.ingredients.forEach(i=>{
-      const c=ing[i.ref],cost=costPP(i.ref,i.qty);total+=cost;
+      const c=ing[i.ref];
       const hh=window.household(i.ref,i.qty);
       const shop=c?(c.shop==="frisco"?'<span class="fr">Frisco</span>':'<span class="ks">Kuchnie Świata</span>'):"?";
       rows+=`<tr><td>${c?c.name_pl:i.ref}${i.note?` <span class="dm-note">(${i.note})</span>`:""}</td>`+
-        `<td>${i.qty} ${i.unit}${hh?` <span class="dm-note">(≈ ${hh})</span>`:""}</td><td>${shop}</td><td class="r">${fmt(cost)} zł</td></tr>`;
+        `<td>${i.qty} ${i.unit}${hh?` <span class="dm-note">(≈ ${hh})</span>`:""}</td><td>${shop}</td></tr>`;
     });
     const steps=(d.recipe_steps||[]).map(s=>`<li>${annotate(s,d)}</li>`).join("");
     document.getElementById("dm-modal").innerHTML=
@@ -90,10 +90,9 @@
         `<div class="dm-m"><b>${d.prep_time_min} min</b><span>czas (1 gotowanie)</span></div>`+
         `<div class="dm-m"><b>${d.rating?("⭐ "+d.rating+"/10"):"N/A"}</b><span>moja ocena</span></div>`+
       `</div>`+
-      `<h4>Składniki — na 2 porcje</h4>`+
-      `<table><thead><tr><th>Składnik</th><th>Ilość</th><th>Sklep</th><th class="r">Koszt/porcję</th></tr></thead>`+
-      `<tbody>${rows}</tbody>`+
-      `<tfoot><tr><td colspan="3">Razem za porcję (×2 = ${fmt(d.price.per_recipe_pln)} zł na danie)</td><td class="r">${fmt(total)} zł</td></tr></tfoot></table>`+
+      `<h4>Składniki — na 4 porcje</h4>`+
+      `<table><thead><tr><th>Składnik</th><th>Ilość</th><th>Sklep</th></tr></thead>`+
+      `<tbody>${rows}</tbody></table>`+
       `<h4>Przepis krok po kroku</h4><ol class="dm-steps">${steps}</ol>`+
       `<a class="dm-link" href="${d.recipe_link}" target="_blank" rel="noopener">Pełny przepis (źródło) ↗</a></div>`;
     document.getElementById("dm-overlay").classList.add("open");

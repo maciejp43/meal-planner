@@ -35,6 +35,14 @@ KCAL_TARGET = 1000          # per lunch
 PROTEIN_TARGET = 50         # g per lunch
 MICRO_PROTEINS = {"fish", "prawn", "seafood", "tofu"}  # variety proxy for micros
 
+# Batch size: menu recipes are now written for 4 portions (2 people × 2 portions
+# each over the week). Ingredient quantities in menu.json are the 4-portion amounts.
+RECIPE_PORTIONS = 4
+PEOPLE = 2
+PORTIONS_PER_PERSON = 2
+DISH_PORTIONS = PEOPLE * PORTIONS_PER_PERSON          # 4
+SERVINGS_MULT = DISH_PORTIONS / RECIPE_PORTIONS       # 1.0 (recipes already 4-portion)
+
 def parse_args():
     ap = argparse.ArgumentParser()
     ap.add_argument("--reroll", type=int, default=0)
@@ -128,22 +136,23 @@ def build(menu, ing, pantry, dishes):
     needs = {}
     for d in dishes:
         for it in d["ingredients"]:
-            needs[it["ref"]] = needs.get(it["ref"], 0) + it["qty"]
+            needs[it["ref"]] = needs.get(it["ref"], 0) + it["qty"] * SERVINGS_MULT
     # --- what the pantry already has, to subtract from LUNCH needs (qty is packs).
     #     Skip the breakfast/dinner set: its stock is reserved for breakfast/dinner,
     #     so lunches always buy their full need ON TOP of topping that set up to its
     #     cel (the breakfast set is counted double on purpose: cel + plan need). ---
+    #     `pack_size` is the REAL pack of the bought product, stored on the pantry item
+    #     at record time (the catalog has no pack size anymore).
     have = {}
     for it in pantry["items"]:
         if it.get("typ") == "śniadaniowo-kolacyjne":
             continue
-        ref = it.get("ref")
-        if ref and ref in cat:
-            have[ref] = have.get(ref, 0) + it["qty"] * cat[ref]["pack_size"]
-    # --- buy list for lunch ingredients: NAMES + QUANTITY only. The cart-fill skill
-    #     picks the concrete product (no pid/brand pinned here). Fresh = have 0 -> buy
-    #     all; staples = shortfall. Pack count + price are ESTIMATES from the catalog,
-    #     used only for the weekly total — not an instruction on what to buy. ---
+        ref = it.get("ref"); ps = it.get("pack_size")
+        if ref and ps:
+            have[ref] = have.get(ref, 0) + it["qty"] * ps
+    # --- buy list for lunch ingredients: NAMES + QUANTITY only (generic registry).
+    #     The cart-fill skill picks the concrete product and reads its real pack/price
+    #     from the cart. Fresh = have 0 -> buy all; staples = shortfall. No prices here. ---
     buy = []
     for ref, need in needs.items():
         c = cat[ref]
@@ -151,12 +160,10 @@ def build(menu, ing, pantry, dishes):
         short = max(0, need - h)
         if short <= 1e-9:
             continue
-        est_packs = math.ceil(short / c["pack_size"])
         buy.append({
             "ref": ref, "nazwa": c["name_pl"], "kategoria": c["category"],
             "need": round(need, 2), "have": round(h, 2), "to_buy": round(short, 2),
             "unit": c["unit"], "shop": c["shop"], "source": "obiad",
-            "est_pln": round(est_packs * c["pack_price_pln"], 2),  # estimate only
         })
     # --- breakfast/dinner restock (only everyday items below target) ---
     for it in pantry["items"]:
@@ -168,8 +175,7 @@ def build(menu, ing, pantry, dishes):
                 "ref": ref, "nazwa": it["nazwa"], "kategoria": it["kategoria"],
                 "opakowanie": it.get("opakowanie"),
                 "packs": need_packs,
-                "shop": (c["shop"] if c else (it.get("sklep") or "ręcznie")),
-                "est_pln": round(need_packs * c["pack_price_pln"], 2) if c else None,
+                "shop": (c["shop"] if c else (it.get("sklep") or "frisco")),
                 "source": "śniadania/kolacje",
             })
     # --- group by shop ---
@@ -184,10 +190,9 @@ def build(menu, ing, pantry, dishes):
     missing = [r for r in needs if r not in cat]
     uncovered = [r for r in needs if needs[r] > have.get(r, 0) and r not in {b["ref"] for b in buy if b.get("ref")}]
 
-    total = round(sum((b.get("est_pln") or 0) for b in buy), 2)
     plan = {
         "created": datetime.date.today().isoformat(),
-        "days": 6, "portions": 6,
+        "days": 6, "people": PEOPLE, "dish_portions": DISH_PORTIONS, "portions": len(dishes) * DISH_PORTIONS,
         "dishes": [{
             "id": d["id"], "name": d["name"], "name_en": d.get("name_en"),
             "cuisine": d["cuisine"], "protein": d["protein"], "reheat": d["reheat"],
@@ -207,8 +212,7 @@ def build(menu, ing, pantry, dishes):
         },
         "shopping": shops,
         "totals": {
-            "shopping_pln": total,
-            "lunch_cost_pln": round(sum(d["price"]["per_portion_pln"] * 2 for d in dishes), 2),
+            "lunch_cost_pln": round(sum(d["price"]["per_portion_pln"] * DISH_PORTIONS for d in dishes), 2),
             "items_to_buy": len(buy),
         },
         "completeness": {
@@ -234,17 +238,16 @@ def report(plan):
           f"-> kcal {'OK' if nu['kcal_ok'] else 'UWAGA'}, białko {'OK' if nu['protein_ok'] else 'UWAGA'}")
     print(f"    różnorodność: kuchnie {nu['cuisines']}, białka {nu['proteins']}, "
           f"mikro-różnorodność (ryba/owoce morza/tofu): {'tak' if nu['has_micro_variety'] else 'NIE'}")
-    print(f"\n  Lista zakupów ({plan['totals']['items_to_buy']} pozycji, ~{plan['totals']['shopping_pln']:.2f} zł szac.):")
+    print(f"\n  Lista zakupów ({plan['totals']['items_to_buy']} pozycji — nazwy + ilości):")
     for shop, items in plan["shopping"].items():
         if not items: continue
         print(f"   [{shop}]")
         for b in items:
-            price = f"~{b['est_pln']:.2f} zł" if b.get("est_pln") is not None else "—"
             if b.get("to_buy") is not None:        # lunch ingredient: show quantity needed
                 qty = f"{b['to_buy']:g} {b['unit']}"
             else:                                   # breakfast/dinner: show pack count
                 qty = f"{b['packs']}× {b.get('opakowanie') or ''}".strip()
-            print(f"      {qty:>14}  {b['nazwa']}  {price}  [{b['source']}]")
+            print(f"      {qty:>14}  {b['nazwa']}  [{b['source']}]")
     c = plan["completeness"]
     print(f"\n  Kompletność: {'OK — wszystkie składniki pokryte' if c['ok'] else 'PROBLEM: '+str(c)}")
 
@@ -316,10 +319,10 @@ def cook_dish(dish_id, undo=False):
     changed = []
     for ing_it in dish.get("ingredients", []):
         ref = ing_it["ref"]; pit = by_ref.get(ref)
-        if not pit or ref not in cat:
+        ps = pit.get("pack_size") if pit else None
+        if not pit or not ps:          # need the pantry item's own (real) pack size
             continue
-        ps = cat[ref]["pack_size"]
-        pit["used"] = pit.get("used", 0) + sign * ing_it["qty"]
+        pit["used"] = pit.get("used", 0) + sign * ing_it["qty"] * SERVINGS_MULT
         if not undo:
             while pit["used"] >= ps - 1e-9 and pit["qty"] > 0:
                 pit["qty"] -= 1; pit["used"] -= ps

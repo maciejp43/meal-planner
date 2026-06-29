@@ -31,25 +31,22 @@ def packdesc(v, u):
     return f"{v} {u}"
 
 items = []
-# --- staples from the lunch catalog (long-life only), counted in packs ---
-for ref, c in ing.items():
-    if c.get("category") in CAT_PL:
-        items.append({
-            "id": ref, "nazwa": c["name_pl"], "kategoria": CAT_PL[c["category"]],
-            "opakowanie": packdesc(c["pack_size"], c["unit"]),
-            "qty": 0, "typ": "trwałe", "cel": None, "ref": ref,
-            "produkt_sklep": c.get("pid") or c.get("ks_id"), "sklep": c.get("shop"),
-        })
+# Pantry is seeded with ONLY the breakfast/dinner set (below). Lunch ingredients &
+# durables are NOT seeded from a catalog — they enter the pantry via /record-cart
+# (with their real pack size from the cart). The catalog has no pack/price anymore.
 
 # --- everyday breakfast/dinner starter list: (nazwa, kategoria, opakowanie, cel) ---
 EVERYDAY = [
     ("Chleb",            "Pieczywo",             "bochenek", 2),
     ("Masło",            "Nabiał i jaja",        "200 g",    1),
-    ("Ser żółty",        "Nabiał i jaja",        "300 g",    1),
-    ("Szynka / wędlina", "Mięso i wędliny",      "200 g",    1),
+    ("Ser żółty (plastry/kostka)", "Nabiał i jaja", "300 g",  2),
+    ("Szynka (do krojenia)", "Mięso i wędliny",  "100-200 g", 1),
+    ("Indyk (do krojenia)",  "Mięso i wędliny",  "100-200 g", 1),
     ("Jajka",            "Nabiał i jaja",        "10 szt",   1),
     ("Twaróg",           "Nabiał i jaja",        "250 g",    2),
-    ("Jogurt naturalny", "Nabiał i jaja",        "150 g",    6),
+    ("Jogurt naturalny", "Nabiał i jaja",        "150 g",    3),
+    ("Skyr (duży)",      "Nabiał i jaja",        "duży, ok. 1 kg", 3),
+    ("Serek wiejski",    "Nabiał i jaja",        "200 g",    2),
     ("Płatki owsiane",   "Płatki śniadaniowe",   "500 g",    1),
     ("Mleko",            "Nabiał i jaja",        "1 l",      2),
     ("Orzechy",          "Orzechy i bakalie",    "200 g",    1),

@@ -16,9 +16,9 @@ export default async function handler(req, res) {
     for (const it of pantry.items) if (it.ref && !(it.ref in byRef)) byRef[it.ref] = it;
     const sign = undo ? -1 : 1;
     for (const ing of (dish.ingredients || [])) {
-      const pit = byRef[ing.ref]; const c = ING[ing.ref];
-      if (!pit || !c) continue;
-      const ps = c.pack_size;
+      const pit = byRef[ing.ref];
+      const ps = pit && pit.pack_size;          // real pack size stored on the pantry item
+      if (!pit || !ps) continue;
       pit.used = (pit.used || 0) + sign * ing.qty;
       if (!undo) {
         while (pit.used >= ps - 1e-9 && pit.qty > 0) { pit.qty -= 1; pit.used -= ps; }
