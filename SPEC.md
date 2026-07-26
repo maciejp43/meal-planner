@@ -47,8 +47,9 @@ No multi-user support, no accounts, no sharing in v1.
 - A menu of lunch dishes in `data/menu.json`. Per dish: ingredient list, step-by-step recipe,
   recipe source link, photo, prep/cook time, personal rating, per-portion kcal and protein,
   per-portion price.
-- **Recipes are written for 2 portions.** Prep/cook time is one cooking session and is never
-  divided per portion.
+- **Each dish declares its own portion count**, as a per-dish field. Most are 2; some dishes only
+  make sense at 1 (e.g. a single salmon fillet). There is no global portions value.
+- Prep/cook time is one cooking session and is never divided per portion.
 - Ingredient names are written **as the original recipe writes them**, not as shop product names.
   This is deliberate: it leaves the cart-fill step free to pick the most suitable concrete product
   at buy time instead of being locked to one chosen months earlier.
@@ -64,8 +65,8 @@ No multi-user support, no accounts, no sharing in v1.
 **Adding a dish (`/add-dish` skill)**
 - Given a recipe — a URL or pasted text — it does the shop lookup for **every ingredient the dish
   needs**, computes price and calories scaled to the recipe amount, tags each ingredient's shop with
-  Frisco priority, flags anything found in neither shop, converts the recipe to 2 portions, and
-  writes a complete dish into `menu.json`.
+  Frisco priority, flags anything found in neither shop, scales the recipe to the dish's declared
+  portion count, and writes a complete dish into `menu.json`.
 - This is the only place a dish enters the menu, and it does so **only on my approval**.
 - The lookup is Claude driving my browser, not an API. The skill is a written procedure, and it is
   extracted from doing the work by hand first — not guessed at in advance.
@@ -79,7 +80,11 @@ No multi-user support, no accounts, no sharing in v1.
 - **It only proposes. I decide.** Nothing enters `menu.json` except through `/add-dish`.
 
 **Weekly plan**
-- Picks **3 dishes for 6 days**, each cooked at **2 portions** (1 person × 2 portions) = 6 lunches.
+- Picks **exactly 3 dishes** for the week. Lunches = the sum of those dishes' portions, so a week is
+  **5 or 6 lunches** depending on whether a 1-portion dish got picked. A 5-lunch week is accepted —
+  I sort the sixth day out myself. The plan states the lunch count plainly so I'm never surprised.
+- Nutrition is judged **per lunch**: the average over portions, not over dishes. A 1-portion dish
+  weighs half as much in that average as a 2-portion one.
 - **One shopping trip per week** covers all three dishes. The plan may mark fresh items that should
   go to the freezer on arrival.
 - Selection optimises nutrition (average kcal/protein near target) and variety (cuisine, protein
@@ -119,7 +124,8 @@ No multi-user support, no accounts, no sharing in v1.
 - Editable in the web app. Every edit lands in `data/pantry.json` immediately.
 
 **Cooking**
-- Marking a dish cooked deducts its ingredients (2-portion amounts) from the pantry in whole units.
+- Marking a dish cooked deducts its ingredients, in the amounts stored on the dish, from the pantry
+  in whole units.
   **No partial-pack tracking in v1** — half a jar is not modelled. Possibly later, not a priority.
 - I can see what I have already made and when.
 
@@ -154,7 +160,7 @@ No multi-user support, no accounts, no sharing in v1.
    automatically. Each is triggered by me.
 4. Cart fill always stops before checkout.
 5. Shopping list carries names and quantities, never product IDs.
-6. Recipes stored for 2 portions; cook time is one session.
+6. Each dish declares its own portion count; cook time is one session. No global portions value.
 7. Frisco takes priority over Kuchnie Świata for any ingredient both stock.
 8. Nothing is added to the menu without my explicit approval.
 9. Price is never used to filter dish selection.
@@ -194,6 +200,11 @@ No multi-user support, no accounts, no sharing in v1.
 - **Price and calorie lookup happens only at menu-add time**, and covers every ingredient in the
   dish. The recipe-finder does no shop lookups.
 - **No partial packs.** Pantry quantities are whole units. Deferred, low priority.
+- **Portions are per dish, not global** (2026-07-26, discovered entering the seed dishes). Most
+  dishes are 2 portions; a salmon fillet is 1.
+- **The planner picks exactly 3 dishes, and a week is 5 or 6 lunches.** Dish count is the fixed
+  thing, not lunch count — it keeps cooking sessions and shopping predictable. A 1-portion dish
+  costs a lunch and that's accepted; the plan says so explicitly.
 
 ### Still open
 
@@ -240,7 +251,8 @@ before checkout, stage what was added. Verified against a real cart.
 
 **M7 — Record cart + cook/deduct**
 User-triggered skill commits the staged cart into the pantry with real products and pack sizes.
-Marking a dish cooked deducts 2-portion amounts, handling open packs. Cooking history view.
+Marking a dish cooked deducts the dish's stored amounts in whole units, and undo restores them
+exactly. Cooking history view.
 
 **M8 — `/find-recipe` skill**
 Search for candidates by cuisine or craving and present them with source-stated information only. On

@@ -42,7 +42,8 @@ them.
    for that amount, kcal for that amount.
 4. Shop tags obey Frisco priority — nothing is tagged `kuchnie_swiata` if Frisco carries it.
 5. Ingredients found in neither shop are flagged, unpriced, and do not break the dish.
-6. Recipes are for **2 portions**; prep time is not divided per portion.
+6. Each dish carries its **own `portions` field** (an integer ≥ 1) and its ingredient amounts match
+   it. No global portions value exists. Prep time is not divided per portion.
 7. `data/pantry.json` schema exists and is documented, even if empty at this point.
 8. Both schemas are written down in `CLAUDE.md` or a schema note — not implied by the data alone.
 
@@ -50,8 +51,8 @@ them.
 
 | Criterion | Check |
 |---|---|
-| 1, 2, 3, 5, 6 | `checks/check_menu.py` — automated. Every dish has all required fields; every ingredient line has all required fields; a flagged ingredient has no price rather than a zero price; portions field equals 2. |
-| Dish totals | `checks/check_menu.py` recomputes per-portion kcal, protein and price as `sum(ingredient lines) / 2` and asserts it matches the stored dish value within rounding. Catches the arithmetic silently drifting. |
+| 1, 2, 3, 5, 6 | `checks/check_menu.py` — automated. Every dish has all required fields; every ingredient line has all required fields; a flagged ingredient has no price rather than a zero price; `portions` is an integer ≥ 1. |
+| Dish totals | `checks/check_menu.py` recomputes per-portion kcal, protein and price as `sum(ingredient lines) / dish.portions` and asserts it matches the stored dish value within rounding. Catches the arithmetic silently drifting — and catches a dish whose portions field and amounts disagree. |
 | 3 (names) | **Manual.** I open each dish against its source page and confirm the ingredient names are the recipe's words, not shop product names. This is the one thing a script cannot judge. |
 | 4 | **Manual spot-check.** For each ingredient tagged `kuchnie_swiata`, I confirm Frisco genuinely lacks it. Small enough to eyeball at 3 dishes. |
 | 7, 8 | **Manual.** The schema note exists and matches the files. |
@@ -76,8 +77,8 @@ by the output it produces, not by reading the instructions.
 2. It looks up **every** ingredient in Frisco and Kuchnie Świata, with Frisco priority.
 3. Prices and calories are scaled to the recipe amount, never to the pack.
 4. Ingredients found in neither shop are flagged and left unpriced.
-5. Recipes are converted to 2 portions, **scaling** the source's amounts if it was written for a
-   different yield.
+5. The recipe is **scaled** from the source's yield to the dish's declared portion count, and that
+   count is written onto the dish.
 6. Ingredient names are carried over in the source recipe's own words.
 7. **Nothing enters `menu.json` without my explicit approval.**
 8. What was learned during M1 about shop search is written into the skill — ad tiles, wrong product
@@ -88,7 +89,7 @@ by the output it produces, not by reading the instructions.
 | Criterion | Check |
 |---|---|
 | 1–4, 6 | **`checks/check_menu.py`, unchanged, run on the real menu after the addition.** A 4th dish added by the skill is held to exactly the same bar as the hand-entered three. This is the whole reason M1's check is a script and not a manual pass. |
-| 5 | **Manual against the source page.** Confirm the amounts were scaled to 2 portions and not copied verbatim. A script cannot know the source's yield. |
+| 5 | **Manual against the source page.** Confirm the amounts were scaled from the source's yield to the dish's declared portions, not copied verbatim. A script cannot know the source's yield. |
 | 6 | **Manual, same as M1.** Confirm the names are the recipe's words, not shop product names. The check can only see that a name exists, not that it wasn't normalised. |
 | 7 | **Manual, and non-negotiable.** If a dish ever appears in `menu.json` I didn't approve, the milestone fails. |
 | 1 (both inputs) | Add one dish from a URL and one from pasted text. Both must work. |
@@ -157,8 +158,10 @@ exactly like a right one.
 
 ### Done when
 
-1. A plan picks **3 dishes** for 6 days, each at **2 portions** = 6 lunches.
-2. Average lunch nutrition sits in the target band: **kcal within ~850–1150, protein ≥ 48 g**. If no
+1. A plan picks **exactly 3 dishes**. Total lunches = the sum of their `portions`, so **5 or 6**.
+   The plan **states the lunch count**, and a 5-lunch week is a valid result, not an error.
+2. Average lunch nutrition sits in the target band: **kcal within ~850–1150, protein ≥ 48 g**.
+   The average is **per lunch — weighted by portions**, not a mean across the 3 dishes. If no
    combination in the menu can satisfy it, the plan says so explicitly rather than silently
    returning a bad pick.
 3. Variety rules hold: no dish repeated within a plan, and the pick avoids dishes from recent plans
@@ -182,6 +185,7 @@ exactly like a right one.
 | Criterion | Check |
 |---|---|
 | 1, 2, 3 | `checks/check_planner.py` — automated, using **fixture menus, not the real one.** Includes a menu where the nutrition band is unsatisfiable and asserts the planner reports failure instead of returning a pick. |
+| 2 (weighting) | `checks/check_planner.py` — a fixture where dish-mean and portion-weighted mean differ: two 2-portion dishes at 900 kcal plus one 1-portion dish at 1300. The dish mean is ~1033; the per-lunch mean is 980. Assert the planner reports 980. A planner that averages across dishes passes every other check and is still wrong. |
 | 4 | `checks/check_planner.py` — two fixture menus identical except for price; assert the same selection. This is the cheapest possible guard on a rule I care about and would never notice being broken. |
 | 5 | `checks/check_planner.py` — assert no field resembling a product ID (`pid`, `ks_id`, numeric-only product keys) appears anywhere in the emitted shopping list. |
 | 6, 7, 8, 9 | `checks/check_shopping.py` — automated, fixture-based. Includes the specific case that broke last time: a lunch dish needing an ingredient the breakfast set also holds (eggs). Assert the breakfast stock is untouched and the full lunch need is on the list. Assert coverage: every planned ingredient is have-or-buy. |
@@ -248,7 +252,8 @@ Persisted state. Errors here compound silently, so this gets real automated cove
 4. Recorded items have no target, so they never auto-replenish.
 5. The pending/staged file is removed after a successful commit, and left intact if the commit
    fails.
-6. Marking a dish cooked deducts its 2-portion ingredient amounts from the pantry in whole units.
+6. Marking a dish cooked deducts the dish's own ingredient amounts (as stored, for its declared
+   portions) from the pantry in whole units.
 7. Deduction finds the right pantry item via the link from criterion 3.
 8. Undoing a cooked mark refunds exactly what was deducted.
 9. Cooking history shows what I made and when.
@@ -299,7 +304,8 @@ actually break — not logic detail, which the per-milestone checks cover.
 `checks/check_e2e.py`, on a throwaway copy of the data directory:
 
 1. Seed a menu (enough dishes for a valid pick) and a pantry with a breakfast set.
-2. Generate a plan. Assert 3 dishes, 6 lunches, nutrition inside the band.
+2. Generate a plan. Assert exactly 3 dishes, a stated lunch count of 5 or 6 that equals the sum of
+   the picked dishes' portions, and nutrition inside the band.
 3. Assert the shopping list is non-empty, ID-free, and covers every planned ingredient.
 4. Swap one dish. Assert nutrition and the shopping list both changed.
 5. Record a fixture staged cart. Assert the pantry gained real products with ingredient links.
@@ -316,8 +322,9 @@ Runs without me. Non-zero exit on any failure. The real `data/` directory is nev
 Two places where I want a second pair of eyes rather than a green script:
 
 - **After M1, and again on M2's first skill-added dish** — have a fresh model read the dish against
-  its source page and answer: are the ingredient names the recipe's own words, are the amounts right
-  for 2 portions, and is anything priced that shouldn't be? Name normalisation and quietly invented
+  its source page and answer: are the ingredient names the recipe's own words, do the amounts match
+  the dish's declared portions, and is anything priced that shouldn't be? Name normalisation and
+  quietly invented
   numbers are exactly the failures a script can't see.
 - **After M6's first real cart** — before I check out, have the cart read back against the shopping
   list independently. Off-plan items in the cart cost real money, and that failure has already

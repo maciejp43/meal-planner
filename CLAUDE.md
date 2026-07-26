@@ -1,8 +1,8 @@
 # Meal Planner
 
-Personal lunch planner for one person. Picks 3 dishes for a 6-day week (each cooked at 2 portions =
-6 lunches), diffs them against the pantry, and emits a shopping list concrete enough to fill a cart
-in one sitting. Local-first: plain JSON files on disk are the single source of truth, a small local
+Personal lunch planner for one person. Picks 3 dishes for a 6-day week (5 or 6 lunches, since each
+dish declares its own portion count), diffs them against the pantry, and emits a shopping list
+concrete enough to fill a cart in one sitting. Local-first: plain JSON files on disk are the single source of truth, a small local
 web app reads and writes them, and Claude Code operates on the same files.
 
 Rebuilt from scratch starting 2026-07-26. The previous build is gone from the tree (available at
@@ -67,21 +67,24 @@ Working notes and throwaway scripts go in the session scratchpad, never in the r
 6. **The pantry holds real bought products** (actual name, real pack size, quantity), plus the
    shopping-list ingredient each was bought against. That recorded link is what the plan's diff and
    the cook deduction use. There is no canonical ingredient registry.
-7. **Recipes are stored for 2 portions.** Prep/cook time is one cooking session and is never divided
-   per portion.
-8. **Nothing enters `menu.json` without the user's explicit approval.**
-9. **Price and calorie lookup happens once, when a dish is added**, covering every ingredient,
-   scaled to the recipe amount (2 tbsp of oil, not the bottle). Frozen afterwards. Never recomputed.
-   Prices are a reference only.
-10. **Frisco takes priority over Kuchnie Świata** for any ingredient both carry. Ingredients in
+7. **Each dish declares its own `portions`** (integer ≥ 1) and its ingredient amounts match it. Most
+   dishes are 2; some are 1. There is no global portions value. Prep/cook time is one cooking session
+   and is never divided per portion.
+8. **A week is exactly 3 dishes and therefore 5 or 6 lunches.** Dish count is fixed, lunch count is
+   not. Nutrition averages are **per lunch, weighted by portions** — never a mean across dishes.
+9. **Nothing enters `menu.json` without the user's explicit approval.**
+10. **Price and calorie lookup happens once, when a dish is added**, covering every ingredient,
+    scaled to the recipe amount (2 tbsp of oil, not the bottle). Frozen afterwards. Never recomputed.
+    Prices are a reference only.
+11. **Frisco takes priority over Kuchnie Świata** for any ingredient both carry. Ingredients in
     neither shop are flagged and left unpriced — they do not block the dish.
-11. **Price never influences dish selection.** Pruning by cost is a manual decision the user makes
+12. **Price never influences dish selection.** Pruning by cost is a manual decision the user makes
     later.
-12. **The breakfast/dinner set is reserved.** A lunch ingredient never draws it down. Weekly list =
+13. **The breakfast/dinner set is reserved.** A lunch ingredient never draws it down. Weekly list =
     top-up to target + full lunch need.
-13. **Never invent a number.** A price or kcal figure that wasn't looked up doesn't get written. An
+14. **Never invent a number.** A price or kcal figure that wasn't looked up doesn't get written. An
     unfound ingredient gets a flag, not a zero.
-14. **Whole units only.** No partial-pack tracking in v1.
+15. **Whole units only.** No partial-pack tracking in v1.
 
 ---
 
@@ -97,7 +100,7 @@ Their **schema assumptions are superseded** and must be fixed before either skil
 
 | In the skill | Now |
 |---|---|
-| 4 portions per dish (2 people × 2) | **2 portions, 1 person** — 3 dishes = 6 lunches |
+| 4 portions per dish (2 people × 2) | **1 person, portions declared per dish** (usually 2, sometimes 1) — 3 dishes = 5 or 6 lunches |
 | `data/pantry_pending.json` | `data/cart_pending.json` |
 | Maps products to a `ref` in `data/ingredients.json` | **No registry exists.** The link is the shopping-list ingredient name the product was bought against |
 | Tracks `used` for partial packs | **No partial packs.** Whole units only |
