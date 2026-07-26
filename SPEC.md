@@ -50,17 +50,24 @@ No multi-user support, no accounts, no sharing in v1.
 - **Recipes are written for 2 portions.** Prep/cook time is one cooking session and is never
   divided per portion.
 - Ingredient names are written **as the original recipe writes them**, not as shop product names.
+  This is deliberate: it leaves the cart-fill step free to pick the most suitable concrete product
+  at buy time instead of being locked to one chosen months earlier.
 - **Per-ingredient price and calories, scaled to the recipe amount.** 2 tbsp of olive oil shows the
   cost and kcal of 2 tbsp, never of the bottle. Dish per-portion price and nutrition are the sum of
-  its ingredient lines divided by 2.
+  its ingredient lines divided by 2. Both are **computed once, when the dish is added to the menu**,
+  and then frozen on the dish. Nothing recomputes them.
 - Each ingredient is tagged with the shop that has it. **Frisco takes priority** — if an item is in
   both Frisco and Kuchnie Świata it is tagged `frisco`. Ingredients found in neither are flagged
   explicitly on the dish.
 - Menu seeded with **3 recipes I will provide**. It grows only through the recipe-finder skill.
 
 **Recipe finder (skill)**
-- I say what I want ("find me Thai chicken dishes"). It searches, returns a short candidate list
-  with source link, estimated kcal/protein, prep time and rough price.
+- I say what I want ("find me Thai chicken dishes"). It searches and returns a short candidate list:
+  source link, prep time, ingredient overview, and whatever nutrition the source page itself states,
+  clearly marked as unverified.
+- **No price or calorie work happens at the candidate stage.** The shop lookup and the per-ingredient
+  price and calorie calculation happen only at the moment a dish is added to the menu, and they cover
+  **every ingredient the dish needs**.
 - **It only proposes. I decide** what gets written into the menu. Nothing enters `menu.json`
   without my approval.
 
@@ -89,7 +96,11 @@ No multi-user support, no accounts, no sharing in v1.
 
 **Record cart (skill, separate, user-triggered)**
 - A third step, run only when I say so, commits the staged cart into the pantry with the **actual**
-  product name, real pack size and quantity bought.
+  product name, real pack size and quantity bought. The pantry holds real products, not
+  recipe-language names.
+- Each recorded item also stores **which shopping-list ingredient it was bought against**. That
+  link is created by the cart, not declared in advance, and it is what lets the next plan know
+  "I already have soy sauce" and what lets cooking deduct from the right item.
 - Must never run automatically after cart fill.
 
 **Pantry**
@@ -101,8 +112,8 @@ No multi-user support, no accounts, no sharing in v1.
 - Editable in the web app. Every edit lands in `data/pantry.json` immediately.
 
 **Cooking**
-- Marking a dish cooked deducts its ingredients (2-portion amounts) from the pantry, tracking
-  partial use of an open pack.
+- Marking a dish cooked deducts its ingredients (2-portion amounts) from the pantry in whole units.
+  **No partial-pack tracking in v1** — half a jar is not modelled. Possibly later, not a priority.
 - I can see what I have already made and when.
 
 **Web app (local)**
@@ -157,15 +168,30 @@ No multi-user support, no accounts, no sharing in v1.
 
 ## Open Decisions
 
-| # | Decision | Who | Notes |
-|---|---|---|---|
-| 1 | **How ingredients are matched across dishes.** Recipe-written names differ per dish ("czosnek" vs "ząbki czosnku"), but the plan must aggregate them and the pantry must match them. | Me to approve, Claude recommends | Recommendation: keep a thin `ref` slug per ingredient line (`garlic`) alongside the recipe-written display name. Registry holds identity only (slug, unit, category, shop) — no prices, no products. |
-| 2 | **Price and calorie staleness.** Prices are looked up once at dish-add time and then frozen. In six months they are wrong. | Me | Recommendation: accept it, label them orientational, and add a "refresh prices for this dish" command later. Do not build automatic re-pricing. |
-| 3 | **What happens when an ingredient is in neither shop.** | Me | Options: block adding the dish; add it with the ingredient flagged and no price; or require me to name a substitute at add time. Recommendation: add with a flag — I decide about substitutes when I see the dish. |
-| 4 | **Calorie source of truth.** Per-ingredient kcal scaled to amount (decided) still needs a source: Claude's standard food values, or a small per-ingredient nutrition table. | Me | Recommendation: a per-ingredient table keyed by the `ref` slug. It makes dish nutrition consistent between dishes and is the foundation the later full-day tracking will need anyway. |
-| 5 | **How the 3 dishes map onto 6 days.** Fixed pairs (dish A on days 1–2), or free choice each day. | Me | Affects whether "mark cooked" is per dish or per day, and how freezer hints are shown. |
-| 6 | **Do I want a rating to be required?** Unrated dishes need a neutral treatment in scoring. | Me | Recommendation: rating optional, unrated dishes score neutral so new dishes still get picked. |
-| 7 | **Where the recipe-finder gets nutrition and price estimates for a candidate** it has not yet added. | Claude | Full shop lookup per candidate is slow. Recommendation: rough estimate for candidates, full lookup only on the one I approve. |
+### Settled
+
+- **Ingredient names stay in recipe language, always.** No slug layer, no canonical registry. The
+  bridge from recipe language to real products is built by the cart at record time (see
+  *Record cart*), because that is the only moment a real product is known.
+- **Nutrition and price are per dish, computed at menu-add time and frozen.** No per-ingredient
+  nutrition table, no recomputation, no automatic re-pricing.
+- **Prices are a reference only.** They will go stale and that is accepted. Exact finance tracking
+  is a later feature and is parked.
+- **An ingredient in neither shop does not block the dish.** It is added with the ingredient flagged
+  and unpriced. I decide about substitutes when I look at the dish.
+- **Cooking is tracked per dish, not per day.** The 3 dishes are not pinned to fixed days — I cook
+  when I feel like it and mark that dish cooked. Matches how I actually cook.
+- **Rating is optional.** Unrated dishes score neutral so new dishes still get picked.
+- **Shopping-list quantities** carry the summed recipe amount in a unit the cart can act on
+  (ml / g / pieces). All pack-size rounding lives inside cart-fill, never in the plan.
+- **Price and calorie lookup happens only at menu-add time**, and covers every ingredient in the
+  dish. The recipe-finder does no shop lookups.
+- **No partial packs.** Pantry quantities are whole units. Deferred, low priority.
+
+### Still open
+
+Nothing blocking. Two things to revisit later, both explicitly parked: exact finance tracking, and
+full-day calorie tracking.
 
 ---
 
@@ -175,9 +201,9 @@ Each milestone ends in something I can run and check. Nothing starts until the p
 accepted.
 
 **M1 — Data model + the 3 seed dishes**
-Schema for `menu.json`, the ingredient registry, and `pantry.json`. My 3 recipes entered by hand,
-fully priced and calorie-counted per ingredient, shop-tagged, unfound items flagged. Deliverable: I
-can read the JSON and it's obviously correct.
+Schema for `menu.json` and `pantry.json`. My 3 recipes entered by hand, fully priced and
+calorie-counted per ingredient, shop-tagged, unfound items flagged. Deliverable: I can read the JSON
+and it's obviously correct.
 *Depends on: me handing over the 3 recipes.*
 
 **M2 — Menu web page**
