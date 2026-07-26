@@ -25,7 +25,7 @@ commit `65cf5f1`); **do not restore or copy from it** — its schema decisions w
 | `site/` | Pages (`menu.html`, `pantry.html`, `plan.html`) + shared JS. No build step. |
 | `site/img/<id>.jpg` | Dish photos. |
 | `checks/` | Verification scripts. `python3 checks/run.py` runs all of them. |
-| `.claude/skills/` | Project skills: cart fill, record cart, and (from M7) recipe finder. |
+| `.claude/skills/` | Project skills: `add-dish` (M2), `fill-cart`, `record-cart`, `find-recipe` (M8). |
 
 Working notes and throwaway scripts go in the session scratchpad, never in the repo.
 
@@ -85,7 +85,7 @@ Working notes and throwaway scripts go in the session scratchpad, never in the r
 
 ---
 
-## Pre-existing skills — reconcile at M5/M6
+## Pre-existing skills — reconcile at M6/M7
 
 `.claude/skills/fill-cart` and `.claude/skills/record-cart` **predate the rebuild** and survived the
 tree clear. Keep their **operational notes** — Frisco's sponsored tiles at the top of search, the
@@ -106,7 +106,7 @@ They also reference `scripts/plan.py` and `scripts/serve.py`, which don't exist 
 
 ## Working on this
 
-- One milestone at a time, in `SPEC.md` order (M1 → M7). Finish and verify against `VERIFIER.md`
+- One milestone at a time, in `SPEC.md` order (M1 → M8). Finish and verify against `VERIFIER.md`
   before starting the next.
 - After changing logic, run `python3 checks/run.py`. Report failures with their output; never
   describe a milestone as done on unverified code.

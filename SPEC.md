@@ -61,15 +61,22 @@ No multi-user support, no accounts, no sharing in v1.
   explicitly on the dish.
 - Menu seeded with **3 recipes I will provide**. It grows only through the recipe-finder skill.
 
-**Recipe finder (skill)**
+**Adding a dish (`/add-dish` skill)**
+- Given a recipe — a URL or pasted text — it does the shop lookup for **every ingredient the dish
+  needs**, computes price and calories scaled to the recipe amount, tags each ingredient's shop with
+  Frisco priority, flags anything found in neither shop, converts the recipe to 2 portions, and
+  writes a complete dish into `menu.json`.
+- This is the only place a dish enters the menu, and it does so **only on my approval**.
+- The lookup is Claude driving my browser, not an API. The skill is a written procedure, and it is
+  extracted from doing the work by hand first — not guessed at in advance.
+
+**Finding recipes (`/find-recipe` skill)**
 - I say what I want ("find me Thai chicken dishes"). It searches and returns a short candidate list:
   source link, prep time, ingredient overview, and whatever nutrition the source page itself states,
   clearly marked as unverified.
-- **No price or calorie work happens at the candidate stage.** The shop lookup and the per-ingredient
-  price and calorie calculation happen only at the moment a dish is added to the menu, and they cover
-  **every ingredient the dish needs**.
-- **It only proposes. I decide** what gets written into the menu. Nothing enters `menu.json`
-  without my approval.
+- **No price or calorie work happens at the candidate stage.** No shop lookups. That is `/add-dish`'s
+  job, and it happens only for a candidate I approve.
+- **It only proposes. I decide.** Nothing enters `menu.json` except through `/add-dish`.
 
 **Weekly plan**
 - Picks **3 dishes for 6 days**, each cooked at **2 portions** (1 person × 2 portions) = 6 lunches.
@@ -206,30 +213,38 @@ calorie-counted per ingredient, shop-tagged, unfound items flagged. Deliverable:
 and it's obviously correct.
 *Depends on: me handing over the 3 recipes.*
 
-**M2 — Menu web page**
+**M2 — `/add-dish` skill**
+Extracted from M1, once the work has been done by hand three times. Takes a recipe URL or pasted
+text and produces a complete, priced, calorie-counted dish in `menu.json` on my approval. Everything
+learned about shop search during M1 — ad tiles, wrong product forms, missing items — is written down
+here. Deliverable: a 4th dish added by the skill passes M1's check unchanged.
+*Sequenced here because being able to add dishes 4–15 is worth more than a page showing three.*
+
+**M3 — Menu web page**
 Browse the menu, open a dish, see photo, ingredient table with amounts + per-amount price and kcal,
 full recipe steps, prep time, per-portion kcal/protein/price. Read-only.
 
-**M3 — Pantry**
+**M4 — Pantry**
 `pantry.json` seeded with the breakfast/dinner set and targets. Editable pantry page: change
 quantities, add and remove items, all writing straight to disk. Local server with read/write
 endpoints.
 
-**M4 — Weekly planner**
+**M5 — Weekly planner**
 Pick 3 dishes for 6 days under the nutrition gate and variety rules. Diff against the pantry
 (breakfast set reserved). Emit the shopping list as names + quantities + shop. Plan page with swap.
 Plan history per date.
 
-**M5 — Cart fill skill**
+**M6 — Cart fill skill**
 Drive my logged-in Chrome, fill the Frisco cart from the plan's list, then Kuchnie Świata, stop
 before checkout, stage what was added. Verified against a real cart.
 
-**M6 — Record cart + cook/deduct**
+**M7 — Record cart + cook/deduct**
 User-triggered skill commits the staged cart into the pantry with real products and pack sizes.
 Marking a dish cooked deducts 2-portion amounts, handling open packs. Cooking history view.
 
-**M7 — Recipe finder skill**
-Search for candidates by cuisine or craving, present them with estimates, and on my approval write
-a complete dish into the menu using the M1 pipeline.
+**M8 — `/find-recipe` skill**
+Search for candidates by cuisine or craving and present them with source-stated information only. On
+my approval, hand the chosen one to `/add-dish`. Last because discovery is worth little until the
+rest of the loop runs.
 
 **Later (not v1)** — calorie tracking beyond lunch, hosting, price refresh.

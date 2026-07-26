@@ -65,7 +65,45 @@ them.
 
 ---
 
-## M2 — Menu web page
+## M2 — `/add-dish` skill
+
+The skill is a written procedure, extracted from having done M1 by hand. Its correctness is judged
+by the output it produces, not by reading the instructions.
+
+### Done when
+
+1. It takes a recipe URL **or** pasted recipe text and produces a complete dish in `menu.json`.
+2. It looks up **every** ingredient in Frisco and Kuchnie Świata, with Frisco priority.
+3. Prices and calories are scaled to the recipe amount, never to the pack.
+4. Ingredients found in neither shop are flagged and left unpriced.
+5. Recipes are converted to 2 portions, **scaling** the source's amounts if it was written for a
+   different yield.
+6. Ingredient names are carried over in the source recipe's own words.
+7. **Nothing enters `menu.json` without my explicit approval.**
+8. What was learned during M1 about shop search is written into the skill — ad tiles, wrong product
+   forms, produce that returns non-food matches, items only Kuchnie Świata carries.
+
+### How it's verified
+
+| Criterion | Check |
+|---|---|
+| 1–4, 6 | **`checks/check_menu.py`, unchanged, run on the real menu after the addition.** A 4th dish added by the skill is held to exactly the same bar as the hand-entered three. This is the whole reason M1's check is a script and not a manual pass. |
+| 5 | **Manual against the source page.** Confirm the amounts were scaled to 2 portions and not copied verbatim. A script cannot know the source's yield. |
+| 6 | **Manual, same as M1.** Confirm the names are the recipe's words, not shop product names. The check can only see that a name exists, not that it wasn't normalised. |
+| 7 | **Manual, and non-negotiable.** If a dish ever appears in `menu.json` I didn't approve, the milestone fails. |
+| 1 (both inputs) | Add one dish from a URL and one from pasted text. Both must work. |
+| 8 | **Manual read of the skill.** If it says nothing M1 didn't already know, the extraction didn't happen. |
+
+### Reject if
+
+- A dish is added without my approval.
+- A skill-added dish would fail `checks/check_menu.py`.
+- Any price or calorie figure was estimated instead of looked up.
+- The skill re-derives shop behaviour from scratch instead of carrying M1's findings forward.
+
+---
+
+## M3 — Menu web page
 
 ### Done when
 
@@ -85,7 +123,7 @@ the one thing that isn't visible by looking.
 
 ---
 
-## M3 — Pantry
+## M4 — Pantry
 
 ### Done when
 
@@ -112,7 +150,7 @@ the one thing that isn't visible by looking.
 
 ---
 
-## M4 — Weekly planner
+## M5 — Weekly planner
 
 This is the rule-heavy milestone. It gets the most automated coverage, because a wrong plan looks
 exactly like a right one.
@@ -158,7 +196,7 @@ exactly like a right one.
 
 ---
 
-## M5 — Cart fill skill
+## M6 — Cart fill skill
 
 Browser automation against live shops. Correctness here is judged against a **real cart**, not a
 test double — there is no honest way to fake it.
@@ -197,7 +235,7 @@ test double — there is no honest way to fake it.
 
 ---
 
-## M6 — Record cart + cook/deduct
+## M7 — Record cart + cook/deduct
 
 Persisted state. Errors here compound silently, so this gets real automated coverage.
 
@@ -221,7 +259,7 @@ Persisted state. Errors here compound silently, so this gets real automated cove
 |---|---|
 | 2, 3, 4, 5 | `checks/check_record_cart.py` — automated against a fixture staged cart. Assert real product names and pack sizes landed, the ingredient link exists, no targets were added, and the pending file is gone. Then a failure case: a malformed staged file leaves both `pantry.json` and the pending file untouched. |
 | 6, 7, 8 | `checks/check_cook.py` — automated. Cook a fixture dish, assert the expected pantry deltas on the linked items and nothing else. Then undo and **assert the pantry is byte-identical to before the cook.** Round-tripping is the cheap way to catch deduction bugs. |
-| 1 | **Manual code read** plus the fact that nothing chains the two skills. Also asserted in M5: after cart fill, the pantry is unchanged. |
+| 1 | **Manual code read** plus the fact that nothing chains the two skills. Also asserted in M6: after cart fill, the pantry is unchanged. |
 | 9 | **Manual.** Visible by looking. |
 
 ### Reject if
@@ -232,34 +270,24 @@ Persisted state. Errors here compound silently, so this gets real automated cove
 
 ---
 
-## M7 — Recipe finder skill
+## M8 — `/find-recipe` skill
 
 ### Done when
 
 1. Given a cuisine or craving, it returns candidates with source link, prep time, ingredient
    overview, and any source-stated nutrition **marked unverified**.
 2. **It performs no shop lookups and computes no prices at the candidate stage.**
-3. **Nothing enters `menu.json` without my explicit approval.**
-4. On approval it produces a dish that passes every M1 criterion — full per-ingredient shop lookup,
-   prices and calories scaled to the recipe amount, shop tags with Frisco priority, unfound items
-   flagged.
-5. Recipes are converted to 2 portions, scaling the source's amounts if it was written for a
-   different yield.
+3. It does not write to `menu.json` itself. An approved candidate is handed to `/add-dish`.
 
 ### How it's verified
 
-| Criterion | Check |
-|---|---|
-| 4 | **`checks/check_menu.py`, unchanged, run on the real menu after each addition.** A dish added by the skill is held to exactly the same bar as a hand-entered one. This is the whole point of writing M1's check as a script. |
-| 1, 2 | **Manual.** I can see whether candidates arrived with prices attached. |
-| 3 | **Manual, and non-negotiable.** If a dish ever appears in `menu.json` I didn't approve, the milestone fails. |
-| 5 | **Manual against the source page** for the first few dishes — confirm the amounts were scaled and not copied. |
+**Manual.** I can see whether candidates arrived with prices attached, and whether anything reached
+the menu without going through `/add-dish`.
 
 ### Reject if
 
-- A dish is added without my approval.
-- A skill-added dish would fail M1's check.
 - Candidate results triggered shop lookups.
+- It writes to `menu.json` directly.
 
 ---
 
@@ -287,10 +315,10 @@ Runs without me. Non-zero exit on any failure. The real `data/` directory is nev
 
 Two places where I want a second pair of eyes rather than a green script:
 
-- **After M1 and again after M7's first added dish** — have a fresh model read the dish against its
-  source page and answer: are the ingredient names the recipe's own words, are the amounts right for
-  2 portions, and is anything priced that shouldn't be? Name normalisation and quietly invented
+- **After M1, and again on M2's first skill-added dish** — have a fresh model read the dish against
+  its source page and answer: are the ingredient names the recipe's own words, are the amounts right
+  for 2 portions, and is anything priced that shouldn't be? Name normalisation and quietly invented
   numbers are exactly the failures a script can't see.
-- **After M5's first real cart** — before I check out, have the cart read back against the shopping
+- **After M6's first real cart** — before I check out, have the cart read back against the shopping
   list independently. Off-plan items in the cart cost real money, and that failure has already
   happened once on this project.
