@@ -1,4 +1,948 @@
 {
-  "updated_at": null,
-  "dishes": []
+  "updated_at": "2026-07-27",
+  "dishes": [
+    {
+      "id": "chili-con-carne",
+      "name": "Chili con carne z ryżem",
+      "cuisine": "meksykańska",
+      "portions": 2,
+      "source": "https://www.youtube.com/watch?v=QfjbGlsAq6A",
+      "source_note": "Video states the spice-blend amounts only. Main amounts, rice, cheddar, sour cream and lime specified by the user; beef stock deliberately omitted. Ground oregano is the user's substitution for the video's whole Mexican oregano.",
+      "photo": "site/img/chili-con-carne.jpg",
+      "time": {
+        "prep_min": 20,
+        "cook_min": 40,
+        "passive_min": 0
+      },
+      "rating": null,
+      "components": [
+        {
+          "name": "Chili powder",
+          "ingredients": [
+            {
+              "name": "cumin seed",
+              "amount": 2,
+              "unit": "tsp",
+              "buy": {
+                "amount": 4,
+                "unit": "g"
+              },
+              "shop": null,
+              "price_pln": null,
+              "kcal": null,
+              "protein_g": null,
+              "flagged": true,
+              "note": "Whole cumin seed stocked by neither Frisco nor Kuchnie Świata — both carry ground only"
+            },
+            {
+              "name": "coriander seed",
+              "amount": 1,
+              "unit": "tsp",
+              "buy": {
+                "amount": 1.8,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.42,
+              "kcal": 6.1,
+              "protein_g": 0.3,
+              "nutrition_source": "frisco",
+              "product_priced_against": "KAMIS Kolendra (nasiona) 15 g 232,67 zł/kg Cena 3,49 zł"
+            },
+            {
+              "name": "ground oregano",
+              "amount": 2,
+              "unit": "tsp",
+              "buy": {
+                "amount": 3,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.83,
+              "kcal": 8.0,
+              "protein_g": 0.3,
+              "nutrition_source": "reference",
+              "product_priced_against": "KOTANYI Oregano otarte 10 g 275,00 zł/kg Cena 2,75 zł"
+            },
+            {
+              "name": "paprika",
+              "amount": 1,
+              "unit": "Tbsp",
+              "buy": {
+                "amount": 6.9,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.48,
+              "kcal": 19.5,
+              "protein_g": 1.0,
+              "nutrition_source": "reference",
+              "product_priced_against": "PRYMAT Papryka słodka mielona XL 50 g 69,80 zł/kg Cena 3,49 zł"
+            },
+            {
+              "name": "smoked paprika",
+              "amount": 1,
+              "unit": "tsp",
+              "buy": {
+                "amount": 2.3,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.27,
+              "kcal": 6.5,
+              "protein_g": 0.3,
+              "nutrition_source": "reference",
+              "product_priced_against": "KOTANYI Papryka wędzona słodka (mielona) 22 g 117,73 zł/kg Cena 2,59 zł"
+            },
+            {
+              "name": "cayenne pepper",
+              "amount": 0.25,
+              "unit": "tsp",
+              "buy": {
+                "amount": 0.45,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.05,
+              "kcal": 1.4,
+              "protein_g": 0.1,
+              "nutrition_source": "reference",
+              "product_priced_against": "KOTANYI Pieprz cayenne mielony 25 g 110,00 zł/kg Cena 2,75 zł"
+            },
+            {
+              "name": "black pepper",
+              "amount": 0.25,
+              "unit": "tsp",
+              "buy": {
+                "amount": 0.6,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.05,
+              "kcal": 1.5,
+              "protein_g": 0.1,
+              "nutrition_source": "reference",
+              "product_priced_against": "PRYMAT Pieprz czarny mielony XL 50 g 75,80 zł/kg Cena 3,79 zł"
+            }
+          ]
+        },
+        {
+          "name": "Chili",
+          "ingredients": [
+            {
+              "name": "olive oil",
+              "amount": 3,
+              "unit": "Tbsp",
+              "buy": {
+                "amount": 45,
+                "unit": "ml"
+              },
+              "shop": "frisco",
+              "price_pln": 2.43,
+              "kcal": 372.6,
+              "protein_g": 0.0,
+              "nutrition_source": "frisco",
+              "product_priced_against": "MONINI CLASSICO Oliwa z oliwek extra vergine 500 ml 53,98 zł/l Cena 26,99 zł"
+            },
+            {
+              "name": "onion",
+              "amount": 1,
+              "unit": "szt",
+              "buy": {
+                "amount": 150,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.45,
+              "kcal": 63.0,
+              "protein_g": 2.1,
+              "nutrition_source": "frisco",
+              "product_priced_against": "FRISCO FRESH Cebula 6-12 szt. (2,99 zł/kg)"
+            },
+            {
+              "name": "garlic",
+              "amount": 4,
+              "unit": "ząbek",
+              "buy": {
+                "amount": 12,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 1.06,
+              "kcal": 17.5,
+              "protein_g": 0.8,
+              "nutrition_source": "frisco",
+              "product_priced_against": "FRISCO FRESH Czosnek biały 1 główka Polski 30 g 88,33 zł/kg Cena 2,65 zł"
+            },
+            {
+              "name": "red bell pepper",
+              "amount": 1,
+              "unit": "szt",
+              "buy": {
+                "amount": 180,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 2.31,
+              "kcal": 55.8,
+              "protein_g": 2.3,
+              "nutrition_source": "reference",
+              "product_priced_against": "FRISCO FRESH Papryka czerwona 2-4 szt. (12,82 zł/kg)"
+            },
+            {
+              "name": "jalapeno",
+              "amount": 1,
+              "unit": "szt",
+              "buy": {
+                "amount": 20,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 1.56,
+              "kcal": 5.8,
+              "protein_g": 0.2,
+              "nutrition_source": "reference",
+              "product_priced_against": "FRISCO FRESH Papryka Jalapeno zielona 13 -15 szt ~300 g 77,97 zł/kg Cena 23,39 zł"
+            },
+            {
+              "name": "tomato paste",
+              "amount": 3,
+              "unit": "Tbsp",
+              "buy": {
+                "amount": 48,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 1.39,
+              "kcal": 39.4,
+              "protein_g": 2.1,
+              "nutrition_source": "reference",
+              "product_priced_against": "PUDLISZKI Koncentrat pomidorowy (z polskich pomidorów) 190 g 28,89 zł/kg Cena 5,49 zł"
+            },
+            {
+              "name": "ground beef",
+              "amount": 500,
+              "unit": "g",
+              "buy": {
+                "amount": 500,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 23.73,
+              "kcal": 1270.0,
+              "protein_g": 86.0,
+              "nutrition_source": "reference",
+              "product_priced_against": "SOKOŁÓW Mięso mielone wołowe 400 g (47,47 zł/kg)"
+            },
+            {
+              "name": "red kidney beans",
+              "amount": 1,
+              "unit": "puszka",
+              "buy": {
+                "amount": 400,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 4.69,
+              "kcal": 242.4,
+              "protein_g": 19.4,
+              "nutrition_source": "frisco",
+              "note": "400 g can, ~240 g drained; nutrition on the drained weight",
+              "product_priced_against": "DAWTONA Fasola czerwona 400 g 11,72 zł/kg Cena 4,69 zł"
+            },
+            {
+              "name": "fire-roasted tomatoes",
+              "amount": 1,
+              "unit": "puszka",
+              "buy": {
+                "amount": 400,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 6.59,
+              "kcal": 104.0,
+              "protein_g": 4.8,
+              "nutrition_source": "frisco",
+              "note": "Frisco stocks no fire-roasted tomato; priced against MUTTI chopped",
+              "product_priced_against": "MUTTI Pomidory drobno krojone (bez skórki) 400 g 16,47 zł/kg friscontowa cena Cena 6,59 zł"
+            },
+            {
+              "name": "salt",
+              "amount": 1,
+              "unit": "tsp",
+              "buy": {
+                "amount": 6,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.04,
+              "kcal": 0.0,
+              "protein_g": 0.0,
+              "nutrition_source": "frisco",
+              "product_priced_against": "PRYMAT Sól morska jodowana drobnoziarnista 1 kg 6,59 zł/kg Cena 6,59 zł"
+            }
+          ]
+        },
+        {
+          "name": "Dodatki",
+          "ingredients": [
+            {
+              "name": "jasmine rice",
+              "amount": 200,
+              "unit": "g",
+              "buy": {
+                "amount": 200,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 2.06,
+              "kcal": 712.0,
+              "protein_g": 14.2,
+              "nutrition_source": "reference",
+              "note": "100 g per portion, cooked separately",
+              "product_priced_against": "KRESTO HORECA Ryż jaśminowy XXL 2 kg 10,29 zł/kg Cena 20,59 zł"
+            },
+            {
+              "name": "cheddar cheese",
+              "amount": 100,
+              "unit": "g",
+              "buy": {
+                "amount": 100,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 4.5,
+              "kcal": 418.0,
+              "protein_g": 25.0,
+              "nutrition_source": "frisco",
+              "product_priced_against": "APETINA Ser tarty Red Cheddar 200 g 44,95 zł/kg Cena 8,99 zł"
+            },
+            {
+              "name": "sour cream",
+              "amount": 100,
+              "unit": "g",
+              "buy": {
+                "amount": 100,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 1.4,
+              "kcal": 191.0,
+              "protein_g": 2.5,
+              "nutrition_source": "frisco",
+              "product_priced_against": "PIĄTNICA Śmietana 18% 200 g 13,95 zł/kg friscontowa cena Cena 2,79 zł"
+            },
+            {
+              "name": "lime",
+              "amount": 0.5,
+              "unit": "szt",
+              "buy": {
+                "amount": 35,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.75,
+              "kcal": 10.5,
+              "protein_g": 0.2,
+              "nutrition_source": "reference",
+              "note": "1/4 lime per portion",
+              "product_priced_against": "FRISCO FRESH Limonka 1szt. 70 g 21,29 zł/kg Promocja Cena promocyjna 1,49 zł 1,71 zł cena przed obniżką"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "Toast the cumin and coriander seed in a dry pan over medium heat until aromatic, then cool to room temperature and grind.",
+        "Whisk the ground seed together with the oregano, both paprikas, cayenne and black pepper to make the chili powder.",
+        "Heat the olive oil in a Dutch oven over medium. Sweat the onion with a pinch of salt 5–7 minutes without colouring it.",
+        "Add the garlic and cook 1 minute, then the red bell pepper and jalapeño until glossy and just tender.",
+        "Add the chili powder to the hot pan and let it bloom, then add the tomato paste and brown it.",
+        "Add the beef, breaking it up, and brown properly before any liquid goes in. Season.",
+        "Add the beans and the tomatoes, bring to a low boil, then simmer 30 minutes.",
+        "Taste for salt and heat. Cook the rice separately, 100 g per portion.",
+        "Serve over the rice with grated cheddar, sour cream and a squeeze of lime."
+      ],
+      "flags": [
+        "ingredient_not_found",
+        "nutrition_estimated"
+      ],
+      "per_portion": {
+        "kcal": 1772,
+        "protein_g": 80.8,
+        "price_pln": 27.53
+      }
+    },
+    {
+      "id": "chicken-tikka-air-fryer",
+      "name": "Kurczak tikka z frytkownicy powietrznej",
+      "cuisine": "indyjska",
+      "portions": 2,
+      "source": "https://www.youtube.com/watch?v=0plYffjo39U",
+      "source_note": "Amounts from the written recipe at epicurious.com/recipes/food/views/ba-syn-air-fryer-chicken-tikka (stated yield 2–4 servings; taken at 2). Rice chosen by the user from the recipe's own 'naan or cooked rice' serving suggestion.",
+      "photo": "site/img/chicken-tikka-air-fryer.jpg",
+      "time": {
+        "prep_min": 15,
+        "cook_min": 30,
+        "passive_min": 15
+      },
+      "rating": null,
+      "components": [
+        {
+          "name": "Marynata",
+          "ingredients": [
+            {
+              "name": "garlic",
+              "amount": 8,
+              "unit": "ząbek",
+              "buy": {
+                "amount": 24,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 2.12,
+              "kcal": 35.0,
+              "protein_g": 1.5,
+              "nutrition_source": "frisco",
+              "product_priced_against": "FRISCO FRESH Czosnek biały 1 główka Polski 30 g 88,33 zł/kg Cena 2,65 zł"
+            },
+            {
+              "name": "ginger",
+              "amount": 1,
+              "unit": "cal",
+              "buy": {
+                "amount": 12,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.26,
+              "kcal": 8.0,
+              "protein_g": 0.3,
+              "nutrition_source": "frisco",
+              "product_priced_against": "FRISCO FRESH Imbir świeży kłącze 1 szt. ~200 g 21,45 zł/kg Cena 4,29 zł"
+            },
+            {
+              "name": "greek yogurt",
+              "amount": 0.5,
+              "unit": "cup",
+              "buy": {
+                "amount": 120,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 1.34,
+              "kcal": 138.0,
+              "protein_g": 4.3,
+              "nutrition_source": "frisco",
+              "product_priced_against": "MLEKOVITA Jogurt naturalny typu greckiego 400 g 11,13 zł/kg Cena 4,45 zł"
+            },
+            {
+              "name": "lemon",
+              "amount": 0.25,
+              "unit": "cup",
+              "buy": {
+                "amount": 60,
+                "unit": "ml"
+              },
+              "shop": "frisco",
+              "price_pln": 1.33,
+              "kcal": 13.2,
+              "protein_g": 0.2,
+              "nutrition_source": "reference",
+              "note": "juice of ~2 lemons",
+              "product_priced_against": "FRISCO FRESH Cytryna 1szt 115 g 22,17 zł/kg Cena 2,55 zł"
+            },
+            {
+              "name": "vegetable oil",
+              "amount": 2,
+              "unit": "Tbsp",
+              "buy": {
+                "amount": 30,
+                "unit": "ml"
+              },
+              "shop": "frisco",
+              "price_pln": 0.23,
+              "kcal": 270.0,
+              "protein_g": 0.0,
+              "nutrition_source": "frisco",
+              "product_priced_against": "KUJAWSKI Olej rzepakowy z pierwszego tłoczenia 1 l 7,79 zł/l friscontowa cena Cena 7,79 zł"
+            },
+            {
+              "name": "curry powder",
+              "amount": 1,
+              "unit": "Tbsp",
+              "buy": {
+                "amount": 7.5,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.71,
+              "kcal": 19.8,
+              "protein_g": 0.6,
+              "nutrition_source": "frisco",
+              "product_priced_against": "PRYMAT Curry 20 g 94,50 zł/kg Cena 1,89 zł"
+            },
+            {
+              "name": "paprika",
+              "amount": 1,
+              "unit": "Tbsp",
+              "buy": {
+                "amount": 6.9,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.48,
+              "kcal": 19.5,
+              "protein_g": 1.0,
+              "nutrition_source": "reference",
+              "product_priced_against": "PRYMAT Papryka słodka mielona XL 50 g 69,80 zł/kg Cena 3,49 zł"
+            },
+            {
+              "name": "salt",
+              "amount": 2,
+              "unit": "tsp",
+              "buy": {
+                "amount": 10,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.07,
+              "kcal": 0.0,
+              "protein_g": 0.0,
+              "nutrition_source": "frisco",
+              "product_priced_against": "PRYMAT Sól morska jodowana drobnoziarnista 1 kg 6,59 zł/kg Cena 6,59 zł"
+            },
+            {
+              "name": "cayenne pepper",
+              "amount": 0.5,
+              "unit": "tsp",
+              "buy": {
+                "amount": 0.9,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.1,
+              "kcal": 2.9,
+              "protein_g": 0.1,
+              "nutrition_source": "reference",
+              "product_priced_against": "KOTANYI Pieprz cayenne mielony 25 g 110,00 zł/kg Cena 2,75 zł"
+            },
+            {
+              "name": "ground cardamom",
+              "amount": 0.5,
+              "unit": "tsp",
+              "buy": {
+                "amount": 1,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.49,
+              "kcal": 3.1,
+              "protein_g": 0.1,
+              "nutrition_source": "reference",
+              "product_priced_against": "KOTANYI Kardamon mielony 10 g 495,00 zł/kg Cena 4,95 zł"
+            }
+          ]
+        },
+        {
+          "name": "Kurczak",
+          "ingredients": [
+            {
+              "name": "chicken thighs",
+              "amount": 454,
+              "unit": "g",
+              "buy": {
+                "amount": 454,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 14.85,
+              "kcal": 549.3,
+              "protein_g": 89.4,
+              "nutrition_source": "reference",
+              "note": "1 lb, about 4 thighs, halved crosswise",
+              "product_priced_against": "FRISCO FRESH Mięso z udźca kurczaka (440g-660g) ~550 g 32,71 zł/kg Cena 17,99 zł"
+            },
+            {
+              "name": "oil spray",
+              "amount": 1,
+              "unit": "szt",
+              "buy": {
+                "amount": 1,
+                "unit": "szt"
+              },
+              "shop": "frisco",
+              "optional": true,
+              "price_pln": 0.09,
+              "kcal": null,
+              "protein_g": null,
+              "note": "for the air-fryer basket",
+              "product_priced_against": "MONINI CLASSICO Oliwa z oliwek extra vergine (spray) 200 ml 93,45 zł/l Promocja Cena promocyjna 18,69 zł 21,59 zł najniższa cena z"
+            }
+          ]
+        },
+        {
+          "name": "Do podania",
+          "ingredients": [
+            {
+              "name": "salt",
+              "amount": 1,
+              "unit": "szczypta",
+              "buy": {
+                "amount": 1,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "to_taste": true,
+              "price_pln": 0.01,
+              "kcal": null,
+              "protein_g": null,
+              "note": "flaky sea salt, to finish",
+              "product_priced_against": "PRYMAT Sól morska jodowana drobnoziarnista 1 kg 6,59 zł/kg Cena 6,59 zł"
+            },
+            {
+              "name": "cucumber",
+              "amount": 150,
+              "unit": "g",
+              "buy": {
+                "amount": 150,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 1.0,
+              "kcal": 22.5,
+              "protein_g": 1.1,
+              "nutrition_source": "reference",
+              "product_priced_against": "FRISCO FRESH Ogórki krótkie 2-4 szt. ~600 g 6,65 zł/kg friscontowa cena Cena 3,99 zł"
+            },
+            {
+              "name": "red onion",
+              "amount": 80,
+              "unit": "g",
+              "buy": {
+                "amount": 80,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.43,
+              "kcal": 32.0,
+              "protein_g": 0.9,
+              "nutrition_source": "reference",
+              "product_priced_against": "FRISCO FRESH Cebula czerwona 3-7 szt. ~650 g 5,37 zł/kg Cena 3,49 zł"
+            },
+            {
+              "name": "jasmine rice",
+              "amount": 200,
+              "unit": "g",
+              "buy": {
+                "amount": 200,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 2.06,
+              "kcal": 712.0,
+              "protein_g": 14.2,
+              "nutrition_source": "reference",
+              "note": "100 g per portion",
+              "product_priced_against": "KRESTO HORECA Ryż jaśminowy XXL 2 kg 10,29 zł/kg Cena 20,59 zł"
+            },
+            {
+              "name": "lemon",
+              "amount": 0.5,
+              "unit": "szt",
+              "buy": {
+                "amount": 60,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "optional": true,
+              "price_pln": 1.33,
+              "kcal": null,
+              "protein_g": null,
+              "note": "wedges, for squeezing",
+              "product_priced_against": "FRISCO FRESH Cytryna 1szt 115 g 22,17 zł/kg Cena 2,55 zł"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "Mix the grated garlic and ginger with the yogurt, lemon juice, oil, curry powder, paprika, salt, cayenne and cardamom in a medium bowl.",
+        "Add the halved chicken thighs and turn to coat. Rest at room temperature at least 15 minutes, or cover and chill up to 12 hours.",
+        "Heat the air fryer to 200°C. Coat the basket lightly with oil spray and arrange the chicken in a single layer — the pieces may touch.",
+        "Cook 10 minutes, turn, then cook 15–20 minutes more until cooked through and charred in spots.",
+        "Finish with flaky salt. Serve with the cucumber, sliced red onion, rice and lemon wedges."
+      ],
+      "flags": [
+        "nutrition_estimated"
+      ],
+      "per_portion": {
+        "kcal": 913,
+        "protein_g": 56.9,
+        "price_pln": 12.73
+      }
+    },
+    {
+      "id": "losos-smazony-z-ziemniakami",
+      "name": "Łosoś smażony z ziemniakami i sałatką",
+      "cuisine": "europejska",
+      "portions": 1,
+      "source": "https://www.youtube.com/watch?v=mxa-4hN1-qM",
+      "source_note": "The video is a technique lesson and states no amounts and no yield — it supplies the searing method only. Every amount here, and the potatoes, salad and vinaigrette, were specified by the user. Salad is deliberately oversized to carry over to dinner.",
+      "photo": "site/img/losos-smazony-z-ziemniakami.jpg",
+      "time": {
+        "prep_min": 15,
+        "cook_min": 35,
+        "passive_min": 0
+      },
+      "rating": null,
+      "components": [
+        {
+          "name": "Danie",
+          "ingredients": [
+            {
+              "name": "salmon fillet",
+              "amount": 200,
+              "unit": "g",
+              "buy": {
+                "amount": 200,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 18.88,
+              "kcal": 390.0,
+              "protein_g": 38.0,
+              "nutrition_source": "frisco",
+              "note": "skin on",
+              "product_priced_against": "FRISCO FISH Łosoś norweski filet extra ze skórą, surowy (94,39 zł/kg)"
+            },
+            {
+              "name": "potatoes",
+              "amount": 300,
+              "unit": "g",
+              "buy": {
+                "amount": 300,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.81,
+              "kcal": 231.0,
+              "protein_g": 6.0,
+              "nutrition_source": "reference",
+              "product_priced_against": "FRISCO FRESH Ziemniaki wczesne krajowe ~2 kg 2,69 zł/kg Cena 5,39 zł"
+            },
+            {
+              "name": "olive oil",
+              "amount": 2,
+              "unit": "Tbsp",
+              "buy": {
+                "amount": 30,
+                "unit": "ml"
+              },
+              "shop": "frisco",
+              "price_pln": 1.62,
+              "kcal": 248.4,
+              "protein_g": 0.0,
+              "nutrition_source": "frisco",
+              "note": "1 Tbsp to sear, 1 Tbsp for the potatoes",
+              "product_priced_against": "MONINI CLASSICO Oliwa z oliwek extra vergine 500 ml 53,98 zł/l Cena 26,99 zł"
+            },
+            {
+              "name": "salt",
+              "amount": 1,
+              "unit": "szczypta",
+              "buy": {
+                "amount": 1,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "to_taste": true,
+              "price_pln": 0.01,
+              "kcal": null,
+              "protein_g": null,
+              "product_priced_against": "PRYMAT Sól morska jodowana drobnoziarnista 1 kg 6,59 zł/kg Cena 6,59 zł"
+            },
+            {
+              "name": "black pepper",
+              "amount": 1,
+              "unit": "szczypta",
+              "buy": {
+                "amount": 1,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "to_taste": true,
+              "price_pln": 0.08,
+              "kcal": null,
+              "protein_g": null,
+              "product_priced_against": "PRYMAT Pieprz czarny mielony XL 50 g 75,80 zł/kg Cena 3,79 zł"
+            }
+          ]
+        },
+        {
+          "name": "Sałatka",
+          "ingredients": [
+            {
+              "name": "cherry tomatoes",
+              "amount": 200,
+              "unit": "g",
+              "buy": {
+                "amount": 200,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 5.27,
+              "kcal": 36.0,
+              "protein_g": 1.8,
+              "nutrition_source": "frisco",
+              "product_priced_against": "FRISCO FRESH Pomidory Cherry 250 g 26,36 zł/kg friscontowa cena Cena 6,59 zł"
+            },
+            {
+              "name": "lettuce",
+              "amount": 100,
+              "unit": "g",
+              "buy": {
+                "amount": 100,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 2.27,
+              "kcal": 15.0,
+              "protein_g": 1.4,
+              "nutrition_source": "frisco",
+              "product_priced_against": "FRISCO FRESH Sałata masłowa 180 g 22,72 zł/kg Cena 4,09 zł"
+            },
+            {
+              "name": "arugula",
+              "amount": 50,
+              "unit": "g",
+              "buy": {
+                "amount": 50,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 2.48,
+              "kcal": 12.5,
+              "protein_g": 1.3,
+              "nutrition_source": "reference",
+              "product_priced_against": "MIOORTO Rukola 100 g 49,50 zł/kg Cena 4,95 zł"
+            },
+            {
+              "name": "black olives",
+              "amount": 80,
+              "unit": "g",
+              "buy": {
+                "amount": 80,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 2.38,
+              "kcal": 107.2,
+              "protein_g": 0.4,
+              "nutrition_source": "frisco",
+              "note": "drained",
+              "product_priced_against": "OLE! Oliwki drylowane czarne 225 g 29,73 zł/kg Cena 6,69 zł"
+            },
+            {
+              "name": "salad cheese",
+              "amount": 100,
+              "unit": "g",
+              "buy": {
+                "amount": 100,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 2.18,
+              "kcal": 218.0,
+              "protein_g": 10.0,
+              "nutrition_source": "frisco",
+              "product_priced_against": "FAVITA Ser sałatkowo-kanapkowy tłusty 18% 270 g 21,81 zł/kg Cena 5,89 zł"
+            }
+          ]
+        },
+        {
+          "name": "Winegret",
+          "ingredients": [
+            {
+              "name": "olive oil",
+              "amount": 3,
+              "unit": "Tbsp",
+              "buy": {
+                "amount": 45,
+                "unit": "ml"
+              },
+              "shop": "frisco",
+              "price_pln": 2.43,
+              "kcal": 372.6,
+              "protein_g": 0.0,
+              "nutrition_source": "frisco",
+              "product_priced_against": "MONINI CLASSICO Oliwa z oliwek extra vergine 500 ml 53,98 zł/l Cena 26,99 zł"
+            },
+            {
+              "name": "cider vinegar",
+              "amount": 1,
+              "unit": "Tbsp",
+              "buy": {
+                "amount": 15,
+                "unit": "ml"
+              },
+              "shop": "frisco",
+              "price_pln": 0.31,
+              "kcal": 3.1,
+              "protein_g": 0.0,
+              "nutrition_source": "reference",
+              "product_priced_against": "BRIVIO Ocet jabłkowy (niefiltrowany) BIO 500 ml 20,58 zł/l Cena 10,29 zł"
+            },
+            {
+              "name": "dijon mustard",
+              "amount": 1,
+              "unit": "tsp",
+              "buy": {
+                "amount": 5,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.11,
+              "kcal": 7.9,
+              "protein_g": 0.4,
+              "nutrition_source": "frisco",
+              "product_priced_against": "DEVELEY PREMIUM Musztarda Dijon bezglutenowa 270 g 22,19 zł/kg Cena 5,99 zł"
+            },
+            {
+              "name": "garlic",
+              "amount": 1,
+              "unit": "ząbek",
+              "buy": {
+                "amount": 3,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.26,
+              "kcal": 4.4,
+              "protein_g": 0.2,
+              "nutrition_source": "frisco",
+              "note": "minced",
+              "product_priced_against": "FRISCO FRESH Czosnek biały 1 główka Polski 30 g 88,33 zł/kg Cena 2,65 zł"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "Halve the potatoes, toss with 1 Tbsp olive oil and salt, and roast until tender and browned.",
+        "Season the salmon with salt and pepper, then pat the skin dry with a paper towel — wet skin sticks and will not crisp.",
+        "Heat 1 Tbsp olive oil in a pan over medium-high until it shimmers and lightly smokes.",
+        "Lay the fillet in skin side down, away from you. Leave it alone and cook most of the way through on the skin.",
+        "When it releases from the pan by itself, turn it and finish on the flesh side over lower heat until just rosy in the centre.",
+        "Rest skin side up on a rack so the skin stays crisp.",
+        "Whisk the vinaigrette: olive oil, cider vinegar, Dijon and minced garlic.",
+        "Combine the tomatoes, lettuce, arugula, olives and salad cheese. Dress at the table, not in advance."
+      ],
+      "flags": [
+        "nutrition_estimated"
+      ],
+      "per_portion": {
+        "kcal": 1646,
+        "protein_g": 59.5,
+        "price_pln": 39.0
+      }
+    }
+  ]
 }
