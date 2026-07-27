@@ -238,11 +238,12 @@ rather than nothing when it has no match, so read the names and do not assume th
 relevant; and prices scraped by climbing the DOM from a product link pick up a neighbouring tile's
 figure. Read the price off the product's own text (`… 368g LKK 18,19 zł/szt`) instead.
 
-**Non-purchased ingredients.** Recipes list things you do not buy — water above all. The schema has
-no `not_purchased` marker and `check_menu.py` requires a price on any line that is not `flagged`,
-so a water line written as `to_taste` **fails the check**. Until a proper marker exists, write it
-as `flagged` with a note; it is literally true that no shop supplies it. Do not give it a price of
-0 — that is a claim, not an absence.
+**Non-purchased ingredients — leave them out.** Recipes list things you do not buy, water above all.
+**Do not carry a water line at all.** It has no place on a shopping list, and every way of encoding
+it is wrong: `to_taste` with no price fails the check, a price of `0` claims a shop sells it free,
+and `flagged` would put tap water on the list of ingredients the user reviews as unobtainable. Keep
+it in the method step, which is where it belongs, and note the omission in `source_note`. The same
+goes for anything else the kitchen simply has — ice, boiling water for blanching.
 
 **Sources**
 

@@ -952,7 +952,7 @@
       "cuisine": "chińska",
       "portions": 2,
       "source": "https://redhousespice.com/mapo-tofu/",
-      "source_note": "Amounts and yield (2 servings) taken verbatim from the recipe's JSON-LD; no scaling was needed. Jasmine rice at 100 g per portion is the user's addition — the source names steamed rice as a serving suggestion without an amount. Two product substitutions are noted on their lines. The source states 584 kcal per serving; this dish's lines compute to 590 kcal per serving before rice, an independent 1% cross-check.",
+      "source_note": "Amounts and yield (2 servings) taken verbatim from the recipe's JSON-LD; no scaling was needed. Jasmine rice at 100 g per portion is the user's addition — the source names steamed rice as a serving suggestion without an amount. Two product substitutions are noted on their lines. The source states 584 kcal per serving; this dish's lines compute to 590 kcal per serving before rice, an independent 1% cross-check. The recipe's 400 ml of water is not carried as an ingredient line — it is not bought, so it has no place on a shopping list; step 4 still calls for it.",
       "photo": "site/img/mapo-tofu.jpg",
       "time": {
         "prep_min": 8,
@@ -1118,21 +1118,6 @@
               "protein_g": null,
               "flagged": true,
               "note": "Stocked by neither Frisco nor Kuchnie Świata. Dry sherry is the usual swap"
-            },
-            {
-              "name": "water",
-              "amount": 400,
-              "unit": "ml",
-              "buy": {
-                "amount": 400,
-                "unit": "ml"
-              },
-              "shop": null,
-              "price_pln": null,
-              "kcal": null,
-              "protein_g": null,
-              "flagged": true,
-              "note": "Tap water — bought in neither shop, so flagged and unpriced. The schema has no 'not_purchased' marker, and flagged is the only honest fit: it is genuinely not obtainable from Frisco or Kuchnie Świata"
             },
             {
               "name": "cornstarch",
