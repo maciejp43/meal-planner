@@ -359,6 +359,81 @@ button.link {
   cursor: pointer;
 }
 
+/* ---------- plan ---------- */
+
+.plan-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 8px;
+}
+
+/* A plan outside the kcal band is allowed but must never look normal. */
+.plan-summary.off-target {
+  border-color: #e8b894;
+  background: var(--warn-bg);
+}
+
+.plan-summary b { display: block; font-size: 20px; letter-spacing: -0.01em; }
+.plan-summary span { display: block; font-size: 12.5px; color: var(--ink-soft); margin-top: 2px; }
+
+.plan-dish {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.plan-dish-main { flex: 1 1 300px; }
+.plan-dish-main a { font-weight: 600; text-decoration: none; }
+.plan-dish-main a:hover { text-decoration: underline; }
+.plan-dish-main .meta { display: block; font-size: 13px; margin-top: 2px; }
+
+select.swap {
+  font: inherit;
+  font-size: 13px;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--ink);
+  max-width: 15em;
+}
+
+button.primary {
+  font: inherit;
+  padding: 7px 16px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.count-inline {
+  font-size: 12px;
+  color: var(--ink-soft);
+  background: #f1efeb;
+  border-radius: 20px;
+  padding: 1px 8px;
+  margin-left: 4px;
+}
+
+table.ing.list { table-layout: auto; }
+table.ing.list td.qty {
+  width: 6.5em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  vertical-align: top;
+}
+table.ing.list td.shopcell { width: 9em; text-align: right; vertical-align: top; }
+
 .error {
   background: var(--warn-bg);
   color: var(--warn-ink);

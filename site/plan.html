@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plan tygodnia — planer obiadów</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <h1>Plan tygodnia</h1>
+      <nav><a href="menu.html">Menu</a> <a href="pantry.html">Spiżarnia</a>
+           <a href="plan.html">Plan</a></nav>
+      <span class="count" id="status"></span>
+    </div>
+    <main id="view">Wczytywanie…</main>
+  </div>
+
+  <script src="common.js"></script>
+  <script>
+  // Read-and-swap view over data/plan.json. Every rule lives in scripts/plan.py;
+  // this page only shows the result and asks the server to recompute after a swap.
+  // Swapping posts all three dish ids, so the plan is always rebuilt whole — the
+  // nutrition and the shopping list can never be left describing a previous pick.
+
+  const view   = document.getElementById('view');
+  const status = document.getElementById('status');
+  let plan = null, menu = null;
+
+  async function boot() {
+    try {
+      menu = await loadData('menu.json');
+    } catch (err) {
+      showLoadError(view, err);
+      return;
+    }
+    try {
+      plan = await loadData('plan.json');
+    } catch {
+      plan = null;                    // no plan yet is a normal state, not an error
+    }
+    render();
+  }
+
+  async function call(path, body, label) {
+    status.textContent = 'liczenie…';
+    try {
+      const res = await api(path, body);
+      plan = res.plan;
+      render();
+      status.textContent = label || 'gotowe';
+      setTimeout(() => { if (status.textContent === (label || 'gotowe')) status.textContent = ''; }, 2500);
+    } catch (err) {
+      status.textContent = '';
+      // A refusal to plan is information, not a crash: show it as written.
+      alert('Nie ułożono planu:\n\n' + err.message);
+    }
+  }
+
+  // ---------- render ----------
+
+  function render() {
+    if (!plan) {
+      view.innerHTML = `
+        <p class="legend">Nie ma jeszcze planu na ten tydzień.</p>
+        <p><button id="gen" class="primary">Ułóż plan</button></p>`;
+      view.querySelector('#gen').onclick = () => call('plan/generate', {}, 'ułożono');
+      status.textContent = '';
+      return;
+    }
+
+    const n = plan.lunches;
+    const nut = plan.nutrition;
+    status.textContent = `${plan.date} · ${n} ${plural(n, 'obiad', 'obiady', 'obiadów')}`;
+
+    view.innerHTML = `
+      ${nutritionBox(nut, plan.per_lunch, n)}
+      <h3>Dania</h3>
+      ${plan.dishes.map(dishRow).join('')}
+      <p style="margin-top:14px">
+        <button id="regen" class="primary">Ułóż od nowa</button>
+        <span class="legend">Wybierze najlepszy zestaw, unikając ostatnich tygodni.</span>
+      </p>
+      ${listSection('Do kupienia', plan.shopping_list.lunch, lunchLine)}
+      ${listSection('Uzupełnienie spiżarni', plan.shopping_list.pantry_topup, topupLine,
+                    'Zestaw śniadaniowo-kolacyjny, uzupełniany do celu. Obiady go nie ruszają.')}
+      ${listSection('Już w domu', plan.shopping_list.covered, coveredLine,
+                    'Potrzebne, ale jest w spiżarni — nie kupujemy.')}
+      ${listSection('Brak w sklepach', plan.shopping_list.unavailable, lunchLine,
+                    'Ani Frisco, ani Kuchnie Świata tego nie mają. Trzeba znaleźć gdzie indziej — '
+                    + 'nie znika z listy, bo dalej jest potrzebne.')}`;
+
+    view.querySelector('#regen').onclick = () => call('plan/generate', {}, 'ułożono');
+    wireSwaps();
+  }
+
+  function nutritionBox(nut, perLunch, lunches) {
+    const [lo, hi] = nut.kcal_band;
+    const ok = nut.kcal_ok;
+    return `
+      <div class="plan-summary ${ok ? '' : 'off-target'}">
+        <div>
+          <b>${fmt.kcal(perLunch.kcal)}</b>
+          <span>na obiad · cel ${lo}–${hi}${ok ? '' : ' — POZA PASMEM'}</span>
+        </div>
+        <div>
+          <b>${fmt.gram(perLunch.protein_g)}</b>
+          <span>białka na obiad · orientacyjnie ~50 g, nie jest to warunek</span>
+        </div>
+        <div>
+          <b>${lunches}</b>
+          <span>${plural(lunches, 'obiad', 'obiady', 'obiadów')} z 3 dań</span>
+        </div>
+        <div>
+          <b>${fmt.pln(plan.price_pln)}</b>
+          <span>tydzień, tylko informacyjnie — cena nie wpływa na wybór</span>
+        </div>
+      </div>`;
+  }
+
+  function dishRow(d, i) {
+    const p = d.per_portion;
+    const options = menu.dishes.map(m =>
+      `<option value="${esc(m.id)}" ${m.id === d.id ? 'selected' : ''}>${esc(m.name)}</option>`
+    ).join('');
+    return `
+      <div class="plan-dish">
+        <div class="plan-dish-main">
+          <a href="menu.html#${encodeURIComponent(d.id)}">${esc(d.name)}</a>
+          <span class="meta">${esc(d.cuisine || '')} · ${fmt.portions(d.portions)} ·
+            ${fmt.kcal(p.kcal)} · ${fmt.gram(p.protein_g)} białka · ${fmt.pln(p.price_pln)}</span>
+        </div>
+        <select class="swap" data-index="${i}" aria-label="Zamień danie ${i + 1}">${options}</select>
+      </div>`;
+  }
+
+  function listSection(title, lines, renderer, note) {
+    if (!lines || !lines.length) return '';
+    return `
+      <h3>${esc(title)} <span class="count-inline">${lines.length}</span></h3>
+      ${note ? `<p class="legend">${note}</p>` : ''}
+      <table class="ing list">
+        <tbody>${lines.map(renderer).join('')}</tbody>
+      </table>`;
+  }
+
+  function lunchLine(l) {
+    return `
+      <tr>
+        <td class="num qty">${fmt.num(l.amount)} ${esc(l.unit)}</td>
+        <td>${esc(l.name)}
+          ${l.optional ? '<span class="badge plain">opcjonalnie</span>' : ''}
+          ${l.had ? `<span class="note">w domu ${fmt.num(l.had.amount)} ${esc(l.unit)}
+                     (${esc(l.had.from.join(', '))}) — tu jest tylko brakująca reszta</span>` : ''}
+        </td>
+        <td class="shopcell">${l.shop ? fmt.shop(l.shop) : '<span class="badge">brak</span>'}</td>
+      </tr>`;
+  }
+
+  function topupLine(l) {
+    return `
+      <tr>
+        <td class="num qty">${l.packs}×</td>
+        <td>${esc(l.name)}
+          <span class="note">opakowanie ${fmt.num(l.pack_size)} ${esc(l.pack_unit)}</span></td>
+        <td class="shopcell">${fmt.shop(l.shop)}</td>
+      </tr>`;
+  }
+
+  function coveredLine(l) {
+    return `
+      <tr class="excluded">
+        <td class="num qty">${fmt.num(l.amount)} ${esc(l.unit)}</td>
+        <td>${esc(l.name)}
+          <span class="note">z: ${esc(l.had.from.join(', '))}</span></td>
+        <td class="shopcell">—</td>
+      </tr>`;
+  }
+
+  // ---------- swapping ----------
+
+  function wireSwaps() {
+    view.querySelectorAll('select.swap').forEach(sel => {
+      sel.onchange = () => {
+        const ids = plan.dishes.map(d => d.id);
+        ids[Number(sel.dataset.index)] = sel.value;
+
+        if (new Set(ids).size !== ids.length) {
+          alert('To danie już jest w planie. Tydzień to trzy różne dania.');
+          render();
+          return;
+        }
+        call('plan/dishes', { dishes: ids, date: plan.date }, 'zamieniono');
+      };
+    });
+  }
+
+  boot();
+  </script>
+</body>
+</html>

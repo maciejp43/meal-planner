@@ -28,6 +28,8 @@ from datetime import date
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+import plan as planner
+
 REPO = Path(__file__).resolve().parent.parent
 DATA = REPO / "data"
 
@@ -216,11 +218,42 @@ def pantry_remove(body):
     return {"id": item_id, "action": "deleted"}
 
 
+# ---------------------------------------------------------------- plan API
+
+def _build_and_save(dish_ids, plan_date):
+    """Shared by generate and swap. plan.py owns every rule; this only plumbs."""
+    menu = read_json(DATA / "menu.json")
+    pantry = load_pantry()
+    history = planner.load_history(exclude_date=plan_date)
+    try:
+        plan = planner.build_plan(menu, pantry, history, plan_date, dish_ids)
+    except planner.PlanError as e:
+        # A refusal to plan is a legitimate answer, not a server fault: the menu
+        # cannot satisfy the nutrition gate and the user needs to hear that.
+        raise ApiError(str(e)) from None
+    planner.save_plan(plan)
+    return {"plan": plan}
+
+
+def plan_generate(body):
+    return _build_and_save(None, body.get("date") or date.today().isoformat())
+
+
+def plan_dishes(body):
+    """Force the three dishes. This is how a swap is applied."""
+    dish_ids = require(body, "dishes")
+    if not isinstance(dish_ids, list) or not all(isinstance(i, str) for i in dish_ids):
+        raise ApiError("dishes must be a list of dish ids")
+    return _build_and_save(dish_ids, body.get("date") or date.today().isoformat())
+
+
 ROUTES = {
     "/api/pantry/add": pantry_add,
     "/api/pantry/qty": pantry_qty,
     "/api/pantry/cel": pantry_cel,
     "/api/pantry/remove": pantry_remove,
+    "/api/plan/generate": plan_generate,
+    "/api/plan/dishes": plan_dishes,
 }
 
 

@@ -1,0 +1,503 @@
+{
+  "date": "2026-07-27",
+  "dishes": [
+    {
+      "id": "chili-con-carne",
+      "name": "Chili con carne z ryżem",
+      "portions": 2,
+      "cuisine": "meksykańska",
+      "per_portion": {
+        "kcal": 1000,
+        "protein_g": 45.7,
+        "price_pln": 15.53
+      }
+    },
+    {
+      "id": "mapo-tofu",
+      "name": "Mapo tofu z ryżem",
+      "portions": 2,
+      "cuisine": "chińska",
+      "per_portion": {
+        "kcal": 946,
+        "protein_g": 44.9,
+        "price_pln": 18.11
+      }
+    },
+    {
+      "id": "gochujang-chicken",
+      "name": "Sticky Gochujang Chicken",
+      "portions": 2,
+      "cuisine": "koreańska",
+      "per_portion": {
+        "kcal": 979,
+        "protein_g": 66.6,
+        "price_pln": 13.58
+      }
+    }
+  ],
+  "lunches": 6,
+  "per_lunch": {
+    "kcal": 975.0,
+    "protein_g": 52.4
+  },
+  "nutrition": {
+    "kcal_band": [
+      850,
+      1150
+    ],
+    "kcal_ok": true,
+    "protein_note": "reported, not gated"
+  },
+  "price_pln": 94.44,
+  "shopping_list": {
+    "lunch": [
+      {
+        "name": "black pepper",
+        "amount": 1.34,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chili-con-carne",
+          "gochujang-chicken"
+        ]
+      },
+      {
+        "name": "cayenne pepper",
+        "amount": 0.25,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chili-con-carne"
+        ]
+      },
+      {
+        "name": "cheddar cheese",
+        "amount": 56.43,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chili-con-carne"
+        ]
+      },
+      {
+        "name": "chicken breast, diced",
+        "amount": 500,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "gochujang-chicken"
+        ]
+      },
+      {
+        "name": "coriander seed",
+        "amount": 1.02,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chili-con-carne"
+        ]
+      },
+      {
+        "name": "cornstarch",
+        "amount": 56,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "mapo-tofu",
+          "gochujang-chicken"
+        ]
+      },
+      {
+        "name": "fermented black beans",
+        "amount": 15,
+        "unit": "g",
+        "shop": "kuchnie_swiata",
+        "dishes": [
+          "mapo-tofu"
+        ]
+      },
+      {
+        "name": "fire-roasted tomatoes",
+        "amount": 225.73,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chili-con-carne"
+        ]
+      },
+      {
+        "name": "garlic",
+        "amount": 6.77,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chili-con-carne"
+        ]
+      },
+      {
+        "name": "garlic, minced",
+        "amount": 9,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "gochujang-chicken"
+        ]
+      },
+      {
+        "name": "ginger, grated",
+        "amount": 2,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "gochujang-chicken"
+        ]
+      },
+      {
+        "name": "gochujang",
+        "amount": 45,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "gochujang-chicken"
+        ]
+      },
+      {
+        "name": "ground beef",
+        "amount": 282.17,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chili-con-carne"
+        ]
+      },
+      {
+        "name": "ground chilli",
+        "amount": 8,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "mapo-tofu"
+        ]
+      },
+      {
+        "name": "ground oregano",
+        "amount": 1.69,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chili-con-carne"
+        ]
+      },
+      {
+        "name": "ground Sichuan pepper",
+        "amount": 1,
+        "unit": "g",
+        "shop": "kuchnie_swiata",
+        "dishes": [
+          "mapo-tofu"
+        ]
+      },
+      {
+        "name": "honey",
+        "amount": 21,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "gochujang-chicken"
+        ]
+      },
+      {
+        "name": "jalapeno",
+        "amount": 11.29,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chili-con-carne"
+        ]
+      },
+      {
+        "name": "jasmine rice",
+        "amount": 112.87,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chili-con-carne"
+        ]
+      },
+      {
+        "name": "lime",
+        "amount": 19.75,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chili-con-carne"
+        ]
+      },
+      {
+        "name": "minced beef",
+        "amount": 100,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "mapo-tofu"
+        ]
+      },
+      {
+        "name": "minced garlic",
+        "amount": 9,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "mapo-tofu"
+        ]
+      },
+      {
+        "name": "minced ginger",
+        "amount": 5,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "mapo-tofu"
+        ]
+      },
+      {
+        "name": "neutral cooking oil",
+        "amount": 30,
+        "unit": "ml",
+        "shop": "frisco",
+        "dishes": [
+          "mapo-tofu"
+        ]
+      },
+      {
+        "name": "neutral oil",
+        "amount": 15,
+        "unit": "ml",
+        "shop": "frisco",
+        "dishes": [
+          "gochujang-chicken"
+        ]
+      },
+      {
+        "name": "olive oil",
+        "amount": 25.4,
+        "unit": "ml",
+        "shop": "frisco",
+        "dishes": [
+          "chili-con-carne"
+        ]
+      },
+      {
+        "name": "onion",
+        "amount": 84.65,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chili-con-carne"
+        ]
+      },
+      {
+        "name": "paprika",
+        "amount": 3.89,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chili-con-carne"
+        ]
+      },
+      {
+        "name": "plain steamed rice",
+        "amount": 200,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "mapo-tofu"
+        ]
+      },
+      {
+        "name": "red bell pepper",
+        "amount": 101.58,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chili-con-carne"
+        ]
+      },
+      {
+        "name": "red kidney beans",
+        "amount": 225.73,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chili-con-carne"
+        ]
+      },
+      {
+        "name": "regular tofu",
+        "amount": 600,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "mapo-tofu"
+        ]
+      },
+      {
+        "name": "rice vinegar",
+        "amount": 15,
+        "unit": "ml",
+        "shop": "frisco",
+        "dishes": [
+          "gochujang-chicken"
+        ]
+      },
+      {
+        "name": "salt",
+        "amount": 10.39,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chili-con-carne",
+          "mapo-tofu",
+          "gochujang-chicken"
+        ]
+      },
+      {
+        "name": "scallions",
+        "amount": 15,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "mapo-tofu"
+        ]
+      },
+      {
+        "name": "scallions, sliced",
+        "amount": 30,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "gochujang-chicken"
+        ]
+      },
+      {
+        "name": "sesame oil",
+        "amount": 5,
+        "unit": "ml",
+        "shop": "frisco",
+        "dishes": [
+          "gochujang-chicken"
+        ]
+      },
+      {
+        "name": "sesame seeds",
+        "amount": 9,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "gochujang-chicken"
+        ]
+      },
+      {
+        "name": "Sichuan chilli bean paste",
+        "amount": 32,
+        "unit": "g",
+        "shop": "kuchnie_swiata",
+        "dishes": [
+          "mapo-tofu"
+        ]
+      },
+      {
+        "name": "smoked paprika",
+        "amount": 1.3,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chili-con-carne"
+        ]
+      },
+      {
+        "name": "sour cream",
+        "amount": 56.43,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chili-con-carne"
+        ]
+      },
+      {
+        "name": "soy sauce",
+        "amount": 30,
+        "unit": "ml",
+        "shop": "frisco",
+        "dishes": [
+          "gochujang-chicken"
+        ]
+      },
+      {
+        "name": "sugar",
+        "amount": 19,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "gochujang-chicken"
+        ]
+      },
+      {
+        "name": "tomato paste",
+        "amount": 27.09,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chili-con-carne"
+        ]
+      },
+      {
+        "name": "white rice, dry",
+        "amount": 200,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "gochujang-chicken"
+        ]
+      }
+    ],
+    "pantry_topup": [
+      {
+        "name": "PIĄTNICA SKYR Jogurt typu islandzkiego naturalny 450 g",
+        "packs": 2,
+        "pack_size": 450,
+        "pack_unit": "g",
+        "shop": "frisco"
+      },
+      {
+        "name": "WYBIEGANE KURY Jaja kurze z wolnego wybiegu (rozmiar L) - 10 szt.",
+        "packs": 2,
+        "pack_size": 10,
+        "pack_unit": "szt",
+        "shop": "frisco"
+      }
+    ],
+    "covered": [],
+    "unavailable": [
+      {
+        "name": "cumin seed",
+        "amount": 4,
+        "unit": "g",
+        "shop": null,
+        "dishes": [
+          "chili-con-carne"
+        ]
+      },
+      {
+        "name": "Shaoxing rice wine",
+        "amount": 15,
+        "unit": "ml",
+        "shop": null,
+        "dishes": [
+          "mapo-tofu"
+        ]
+      }
+    ]
+  },
+  "generated_at": "2026-07-27"
+}
