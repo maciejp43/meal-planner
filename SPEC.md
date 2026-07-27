@@ -33,7 +33,10 @@ One person: me. 20yo male, 185 cm, 80 kg, trains 3–4×/week, maintaining weigh
   scope for now.
 - Cooks ~2 portions at a time, eaten across 2 days, not necessarily cooked in one session.
 - Buys from the **medium quality/health shelf** on Frisco — not premium, not bottom.
-- Dislikes fish as a lunch dish (carried over from earlier sessions; confirm before relying on it).
+
+**No taste preferences are recorded anywhere in this project** — no liked or disliked ingredients,
+cuisines or proteins, in the data, the skills or these docs. I say what I want when I ask for it,
+and anything already in the menu is there because I chose it. Nothing filters dishes on taste.
 
 No multi-user support, no accounts, no sharing in v1.
 

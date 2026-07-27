@@ -25,8 +25,13 @@ Read `SPEC.md` and `CLAUDE.md` if you haven't this session.
 
 ## What makes a good candidate
 
-The menu exists to produce ~1000 kcal / ~50 g protein lunches, cooked once and eaten across two
-days. Screen for that before presenting anything:
+**Search for what the user asked for, and nothing else.** This skill holds no record of what he
+likes or dislikes — no favoured cuisines, no excluded ingredients, no preferred proteins. He states
+what he wants each time he asks. Never narrow a search, drop a candidate, or steer toward a cuisine
+on a guess about his taste. If a request is broad, present a broad set and let him choose.
+
+The only screening is functional: the menu exists to produce ~1000 kcal / ~50 g protein lunches,
+cooked once and eaten across two days. Screen for that before presenting anything:
 
 - **Protein-forward.** A substantial meat, fish, egg, tofu or legume component. A dish that is
   mostly vegetables and rice can't reach 50 g protein and will never be picked by the planner.
@@ -38,11 +43,12 @@ days. Screen for that before presenting anything:
   acceptable if the dish is worth it, but flag it — a 3-hour broth is a real cost.
 - **Not already in the menu.** Read `data/menu.json` first and skip anything already there or
   obviously the same dish under another name.
-- **Variety against what's already there.** Prefer candidates that add a cuisine, a protein or a
-  cooking method the menu is thin on. Mention what a candidate adds.
+- **Variety against what's already there.** Where the request leaves room, prefer candidates that
+  add a protein or a cooking method the menu is thin on, and mention what each adds. This is about
+  coverage, not taste — it never overrides what he actually asked for.
 
-Do not screen on price or on ingredient availability — cost is the user's manual call later, and
-availability is discovered by `/add-dish`.
+Do not screen on price, on ingredient availability, or on anything you believe about his taste.
+Cost is his manual call later, availability is discovered by `/add-dish`, and taste is his to state.
 
 ## Steps
 
@@ -52,10 +58,10 @@ availability is discovered by `/add-dish`.
    of rice" are all valid. If it's too vague to search on, ask one clarifying question rather than
    guessing broadly.
 3. **Search and read.** Aim for **4–6 candidates**, each from a page you have actually opened.
-   Reliable sources for Asian cooking, from prior use on this project: Hot Thai Kitchen, The Woks of
-   Life, Red House Spice, Korean Bapsang, Just One Cookbook, Maangchi. Don't treat that list as a
-   fence — a good recipe from elsewhere is a good recipe. Prefer pages with a clear ingredient list
-   and stated yield.
+   Prefer pages with a clear ingredient list and a stated yield. Sites that proved reliable earlier
+   on this project — Hot Thai Kitchen, The Woks of Life, Red House Spice, Korean Bapsang, Just One
+   Cookbook, Maangchi — are a starting point for those cuisines, not a fence and not a hint about
+   which cuisine to search. Follow the request wherever it goes.
 4. **Present them as a table**, one row per candidate:
 
    | Dish | Cuisine | Yield (as written) | Time | Protein | Reheats | Source nutrition | Link |
