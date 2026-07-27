@@ -254,9 +254,10 @@ User-triggered skill commits the staged cart into the pantry with real products 
 Marking a dish cooked deducts the dish's stored amounts in whole units, and undo restores them
 exactly. Cooking history view.
 
-**M8 — `/find-recipe` skill**
+**M8 — `/find-recipe` skill** — ✅ **built 2026-07-27, out of order**
 Search for candidates by cuisine or craving and present them with source-stated information only. On
-my approval, hand the chosen one to `/add-dish`. Last because discovery is worth little until the
-rest of the loop runs.
+my approval, hand the chosen one to `/add-dish`. Built early because it touches no shared files and
+could run in parallel with M1. Lives at `.claude/skills/find-recipe/SKILL.md`. Still unverified
+against VERIFIER's M8 criteria — that needs a real search run.
 
 **Later (not v1)** — calorie tracking beyond lunch, hosting, price refresh.
