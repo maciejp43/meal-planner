@@ -1530,6 +1530,303 @@
         "protein_g": 45.4,
         "price_pln": 11.17
       }
+    },
+    {
+      "id": "gochujang-chicken",
+      "name": "Sticky Gochujang Chicken",
+      "cuisine": "koreańska",
+      "portions": 2,
+      "source": "https://www.youtube.com/shorts/WzzAdXsCaKk",
+      "source_note": "The video (@i.amneverfull, 35 s) states NO amounts and no yield, and the creator burned their captions into the picture, so there is no text track to read. The ingredient LIST was recovered by reading video frames at 8-32 s; every AMOUNT was set by the user and Claude in conversation on 2026-07-27 and is not the source's. Seen in the video: chicken, cornstarch, salt, pepper, gochujang (from the title), soy sauce, sugar, garlic, white rice, sesame seeds, scallions, and an air fryer (a Gourmia, at 17 s) — the chicken is air-fried, not deep-fried. Added by us and NOT verified on screen: honey, ginger, rice vinegar, sesame oil, neutral oil. SUBSTITUTION: chicken breast replaces the boneless thigh the video uses (visible at 8 s). The user chose breast deliberately — with rice at 100 g dry per portion, 500 g of thigh comes to roughly 1210 kcal / 54 g protein per portion, over the band and with protein on the floor, whereas breast lands near 979 kcal / 67 g. Accepted trade-off: breast dries out more when reheated on day two. Sesame oil must be NORMAL (untoasted) — the user's explicit choice — hence BIG NATURE cold-pressed rather than the HOUSE OF ASIA toasted oil that kung pao uses. Rice at 100 g dry per portion is the user's explicit choice. Prep and cook times are not stated in the video and were set by hand.",
+      "photo": "site/img/gochujang-chicken.jpg",
+      "time": {
+        "prep_min": 15,
+        "cook_min": 20,
+        "passive_min": 0
+      },
+      "rating": null,
+      "components": [
+        {
+          "name": "Chicken",
+          "ingredients": [
+            {
+              "name": "chicken breast, diced",
+              "amount": 500,
+              "unit": "g",
+              "buy": {
+                "amount": 500,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 16.99,
+              "kcal": 600.0,
+              "protein_g": 112.5,
+              "nutrition_source": "reference",
+              "product_priced_against": "FRISCO FRESH Filet z piersi z kurczaka (400g-600g) ~500 g 33,98 zł/kg Cena 16,99 zł",
+              "note": "Frisco publishes no nutrition panel for this product or its siblings (KURCZAK SIELSKI filet, FF polędwiczki) — raw skinless breast reference values used."
+            },
+            {
+              "name": "cornstarch",
+              "amount": 40,
+              "unit": "g",
+              "buy": {
+                "amount": 40,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.9,
+              "kcal": 152.4,
+              "protein_g": 0.1,
+              "nutrition_source": "reference",
+              "product_priced_against": "BIO PLANET Skrobia kukurydziana BIO 400 g 22,47 zł/kg Cena 8,99 zł"
+            },
+            {
+              "name": "salt",
+              "amount": 1,
+              "unit": "szczypta",
+              "buy": {
+                "amount": 1,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.01,
+              "kcal": null,
+              "protein_g": null,
+              "nutrition_source": null,
+              "product_priced_against": "PRYMAT Sól morska jodowana drobnoziarnista 1 kg 6,59 zł/kg Cena 6,59 zł",
+              "to_taste": true
+            },
+            {
+              "name": "black pepper",
+              "amount": 1,
+              "unit": "szczypta",
+              "buy": {
+                "amount": 1,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.08,
+              "kcal": null,
+              "protein_g": null,
+              "nutrition_source": null,
+              "product_priced_against": "PRYMAT Pieprz czarny mielony XL 50 g 75,80 zł/kg Cena 3,79 zł",
+              "to_taste": true
+            },
+            {
+              "name": "neutral oil",
+              "amount": 1,
+              "unit": "Tbsp",
+              "buy": {
+                "amount": 15,
+                "unit": "ml"
+              },
+              "shop": "frisco",
+              "price_pln": 0.12,
+              "kcal": 135.0,
+              "protein_g": 0.0,
+              "nutrition_source": "frisco",
+              "product_priced_against": "KUJAWSKI Olej rzepakowy z pierwszego tłoczenia 1 l 7,79 zł/l Cena 7,79 zł"
+            }
+          ]
+        },
+        {
+          "name": "Sauce",
+          "ingredients": [
+            {
+              "name": "gochujang",
+              "amount": 2.5,
+              "unit": "Tbsp",
+              "buy": {
+                "amount": 45,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 2.64,
+              "kcal": 90.0,
+              "protein_g": 2.8,
+              "nutrition_source": "frisco",
+              "product_priced_against": "SEMPIO Pasta Gochujang - koreańska pasta z ostrej papryki 170 g 58,76 zł/kg Cena 9,99 zł",
+              "note": "Stocked by Frisco, so no Kuchnie Świata line is needed."
+            },
+            {
+              "name": "soy sauce",
+              "amount": 2,
+              "unit": "Tbsp",
+              "buy": {
+                "amount": 30,
+                "unit": "ml"
+              },
+              "shop": "frisco",
+              "price_pln": 0.58,
+              "kcal": 12.6,
+              "protein_g": 1.2,
+              "nutrition_source": "frisco",
+              "product_priced_against": "HOUSE OF ASIA Sos sojowy jasny (naturalnie warzony) 625 ml 19,18 zł/l"
+            },
+            {
+              "name": "sugar",
+              "amount": 1.5,
+              "unit": "Tbsp",
+              "buy": {
+                "amount": 19,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.04,
+              "kcal": 76.0,
+              "protein_g": 0.0,
+              "nutrition_source": "frisco",
+              "product_priced_against": "DIAMANT Cukier biały 1 kg 2,25 zł/kg Cena 2,25 zł"
+            },
+            {
+              "name": "honey",
+              "amount": 1,
+              "unit": "Tbsp",
+              "buy": {
+                "amount": 21,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.72,
+              "kcal": 71.2,
+              "protein_g": 0.1,
+              "nutrition_source": "frisco",
+              "product_priced_against": "MIODY POLSKIE Miód wielokwiatowy 400 g 34,22 zł/kg Cena 13,69 zł"
+            },
+            {
+              "name": "garlic, minced",
+              "amount": 3,
+              "unit": "ząbek",
+              "buy": {
+                "amount": 9,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.45,
+              "kcal": 13.1,
+              "protein_g": 0.6,
+              "nutrition_source": "frisco",
+              "product_priced_against": "FRISCO FRESH Czosnek 1 główka 30 g 49,67 zł/kg Cena promocyjna 1,49 zł",
+              "note": "Priced against the head that is in stock; the FRISCO FRESH Czosnek biały the other dishes use is currently chwilowo niedostępny."
+            },
+            {
+              "name": "ginger, grated",
+              "amount": 1,
+              "unit": "tsp",
+              "buy": {
+                "amount": 2,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.04,
+              "kcal": 1.6,
+              "protein_g": 0.0,
+              "nutrition_source": "frisco",
+              "product_priced_against": "FRISCO FRESH Imbir świeży kłącze 1 szt. ~200 g 21,45 zł/kg Cena 4,29 zł"
+            },
+            {
+              "name": "rice vinegar",
+              "amount": 1,
+              "unit": "Tbsp",
+              "buy": {
+                "amount": 15,
+                "unit": "ml"
+              },
+              "shop": "frisco",
+              "price_pln": 0.41,
+              "kcal": 2.3,
+              "protein_g": 0.0,
+              "nutrition_source": "frisco",
+              "product_priced_against": "HOUSE OF ASIA Ocet ryżowy 625 ml 27,18 zł/l"
+            },
+            {
+              "name": "sesame oil",
+              "amount": 1,
+              "unit": "tsp",
+              "buy": {
+                "amount": 5,
+                "unit": "ml"
+              },
+              "shop": "frisco",
+              "price_pln": 0.36,
+              "kcal": 41.4,
+              "protein_g": 0.0,
+              "nutrition_source": "frisco",
+              "product_priced_against": "BIG NATURE Olej sezamowy (tłoczony na zimno) BIO 250 ml 71,96 zł/l Cena 17,99 zł",
+              "note": "Untoasted, per the user. Not the HOUSE OF ASIA z prażonego sezamu oil used by kung pao."
+            }
+          ]
+        },
+        {
+          "name": "To serve",
+          "ingredients": [
+            {
+              "name": "white rice, dry",
+              "amount": 200,
+              "unit": "g",
+              "buy": {
+                "amount": 200,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 1.64,
+              "kcal": 706.0,
+              "protein_g": 14.0,
+              "nutrition_source": "frisco",
+              "product_priced_against": "KUPIEC Ryż biały 1 kg 8,19 zł/kg Cena 8,19 zł"
+            },
+            {
+              "name": "sesame seeds",
+              "amount": 1,
+              "unit": "Tbsp",
+              "buy": {
+                "amount": 9,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.31,
+              "kcal": 51.8,
+              "protein_g": 1.6,
+              "nutrition_source": "frisco",
+              "product_priced_against": "KRESTO Sezam 200 g 34,95 zł/kg Cena 6,99 zł"
+            },
+            {
+              "name": "scallions, sliced",
+              "amount": 2,
+              "unit": "szt",
+              "buy": {
+                "amount": 30,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 1.95,
+              "kcal": 5.3,
+              "protein_g": 0.3,
+              "nutrition_source": "reference",
+              "product_priced_against": "FRISCO FRESH Szczypior Parade - pęczek 50 g 65,00 zł/kg",
+              "note": "Nutrition counted on the green stems actually eaten, not the bunch weight bought — same treatment as kung pao."
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "Cut the chicken breast into roughly 2 cm cubes.",
+        "Toss the chicken with the cornstarch, salt and pepper until every piece is evenly and thoroughly coated.",
+        "Toss with the neutral oil, then air-fry until cooked through and crisp on the outside.",
+        "Meanwhile, rinse the rice and cook it.",
+        "Mix the gochujang, soy sauce, sugar, honey, garlic, ginger, rice vinegar and sesame oil together in a bowl.",
+        "Pour the sauce into a pan over medium heat and let it bubble until it thickens and turns sticky, stirring so it does not catch.",
+        "Add the air-fried chicken to the pan and toss until every piece is glossed with sauce.",
+        "Serve over the rice, topped with the sesame seeds and sliced scallions."
+      ],
+      "per_portion": {
+        "kcal": 979,
+        "protein_g": 66.6,
+        "price_pln": 13.58
+      },
+      "flags": [
+        "nutrition_estimated"
+      ]
     }
   ]
 }
