@@ -259,6 +259,106 @@ ol.steps li { margin-bottom: 10px; }
   color: var(--ink-soft);
 }
 
+/* ---------- pantry ---------- */
+
+table.ing.pantry { table-layout: auto; }
+table.ing.pantry td { vertical-align: middle; }
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.stepper b {
+  min-width: 2.2em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.stepper button {
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.stepper button:hover:not(:disabled) { border-color: #b9b1a4; }
+.stepper button:disabled { opacity: 0.35; cursor: default; }
+
+input.cel {
+  width: 4em;
+  text-align: right;
+  font: inherit;
+  padding: 3px 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--card);
+  color: inherit;
+}
+
+button.link {
+  background: none;
+  border: 0;
+  padding: 0 0 0 8px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--accent);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.addform {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.addform label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+
+.addform .hint { text-transform: none; letter-spacing: 0; }
+
+.addform input, .addform select {
+  font: inherit;
+  font-size: 14px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.addform input[name="name"] { min-width: 18em; }
+.addform input[name="pack_size"], .addform input[name="qty"] { width: 6em; }
+
+.addform button[type="submit"] {
+  font: inherit;
+  padding: 7px 16px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
 .error {
   background: var(--warn-bg);
   color: var(--warn-ink);

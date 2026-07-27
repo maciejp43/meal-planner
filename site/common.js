@@ -18,6 +18,22 @@ function assetPath(p) {
   return p ? '../' + p : null;
 }
 
+/**
+ * Call a write endpoint. Resolves once the server has the change on disk —
+ * there is no client-side optimism here, so a rejected edit never shows as saved.
+ */
+async function api(path, body) {
+  const res = await fetch(`../api/${path}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  let payload = null;
+  try { payload = await res.json(); } catch { /* fall through to status */ }
+  if (!res.ok) throw new Error(payload?.error || `HTTP ${res.status}`);
+  return payload;
+}
+
 const fmt = {
   /** 12.7 → "12,73 zł" — Polish decimal comma. */
   pln: (v) => v == null ? '—' : v.toFixed(2).replace('.', ',') + ' zł',
