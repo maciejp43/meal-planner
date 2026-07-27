@@ -117,7 +117,71 @@ soy sauce" and lets cook-deduction find the right item.
 
 ---
 
-## `data/plans/<date>.json` and `data/cart_pending.json`
+## `data/plan.json` and `data/plans/<date>.json`
 
-Defined at M5 and M6 respectively. Not yet designed — adding them here before the planner exists
-would be guessing.
+The same shape in both places. `data/plan.json` is the current week; `data/plans/<date>.json` is
+that week kept for history, written at the same time. History drives recency scoring and answers
+"what have I already made".
+
+```jsonc
+{
+  "date": "2026-07-27",           // ISO. Also the history filename
+  "dishes": [                     // exactly 3, in pick order
+    { "id": "mapo-tofu", "name": "Mapo tofu z ryżem", "portions": 2,
+      "cuisine": "chińska", "per_portion": { "kcal": 946, "protein_g": 44.9, "price_pln": 18.11 } }
+  ],
+  "lunches": 6,                   // sum of portions. 5 or 6; a 5 is a valid week
+  "per_lunch": { "kcal": 953, "protein_g": 49.1 },
+  "nutrition": {
+    "kcal_band": [850, 1150],
+    "kcal_ok": true,
+    "protein_note": "reported, not gated"
+  },
+  "price_pln": 45.81,             // whole week, reference only. Never used to select
+  "shopping_list": {
+    "lunch": [ /* ListLine */ ],       // ingredient names + summed amounts
+    "pantry_topup": [ /* TopUpLine */ ],  // breakfast/dinner set, in whole packs
+    "covered": [ /* ListLine */ ],     // needed, already on hand, not bought
+    "unavailable": [ /* ListLine */ ]  // in neither shop. Listed, never silently dropped
+  },
+  "generated_at": "2026-07-27"
+}
+```
+
+### ListLine — a lunch ingredient to buy
+
+| Field | Type | Notes |
+|---|---|---|
+| `name` | string | **The recipe's own words**, exactly as `menu.json` has them. Never a product name and never an ID |
+| `amount` | number | Summed across the planned dishes. **No pack rounding** — that is cart-fill's job |
+| `unit` | `"g"` \| `"ml"` \| `"szt"` | Cart-actionable. Comes from the ingredient's `buy.unit` |
+| `shop` | `"frisco"` \| `"kuchnie_swiata"` \| null | `null` only on an `unavailable` line |
+| `dishes` | array of string | Which planned dishes need it, by dish id. Dish ids, never product ids |
+| `optional` | bool | Optional, omitted when false. From a `to_taste` or `optional` ingredient line |
+| `had` | object \| null | On a reduced or covered line: `{ amount, from }` — how much the pantry supplied and which product |
+
+### TopUpLine — a breakfast/dinner item below its target
+
+| Field | Type | Notes |
+|---|---|---|
+| `name` | string | The **real product**, as `pantry.json` holds it |
+| `packs` | integer | `cel - qty`. Whole packs, per spec rule 16 |
+| `pack_size`, `pack_unit` | number, string | Restated so the list is readable without opening the pantry |
+| `shop` | string \| null | |
+
+**Why two sections rather than one list.** A lunch need is an amount of an ingredient (`120 g`
+of an ingredient whose product is not yet chosen); a top-up is a count of a known product
+(`2 packs` of a specific 450 g tub). Merging them would force one of the two into a unit it does
+not have. Criterion 8's "top-up + full lunch need" is the sum of these two sections.
+
+**The reserved set is never consulted by the lunch diff.** Only pantry items with `cel: null` can
+reduce a lunch need, and the matching key is the item's `bought_against` — the recipe-language
+ingredient name it was bought against. There is no ingredient registry, so that recorded link is
+the only bridge from a recipe word to a real product.
+
+---
+
+## `data/cart_pending.json`
+
+Defined at M6. Not yet designed — adding it here before the cart-fill skill exists would be
+guessing.
