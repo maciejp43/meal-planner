@@ -132,11 +132,12 @@ def select(menu_dishes, history):
             f"The closest is {names} at {closest[1]} kcal per lunch. "
             f"Nothing was picked — adjust the menu rather than the band.")
 
-    # Sort by score, then by ids, so an identical menu always yields an identical
-    # pick. Tests depend on this and so does being able to reason about a change.
-    best = max(in_band, key=lambda t: (score(t[0], history),
-                                       tuple(-ord(c) for c in t[0][0]["id"][:1]),
-                                       tuple(d["id"] for d in t[0])))
+    # Order the candidates by id first, then take the best score. `max` returns the
+    # first of equal maxima, so a tie resolves to the lexicographically smallest
+    # trio: an identical menu always yields an identical pick, which both the tests
+    # and any attempt to reason about a change depend on.
+    in_band.sort(key=lambda t: tuple(d["id"] for d in t[0]))
+    best = max(in_band, key=lambda t: score(t[0], history))
     return list(best[0])
 
 

@@ -116,16 +116,29 @@ def suite(r):
             "with equal nutrition the pick should spread across cuisines")
 
     # ---- criterion 4: price never influences selection ----------------------
-    # Identical nutrition, wildly different prices. The pick must not move.
-    cheap = menu(*[dish(f"c{i}", 2, 1000, price=1.0) for i in range(6)])
-    mixed = menu(*[dish(f"c{i}", 2, 1000, price=(500.0 if i < 3 else 1.0))
-                   for i in range(6)])
-    expensive = menu(*[dish(f"c{i}", 2, 1000, price=999.0) for i in range(6)])
+    # Identical nutrition and cuisine, wildly different prices. The pick must not move.
+    #
+    # The prices are arranged to pull AGAINST the tie-break in both directions. A
+    # fixture where the cheap dishes are also the ones the tie-break already
+    # prefers passes even when price is fully wired into the score — it looks like
+    # a test and asserts nothing. So: one menu where the cheap dishes are the ones
+    # the tie-break would reject, and one where they are the ones it would choose.
+    flat = menu(*[dish(f"c{i}", 2, 1000, price=1.0) for i in range(6)])
+    base = [d["id"] for d in P.build_plan(flat, EMPTY_PANTRY, [], "2026-07-27")["dishes"]]
 
-    base = [d["id"] for d in P.build_plan(cheap, EMPTY_PANTRY, [], "2026-07-27")["dishes"]]
-    for label, m in [("half the menu 500× dearer", mixed), ("everything 999×", expensive)]:
+    cheap_at_end = menu(*[dish(f"c{i}", 2, 1000, price=(500.0 if i < 3 else 1.0))
+                          for i in range(6)])
+    cheap_at_start = menu(*[dish(f"c{i}", 2, 1000, price=(1.0 if i < 3 else 500.0))
+                            for i in range(6)])
+    uniform_dear = menu(*[dish(f"c{i}", 2, 1000, price=999.0) for i in range(6)])
+
+    for label, m in [("the cheap dishes sort last", cheap_at_end),
+                     ("the cheap dishes sort first", cheap_at_start),
+                     ("everything equally dear", uniform_dear)]:
         got = [d["id"] for d in P.build_plan(m, EMPTY_PANTRY, [], "2026-07-27")["dishes"]]
         r.equal(got, base, f"price changed the selection ({label}) — it must never be a factor")
+
+    expensive = uniform_dear
 
     # Price is still reported, since the plan carries it for reference.
     r.check(P.build_plan(expensive, EMPTY_PANTRY, [], "2026-07-27")["price_pln"] > 0,
