@@ -1,4 +1,29 @@
 {
-  "updated_at": null,
-  "items": []
+  "updated_at": "2026-07-27",
+  "items": [
+    {
+      "id": "wybiegane-kury-jaja-kurze-z-wolnego-wybiegu-rozmiar-l-10-szt",
+      "name": "WYBIEGANE KURY Jaja kurze z wolnego wybiegu (rozmiar L) - 10 szt.",
+      "shop": "frisco",
+      "pack_size": 10,
+      "pack_unit": "szt",
+      "qty": 0,
+      "cel": 2,
+      "set": "sniadania",
+      "bought_against": null,
+      "added_at": "2026-07-27"
+    },
+    {
+      "id": "piatnica-skyr-jogurt-typu-islandzkiego-naturalny-450-g",
+      "name": "PIĄTNICA SKYR Jogurt typu islandzkiego naturalny 450 g",
+      "shop": "frisco",
+      "pack_size": 450,
+      "pack_unit": "g",
+      "qty": 0,
+      "cel": 2,
+      "set": "sniadania",
+      "bought_against": null,
+      "added_at": "2026-07-27"
+    }
+  ]
 }
