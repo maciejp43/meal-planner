@@ -28,6 +28,7 @@ from datetime import date
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+import pantry_ops
 import plan as planner
 
 REPO = Path(__file__).resolve().parent.parent
@@ -36,14 +37,6 @@ DATA = REPO / "data"
 PACK_UNITS = {"g", "ml", "szt"}
 SHOPS = {"frisco", "kuchnie_swiata", None}
 MAX_BODY = 256 * 1024
-
-# Polish letters have no place in an ASCII slug, but dropping them would collide
-# ("łosoś" and "losos"), so transliterate rather than strip.
-TRANSLIT = str.maketrans({
-    "ą": "a", "ć": "c", "ę": "e", "ł": "l", "ń": "n",
-    "ó": "o", "ś": "s", "ź": "z", "ż": "z",
-})
-
 
 class ApiError(Exception):
     """A bad request. The message is shown to the user, so keep it plain."""
@@ -75,19 +68,10 @@ def write_json(path, obj):
         raise
 
 
-def slugify(name):
-    s = name.strip().lower().translate(TRANSLIT)
-    s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
-    return s or "item"
-
-
-def unique_id(base, taken):
-    if base not in taken:
-        return base
-    n = 2
-    while f"{base}-{n}" in taken:
-        n += 1
-    return f"{base}-{n}"
+# id generation lives in pantry_ops, which record-cart also uses — one slug function,
+# so a product added by hand and the same product recorded from a cart get one id.
+slugify = pantry_ops.slugify
+unique_id = pantry_ops.unique_id
 
 
 # ---------------------------------------------------------------- validation
@@ -247,6 +231,59 @@ def plan_dishes(body):
     return _build_and_save(dish_ids, body.get("date") or date.today().isoformat())
 
 
+# ---------------------------------------------------------------- cook API
+
+# Deliberately absent: an endpoint for record-cart. Committing a cart into the
+# pantry is a user-triggered step that must never be reachable by a stray click
+# from the plan page — it runs from `/record-cart` or the CLI, nowhere else.
+
+def cook_read():
+    path = DATA / "cooked.json"
+    return read_json(path) if path.exists() else {"updated_at": None, "events": []}
+
+
+def cook_dish_route(body):
+    dish_id = require(body, "dish_id")
+    today = body.get("date") or date.today().isoformat()
+
+    menu = read_json(DATA / "menu.json")
+    dish = next((d for d in menu["dishes"] if d["id"] == dish_id), None)
+    if dish is None:
+        raise ApiError(f"no dish with id {dish_id!r}", 404)
+
+    cooked = cook_read()
+    plan_date = None
+    if (DATA / "plan.json").exists():
+        plan_date = read_json(DATA / "plan.json").get("date")
+
+    pantry, event = pantry_ops.cook_dish(
+        load_pantry(), dish, today, plan_date, {e["id"] for e in cooked["events"]})
+
+    write_json(DATA / "pantry.json", pantry)
+    cooked["events"].append(event)
+    cooked["updated_at"] = today
+    write_json(DATA / "cooked.json", cooked)
+    return {"event": event}
+
+
+def cook_undo_route(body):
+    event_id = require(body, "event_id")
+    cooked = cook_read()
+    event = next((e for e in cooked["events"] if e["id"] == event_id), None)
+    if event is None:
+        raise ApiError(f"no cook event with id {event_id!r}", 404)
+    try:
+        pantry = pantry_ops.undo_cook(load_pantry(), event)
+    except pantry_ops.CookError as e:
+        raise ApiError(str(e)) from None
+
+    write_json(DATA / "pantry.json", pantry)
+    cooked["events"] = [e for e in cooked["events"] if e["id"] != event_id]
+    cooked["updated_at"] = date.today().isoformat()
+    write_json(DATA / "cooked.json", cooked)
+    return {"undone": event_id}
+
+
 ROUTES = {
     "/api/pantry/add": pantry_add,
     "/api/pantry/qty": pantry_qty,
@@ -254,6 +291,8 @@ ROUTES = {
     "/api/pantry/remove": pantry_remove,
     "/api/plan/generate": plan_generate,
     "/api/plan/dishes": plan_dishes,
+    "/api/cook": cook_dish_route,
+    "/api/cook/undo": cook_undo_route,
 }
 
 

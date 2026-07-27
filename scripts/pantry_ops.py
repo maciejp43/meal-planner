@@ -22,6 +22,7 @@ Every function takes plain dicts so the checks can drive them with fixtures.
 import argparse
 import json
 import os
+import re
 import sys
 import tempfile
 from datetime import date as date_cls
@@ -65,20 +66,23 @@ def write_json(path, obj):
         raise
 
 
-# `serve.py` owns the canonical slugify; duplicating its transliteration table here
-# would let the two drift, so import it. serve.py imports plan.py at module load, which
-# is harmless, but fall back if that import is ever unavailable.
-try:
-    from serve import slugify as _slugify
-except Exception:                                    # pragma: no cover
-    import re
+# This module owns id generation, and `serve.py` imports it from here. It lived in
+# serve.py first, but serve now imports this module, and a circular import would have
+# silently fallen back to a second copy of the transliteration table — two slug
+# functions that agree today and drift later.
 
-    def _slugify(name):
-        s = name.strip().lower()
-        for a, b in zip("ąćęłńóśźż", "acelnoszz"):
-            s = s.replace(a, b)
-        s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
-        return s or "item"
+# Polish letters have no place in an ASCII slug, but dropping them would collide
+# ("łosoś" and "losos"), so transliterate rather than strip.
+TRANSLIT = str.maketrans({
+    "ą": "a", "ć": "c", "ę": "e", "ł": "l", "ń": "n",
+    "ó": "o", "ś": "s", "ź": "z", "ż": "z",
+})
+
+
+def slugify(name):
+    s = name.strip().lower().translate(TRANSLIT)
+    s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+    return s or "item"
 
 
 def unique_id(base, taken):
@@ -179,7 +183,7 @@ def record_cart(pantry, staged, today):
             continue
 
         row = {
-            "id": unique_id(_slugify(item["product"]), set(by_id)),
+            "id": unique_id(slugify(item["product"]), set(by_id)),
             "name": item["product"],
             "shop": item["shop"],
             "pack_size": item["pack_size"],

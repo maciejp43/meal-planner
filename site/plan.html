@@ -26,7 +26,7 @@
 
   const view   = document.getElementById('view');
   const status = document.getElementById('status');
-  let plan = null, menu = null;
+  let plan = null, menu = null, cooked = { events: [] };
 
   async function boot() {
     try {
@@ -40,7 +40,32 @@
     } catch {
       plan = null;                    // no plan yet is a normal state, not an error
     }
+    try {
+      cooked = await loadData('cooked.json');
+    } catch {
+      cooked = { events: [] };        // nothing cooked yet is also normal
+    }
     render();
+  }
+
+  async function reloadAll() {
+    plan = await loadData('plan.json');
+    try { cooked = await loadData('cooked.json'); } catch { cooked = { events: [] }; }
+  }
+
+  /** Cook and undo change the pantry, so re-read from disk rather than trust a reply. */
+  async function cookCall(path, body, label) {
+    status.textContent = 'zapisywanie…';
+    try {
+      await api(path, body);
+      await reloadAll();
+      render();
+      status.textContent = label;
+      setTimeout(() => { if (status.textContent === label) status.textContent = ''; }, 2500);
+    } catch (err) {
+      status.textContent = '';
+      alert('Nie udało się:\n\n' + err.message);
+    }
   }
 
   async function call(path, body, label) {
@@ -89,10 +114,30 @@
                     'Potrzebne, ale jest w spiżarni — nie kupujemy.')}
       ${listSection('Brak w sklepach', plan.shopping_list.unavailable, lunchLine,
                     'Ani Frisco, ani Kuchnie Świata tego nie mają. Trzeba znaleźć gdzie indziej — '
-                    + 'nie znika z listy, bo dalej jest potrzebne.')}`;
+                    + 'nie znika z listy, bo dalej jest potrzebne.')}
+      ${history()}`;
 
     view.querySelector('#regen').onclick = () => call('plan/generate', {}, 'ułożono');
     wireSwaps();
+    wireCooking();
+  }
+
+  function wireCooking() {
+    view.querySelectorAll('button.cook').forEach(b => {
+      b.onclick = () => {
+        const dish = plan.dishes.find(d => d.id === b.dataset.dish);
+        if (!confirm(`Odjąć składniki „${dish.name}” ze spiżarni?\n\n`
+                   + 'Odejmowane są całe opakowania, więc drobne ilości (przyprawy) '
+                   + 'nie zmniejszą stanu. Można cofnąć.')) return;
+        cookCall('cook', { dish_id: b.dataset.dish }, 'zapisano ugotowanie');
+      };
+    });
+    view.querySelectorAll('button.undo').forEach(b => {
+      b.onclick = () => {
+        if (!confirm('Cofnąć? Spiżarnia wróci dokładnie do stanu przed gotowaniem.')) return;
+        cookCall('cook/undo', { event_id: b.dataset.event }, 'cofnięto');
+      };
+    });
   }
 
   function nutritionBox(nut, perLunch, lunches) {
@@ -124,15 +169,48 @@
     const options = menu.dishes.map(m =>
       `<option value="${esc(m.id)}" ${m.id === d.id ? 'selected' : ''}>${esc(m.name)}</option>`
     ).join('');
+    // Cooking is per session, so a 2-portion dish can be cooked twice in a week.
+    const times = cooked.events.filter(e => e.dish_id === d.id && e.plan_date === plan.date);
     return `
       <div class="plan-dish">
         <div class="plan-dish-main">
           <a href="menu.html#${encodeURIComponent(d.id)}">${esc(d.name)}</a>
           <span class="meta">${esc(d.cuisine || '')} · ${fmt.portions(d.portions)} ·
-            ${fmt.kcal(p.kcal)} · ${fmt.gram(p.protein_g)} białka · ${fmt.pln(p.price_pln)}</span>
+            ${fmt.kcal(p.kcal)} · ${fmt.gram(p.protein_g)} białka · ${fmt.pln(p.price_pln)}
+            ${times.length ? ` · <strong>ugotowane ${times.length}×</strong>` : ''}</span>
         </div>
+        <button class="link cook" data-dish="${esc(d.id)}">ugotowane</button>
         <select class="swap" data-index="${i}" aria-label="Zamień danie ${i + 1}">${options}</select>
       </div>`;
+  }
+
+  /** Criterion 9: what I made and when, with the exact packs each cook took. */
+  function history() {
+    const events = [...cooked.events].sort((a, b) =>
+      (b.date + b.id).localeCompare(a.date + a.id));
+    if (!events.length) return '';
+    return `
+      <h3>Historia gotowania <span class="count-inline">${events.length}</span></h3>
+      <table class="ing list">
+        <tbody>${events.map(e => `
+          <tr>
+            <td class="num qty">${esc(e.date)}</td>
+            <td>${esc(e.dish_name)}
+              <span class="note">
+                ${e.deductions.length
+                  ? 'odjęto: ' + e.deductions.map(d =>
+                      `${d.packs}× ${esc(d.product)}`).join(', ')
+                  : 'nic nie odjęto ze spiżarni'}
+                ${e.shortfalls.length
+                  ? `<br>brakowało: ${e.shortfalls.map(s =>
+                      esc(s.ingredient)).join(', ')}`
+                  : ''}
+              </span></td>
+            <td class="shopcell">
+              <button class="link undo" data-event="${esc(e.id)}">cofnij</button></td>
+          </tr>`).join('')}
+        </tbody>
+      </table>`;
   }
 
   function listSection(title, lines, renderer, note) {
