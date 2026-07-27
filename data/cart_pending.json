@@ -33,21 +33,6 @@
       "note": null
     },
     {
-      "product": "PRYMAT Pieprz czarny mielony XL 50 g",
-      "shop": "frisco",
-      "pack_size": 50.0,
-      "pack_unit": "g",
-      "qty": 1,
-      "price_pln": 3.79,
-      "for": "lunch",
-      "bought_against": "black pepper",
-      "pantry_item_id": null,
-      "also_covers": null,
-      "line_amount": 1.34,
-      "line_unit": "g",
-      "note": null
-    },
-    {
       "product": "KOTANYI Pieprz cayenne mielony 25 g",
       "shop": "frisco",
       "pack_size": 25.0,
@@ -134,36 +119,6 @@
       "pantry_item_id": null,
       "also_covers": null,
       "line_amount": 1.02,
-      "line_unit": "g",
-      "note": null
-    },
-    {
-      "product": "FRISCO FRESH Ogórki krótkie 2-4 szt. ~600 g",
-      "shop": "frisco",
-      "pack_size": 600.0,
-      "pack_unit": "g",
-      "qty": 1,
-      "price_pln": 3.99,
-      "for": "lunch",
-      "bought_against": "cucumber",
-      "pantry_item_id": null,
-      "also_covers": null,
-      "line_amount": 150,
-      "line_unit": "g",
-      "note": null
-    },
-    {
-      "product": "KOTANYI Kmin rzymski mielony 15 g",
-      "shop": "frisco",
-      "pack_size": 15.0,
-      "pack_unit": "g",
-      "qty": 1,
-      "price_pln": 2.75,
-      "for": "lunch",
-      "bought_against": "cumin powder",
-      "pantry_item_id": null,
-      "also_covers": null,
-      "line_amount": 2.1,
       "line_unit": "g",
       "note": null
     },
@@ -318,21 +273,6 @@
       "note": null
     },
     {
-      "product": "KRESTO HORECA Ryż jaśminowy XXL 2 kg",
-      "shop": "frisco",
-      "pack_size": 2000.0,
-      "pack_unit": "g",
-      "qty": 1,
-      "price_pln": 20.59,
-      "for": "lunch",
-      "bought_against": "jasmine rice",
-      "pantry_item_id": null,
-      "also_covers": null,
-      "line_amount": 312.87,
-      "line_unit": "g",
-      "note": null
-    },
-    {
       "product": "FRISCO FRESH Cytryny drobne 5-7 szt ~500 g",
       "shop": "frisco",
       "pack_size": 500.0,
@@ -380,21 +320,6 @@
       "also_covers": null,
       "line_amount": 19.75,
       "line_unit": "g",
-      "note": null
-    },
-    {
-      "product": "MAKŁOWICZ I SYNOWIE Oliwa z oliwek Extra Vergine 500 ml",
-      "shop": "frisco",
-      "pack_size": 500.0,
-      "pack_unit": "ml",
-      "qty": 1,
-      "price_pln": 24.99,
-      "for": "lunch",
-      "bought_against": "olive oil",
-      "pantry_item_id": null,
-      "also_covers": null,
-      "line_amount": 70.97,
-      "line_unit": "ml",
       "note": null
     },
     {
@@ -518,21 +443,6 @@
       "note": null
     },
     {
-      "product": "PRYMAT Sól morska jodowana drobnoziarnista 1 kg",
-      "shop": "frisco",
-      "pack_size": 1000.0,
-      "pack_unit": "g",
-      "qty": 1,
-      "price_pln": 6.59,
-      "for": "lunch",
-      "bought_against": "salt",
-      "pantry_item_id": null,
-      "also_covers": null,
-      "line_amount": 15.39,
-      "line_unit": "g",
-      "note": null
-    },
-    {
       "product": "KOTANYI Papryka wędzona słodka (mielona) 22 g",
       "shop": "frisco",
       "pack_size": 22.0,
@@ -578,21 +488,6 @@
       "note": null
     },
     {
-      "product": "KUJAWSKI Olej rzepakowy z pierwszego tłoczenia 1 l",
-      "shop": "frisco",
-      "pack_size": 1000.0,
-      "pack_unit": "ml",
-      "qty": 1,
-      "price_pln": 7.79,
-      "for": "lunch",
-      "bought_against": "vegetable oil",
-      "pantry_item_id": null,
-      "also_covers": null,
-      "line_amount": 30,
-      "line_unit": "ml",
-      "note": null
-    },
-    {
       "product": "PIĄTNICA SKYR Jogurt typu islandzkiego naturalny 450 g",
       "shop": "frisco",
       "pack_size": 450,
@@ -612,15 +507,15 @@
       "shop": "frisco",
       "pack_size": 10,
       "pack_unit": "szt",
-      "qty": 2,
-      "price_pln": 27.98,
+      "qty": 1,
+      "price_pln": 13.99,
       "for": "topup",
       "bought_against": null,
       "pantry_item_id": "wybiegane-kury-jaja-kurze-z-wolnego-wybiegu-rozmiar-l-10-szt",
       "also_covers": null,
-      "line_amount": 2,
+      "line_amount": 1,
       "line_unit": "szt",
-      "note": null
+      "note": "Bought 1 pack, not the 2 the top-up asked for — the user reduced it in the cart. The pantry target stays at 2, so next week tops up again."
     }
   ],
   "unfilled": [
@@ -630,10 +525,59 @@
       "unit": "szt",
       "shop": "frisco",
       "reason": "Frisco stocks no cooking-oil spray — 'olej w sprayu', 'spray olej' and 'olej aerozol' all return zero hits. The line is optional in the recipe (chicken tikka, for greasing the air-fryer basket); brushing with the vegetable oil already in the cart does the same job."
+    },
+    {
+      "name": "black pepper",
+      "amount": 1.34,
+      "unit": "g",
+      "shop": "frisco",
+      "reason": "Removed from the cart by the user — already on hand at home. Not bought, so nothing is recorded against it. The pantry does not yet hold this staple, so a future plan will list it again until it is added."
+    },
+    {
+      "name": "cucumber",
+      "amount": 150,
+      "unit": "g",
+      "shop": "frisco",
+      "reason": "Removed from the cart by the user — already on hand at home. Not bought, so nothing is recorded against it. The pantry does not yet hold this staple, so a future plan will list it again until it is added."
+    },
+    {
+      "name": "cumin powder",
+      "amount": 2.1,
+      "unit": "g",
+      "shop": "frisco",
+      "reason": "Removed from the cart by the user — already on hand at home. Not bought, so nothing is recorded against it. The pantry does not yet hold this staple, so a future plan will list it again until it is added."
+    },
+    {
+      "name": "jasmine rice",
+      "amount": 312.87,
+      "unit": "g",
+      "shop": "frisco",
+      "reason": "Removed from the cart by the user — already on hand at home. Not bought, so nothing is recorded against it. The pantry does not yet hold this staple, so a future plan will list it again until it is added."
+    },
+    {
+      "name": "olive oil",
+      "amount": 70.97,
+      "unit": "ml",
+      "shop": "frisco",
+      "reason": "Removed from the cart by the user — already on hand at home. Not bought, so nothing is recorded against it. The pantry does not yet hold this staple, so a future plan will list it again until it is added."
+    },
+    {
+      "name": "salt",
+      "amount": 15.39,
+      "unit": "g",
+      "shop": "frisco",
+      "reason": "Removed from the cart by the user — already on hand at home. Not bought, so nothing is recorded against it. The pantry does not yet hold this staple, so a future plan will list it again until it is added."
+    },
+    {
+      "name": "vegetable oil",
+      "amount": 30,
+      "unit": "ml",
+      "shop": "frisco",
+      "reason": "Removed from the cart by the user — already on hand at home. Not bought, so nothing is recorded against it. The pantry does not yet hold this staple, so a future plan will list it again until it is added."
     }
   ],
   "totals": {
-    "frisco": 320.58,
+    "frisco": 236.1,
     "kuchnie_swiata": 0.0
   }
 }

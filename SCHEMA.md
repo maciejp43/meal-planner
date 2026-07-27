@@ -241,3 +241,42 @@ asserts it mechanically: an item in the cart that matches no line on the plan's 
 exact failure that happened last time, when filling was done from raw recipes instead of the list.
 
 **`fill-cart` never writes `pantry.json`.** Only `record-cart` does, and only when the user runs it.
+
+---
+
+## `data/cooked.json`
+
+What was made and when, and — critically — **exactly what each cook took out of the pantry**.
+
+```jsonc
+{
+  "updated_at": "2026-07-27",
+  "events": [ /* CookEvent */ ]
+}
+```
+
+| Field | Type | Notes |
+|---|---|---|
+| `id` | string | `<date>-<dish_id>-<n>`, unique. `n` disambiguates cooking the same dish twice in a day |
+| `dish_id`, `dish_name` | string | |
+| `date` | string | ISO date cooked |
+| `portions` | integer | The dish's own portion count, as stored |
+| `plan_date` | string \| null | Which plan it came from, when it came from one |
+| `deductions` | array | `[{pantry_item_id, product, for_ingredient, packs}]` — **the actual deltas applied** |
+| `shortfalls` | array | `[{ingredient, amount, unit, reason}]` — needed but not in the pantry. Reported, never silently zeroed |
+| `pantry_updated_at_before` | string \| null | `pantry.json`'s `updated_at` before this cook |
+
+**Undo replays `deductions` in reverse and restores `pantry_updated_at_before`.** It does not
+recompute anything. Recomputing would drift the moment a pack size or a link changed between the
+cook and the undo, and the requirement is that undo returns `pantry.json` to its *exact* prior
+state — so the deltas are stored rather than derived.
+
+**How much is deducted: the nearest whole pack**, `round(need / pack_size)`, half up. 282 g of a
+400 g pack of beef deducts 1; 1 g of a 15 g jar of coriander seed deducts 0. v1 does not model half
+a jar (spec rule 16), so some rounding is unavoidable, and nearest is the only choice that lets meat
+and tins deplete while spice jars persist. Rounding down never depletes anything; rounding up makes
+every plan re-buy every spice every week.
+
+**Cook deduction respects the reserved set.** Only pantry items with `cel: null` are ever drawn
+down, the same rule the plan's diff follows — a lunch may not eat the breakfast eggs (spec rule 14).
+Matching is on `bought_against` + `pack_unit`, the same pair used everywhere else.
