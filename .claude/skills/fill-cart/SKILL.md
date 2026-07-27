@@ -106,10 +106,22 @@ do** — far more reliable than matching on the product name:
 - **Fresh produce: require the `FRISCO FRESH` line** (or a named variety) and exclude
   `sok` / `mus` / `napój` / `dla dzieci` / `płyn` / `żel`.
 
-Add to cart with `.cart-button_add` ("Do koszyka"). The in-cart tile becomes a stepper
-(`.cart-button_inputs`, with `.cart-button_quantity` and two `.cart-button__button` — left is minus,
-right is plus). Set the quantity to `packs`. **Verify each add against the cart counter**; do not
-assume the click landed.
+Add to cart with **`.new-product-page__actions .cart-button_add`** — scoped to the product panel,
+never the bare class, which matches every carousel tile on the page (see the notes). For a second
+and further pack, click the stepper's plus directly:
+
+```js
+document.querySelectorAll('.new-product-page__actions .cart-button__button')[1].click()
+```
+
+**Verify every add by the cart total, before and after**, and require the delta to equal the
+product's price:
+
+```js
+(document.body.innerText.match(/Mój koszyk\s*([\d ]+,\d\d)/) || [])[1]
+```
+
+Never assume a click landed. A silently-failing add looks exactly like a successful one.
 
 ## 4. Report, then stage
 
