@@ -75,6 +75,12 @@ once at add-time, when the price is being scaled off a pack anyway, and stored.
 carry `null` for price and nutrition. A flagged line must never carry a zero — zero is a claim that
 something is free, `null` is an admission that it is unknown.
 
+**Ingredients that are not bought are not lines.** Tap water is the usual case. It is not an
+ingredient line at all: the amount lives in the dish's `steps`, so a cook still sees it, and it
+never reaches a shopping list. It is deliberately not `flagged` — flagged means both shops failed
+to stock something wanted, which is a different claim and would clutter the flagged list the user
+reviews.
+
 **Totals.** `per_portion.<x>` = `sum(<x> over included lines) / portions`. Frozen at add-time,
 never recomputed. `checks/check_menu.py` re-derives it and fails if it has drifted.
 

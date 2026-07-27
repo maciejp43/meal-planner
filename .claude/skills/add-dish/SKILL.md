@@ -238,12 +238,12 @@ rather than nothing when it has no match, so read the names and do not assume th
 relevant; and prices scraped by climbing the DOM from a product link pick up a neighbouring tile's
 figure. Read the price off the product's own text (`… 368g LKK 18,19 zł/szt`) instead.
 
-**Non-purchased ingredients — leave them out.** Recipes list things you do not buy, water above all.
-**Do not carry a water line at all.** It has no place on a shopping list, and every way of encoding
-it is wrong: `to_taste` with no price fails the check, a price of `0` claims a shop sells it free,
-and `flagged` would put tap water on the list of ingredients the user reviews as unobtainable. Keep
-it in the method step, which is where it belongs, and note the omission in `source_note`. The same
-goes for anything else the kitchen simply has — ice, boiling water for blanching.
+**Non-purchased ingredients.** Recipes list things you do not buy — water above all. **Do not
+record them as ingredient lines at all.** Keep the amount in the method text, where it is still
+visible to whoever cooks it, and leave it off the ingredient list so it never reaches a shopping
+list. Do not give it a price of 0 (that is a claim, not an absence), and do not mark it `flagged`
+either — flagged means the shops failed to stock something you wanted, which is a different
+statement and pollutes the list the user reviews.
 
 **Sources**
 

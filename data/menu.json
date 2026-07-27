@@ -952,7 +952,7 @@
       "cuisine": "chińska",
       "portions": 2,
       "source": "https://redhousespice.com/mapo-tofu/",
-      "source_note": "Amounts and yield (2 servings) taken verbatim from the recipe's JSON-LD; no scaling was needed. Jasmine rice at 100 g per portion is the user's addition — the source names steamed rice as a serving suggestion without an amount. Two product substitutions are noted on their lines. The source states 584 kcal per serving; this dish's lines compute to 590 kcal per serving before rice, an independent 1% cross-check. The recipe's 400 ml of water is not carried as an ingredient line — it is not bought, so it has no place on a shopping list; step 4 still calls for it.",
+      "source_note": "Amounts and yield (2 servings) taken verbatim from the recipe's JSON-LD; no scaling was needed. Jasmine rice at 100 g per portion is the user's addition — the source names steamed rice as a serving suggestion without an amount. Water is not recorded as an ingredient because it is not purchased; the 400 ml stays in the method. Two product substitutions are noted on their lines. The source states 584 kcal per serving; this dish's lines compute to 590 kcal per serving before rice, an independent 1% cross-check. The recipe's 400 ml of water is not carried as an ingredient line — it is not bought, so it has no place on a shopping list; step 4 still calls for it.",
       "photo": "site/img/mapo-tofu.jpg",
       "time": {
         "prep_min": 8,
@@ -1195,7 +1195,7 @@
         "Cut the tofu into 2.5 cm cubes, slide them into a pot of water, add the salt, bring to a boil and simmer 1 minute. Drain and set aside.",
         "Heat a dry wok until hot, add the oil, then the minced beef and ginger. Stir fry over high heat until the meat turns pale.",
         "Add the chilli bean paste, fermented black beans, ground chilli and garlic, and fry until fragrant.",
-        "Pour in the Shaoxing wine and the water, bring to a boil, then gently slide in the tofu and boil uncovered about 5 minutes.",
+        "Pour in the Shaoxing wine and 400 ml of water, bring to a boil, then gently slide in the tofu and boil uncovered about 5 minutes.",
         "Turn the heat to medium. Stir the cornstarch slurry well, add half, simmer briefly, then add the rest until the sauce just coats the spatula.",
         "Add the ground Sichuan pepper and scallions, mix gently and take it off the heat immediately.",
         "Serve hot over plain steamed rice, 100 g per portion."
@@ -1208,6 +1208,327 @@
         "kcal": 946,
         "protein_g": 44.9,
         "price_pln": 18.11
+      }
+    },
+    {
+      "id": "kung-pao-chicken",
+      "name": "Kurczak Kung Pao z ryżem",
+      "cuisine": "chińska",
+      "portions": 2,
+      "source": "https://redhousespice.com/kung-pao-chicken/",
+      "source_note": "Amounts and yield (2 servings) taken verbatim from the recipe's JSON-LD; no scaling was needed. Jasmine rice at 100 g per portion is the user's addition — the source says to serve with plain rice without giving an amount. The recipe's two water lines are not recorded as ingredients because water is not purchased; the amounts stay in the method. Three ingredients are stocked by neither shop, including the dried chillies and Sichuan peppercorn that give the dish its málà character — it cannot be cooked authentically until those are sourced elsewhere. The source states 526 kcal per serving; these lines compute to 556 before rice, with the three flagged lines contributing nothing.",
+      "photo": "site/img/kung-pao-chicken.jpg",
+      "time": {
+        "prep_min": 10,
+        "cook_min": 6,
+        "passive_min": 0
+      },
+      "rating": null,
+      "components": [
+        {
+          "name": "Marynata",
+          "ingredients": [
+            {
+              "name": "boneless & skinless chicken thighs",
+              "amount": 11,
+              "unit": "oz",
+              "buy": {
+                "amount": 312,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 10.21,
+              "kcal": 377.5,
+              "protein_g": 61.5,
+              "nutrition_source": "reference",
+              "note": "or chicken breast",
+              "product_priced_against": "FRISCO FRESH Mięso z udźca kurczaka (440g-660g) ~550 g (32,71 zł/kg)"
+            },
+            {
+              "name": "cornstarch",
+              "amount": 1,
+              "unit": "tsp",
+              "buy": {
+                "amount": 2.5,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.06,
+              "kcal": 9.5,
+              "protein_g": 0.0,
+              "nutrition_source": "reference",
+              "product_priced_against": "BIO PLANET Skrobia kukurydziana BIO 400 g (22,47 zł/kg)"
+            },
+            {
+              "name": "sesame oil",
+              "amount": 1,
+              "unit": "tsp",
+              "buy": {
+                "amount": 4.6,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.47,
+              "kcal": 41.1,
+              "protein_g": 0.0,
+              "nutrition_source": "frisco",
+              "product_priced_against": "HOUSE OF ASIA Olej sezamowy (z prażonego sezamu) 150 g (101,27 zł/kg)"
+            }
+          ]
+        },
+        {
+          "name": "Orzeszki",
+          "ingredients": [
+            {
+              "name": "peanuts",
+              "amount": 0.33,
+              "unit": "cup",
+              "buy": {
+                "amount": 48,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 1.2,
+              "kcal": 293.8,
+              "protein_g": 12.6,
+              "nutrition_source": "frisco",
+              "note": "or cashew nuts. Product is already roasted and unsalted, so it needs less toasting than the raw nuts the recipe assumes",
+              "product_priced_against": "HEBAR Orzeszki ziemne prażone niesolone 400 g (24,97 zł/kg)"
+            }
+          ]
+        },
+        {
+          "name": "Sos",
+          "ingredients": [
+            {
+              "name": "light soy sauce",
+              "amount": 1,
+              "unit": "tsp",
+              "buy": {
+                "amount": 5,
+                "unit": "ml"
+              },
+              "shop": "frisco",
+              "price_pln": 0.1,
+              "kcal": 2.1,
+              "protein_g": 0.2,
+              "nutrition_source": "frisco",
+              "product_priced_against": "HOUSE OF ASIA Sos sojowy jasny (naturalnie warzony) 625 ml (19,18 zł/l)"
+            },
+            {
+              "name": "dark soy sauce",
+              "amount": 1,
+              "unit": "tsp",
+              "buy": {
+                "amount": 5,
+                "unit": "ml"
+              },
+              "shop": "frisco",
+              "price_pln": 0.22,
+              "kcal": 2.4,
+              "protein_g": 0.2,
+              "nutrition_source": "frisco",
+              "product_priced_against": "HOUSE OF ASIA Sos sojowy ciemny (naturalnie warzony) 150 ml (43,27 zł/l)"
+            },
+            {
+              "name": "black rice vinegar",
+              "amount": 1.5,
+              "unit": "Tbsp",
+              "buy": {
+                "amount": 22,
+                "unit": "ml"
+              },
+              "shop": "kuchnie_swiata",
+              "price_pln": 0.68,
+              "kcal": 11.0,
+              "protein_g": 0.1,
+              "nutrition_source": "reference",
+              "note": "Chinkiang black vinegar; not stocked by Frisco",
+              "product_priced_against": "Czarny ocet ryżowy Chinkiang 550 ml (16,90 zł/szt)"
+            },
+            {
+              "name": "Shaoxing rice wine",
+              "amount": 1,
+              "unit": "tsp",
+              "buy": {
+                "amount": 5,
+                "unit": "ml"
+              },
+              "shop": null,
+              "price_pln": null,
+              "kcal": null,
+              "protein_g": null,
+              "flagged": true,
+              "note": "Stocked by neither Frisco nor Kuchnie Świata. Dry sherry is the usual swap"
+            },
+            {
+              "name": "sugar",
+              "amount": 2,
+              "unit": "tsp",
+              "buy": {
+                "amount": 8,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.02,
+              "kcal": 32.0,
+              "protein_g": 0.0,
+              "nutrition_source": "frisco",
+              "product_priced_against": "DIAMANT Cukier biały 1 kg (2,25 zł/kg)"
+            },
+            {
+              "name": "cornstarch",
+              "amount": 2,
+              "unit": "tsp",
+              "buy": {
+                "amount": 5,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.11,
+              "kcal": 19.1,
+              "protein_g": 0.0,
+              "nutrition_source": "reference",
+              "product_priced_against": "BIO PLANET Skrobia kukurydziana BIO 400 g (22,47 zł/kg)"
+            }
+          ]
+        },
+        {
+          "name": "Do smażenia",
+          "ingredients": [
+            {
+              "name": "neutral cooking oil",
+              "amount": 2,
+              "unit": "Tbsp",
+              "buy": {
+                "amount": 30,
+                "unit": "ml"
+              },
+              "shop": "frisco",
+              "price_pln": 0.23,
+              "kcal": 270.0,
+              "protein_g": 0.0,
+              "nutrition_source": "frisco",
+              "product_priced_against": "KUJAWSKI Olej rzepakowy z pierwszego tłoczenia 1 l (7,79 zł/l)"
+            },
+            {
+              "name": "dried chillies",
+              "amount": 10,
+              "unit": "szt",
+              "buy": {
+                "amount": 10,
+                "unit": "g"
+              },
+              "shop": null,
+              "price_pln": null,
+              "kcal": null,
+              "protein_g": null,
+              "flagged": true,
+              "note": "Halved and deseeded. Neither shop stocks plain dried red chilli: Frisco's only match is dried tomatoes with chilli, and Kuchnie Świata carries chipotle, which is smoked Mexican and the wrong flavour. KOTANYI Chili w płatkach is the nearest fallback but is flakes, not whole pods to fry in oil"
+            },
+            {
+              "name": "whole Sichuan peppercorn",
+              "amount": 1,
+              "unit": "tsp",
+              "buy": {
+                "amount": 2,
+                "unit": "g"
+              },
+              "shop": null,
+              "price_pln": null,
+              "kcal": null,
+              "protein_g": null,
+              "flagged": true,
+              "note": "Neither shop stocks whole Sichuan peppercorn. Kuchnie Świata sells ground Japanese sansho under the name 'pieprz syczuański' — a different plant and the wrong form, since the recipe fries the peppercorns whole"
+            },
+            {
+              "name": "scallions",
+              "amount": 6,
+              "unit": "stalk",
+              "buy": {
+                "amount": 90,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 5.85,
+              "kcal": 28.8,
+              "protein_g": 1.6,
+              "nutrition_source": "reference",
+              "note": "cut into chunks",
+              "product_priced_against": "FRISCO FRESH Szczypior Parade - pęczek 50 g (65,00 zł/kg)"
+            },
+            {
+              "name": "garlic",
+              "amount": 3,
+              "unit": "ząbek",
+              "buy": {
+                "amount": 9,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.79,
+              "kcal": 13.1,
+              "protein_g": 0.6,
+              "nutrition_source": "frisco",
+              "note": "sliced",
+              "product_priced_against": "FRISCO FRESH Czosnek biały 1 główka Polski 30 g (88,33 zł/kg)"
+            },
+            {
+              "name": "ginger",
+              "amount": 8,
+              "unit": "plaster",
+              "buy": {
+                "amount": 16,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.34,
+              "kcal": 10.7,
+              "protein_g": 0.4,
+              "nutrition_source": "frisco",
+              "product_priced_against": "FRISCO FRESH Imbir świeży kłącze 1 szt. ~200 g (21,45 zł/kg)"
+            }
+          ]
+        },
+        {
+          "name": "Do podania",
+          "ingredients": [
+            {
+              "name": "plain rice",
+              "amount": 200,
+              "unit": "g",
+              "buy": {
+                "amount": 200,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 2.06,
+              "kcal": 712.0,
+              "protein_g": 14.2,
+              "nutrition_source": "reference",
+              "note": "100 g per portion. The source says to serve with plain rice without an amount; this quantity is the user's",
+              "product_priced_against": "KRESTO HORECA Ryż jaśminowy XXL 2 kg (10,29 zł/kg)"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "Cut the chicken into roughly 2 cm cubes. Mix with the cornstarch and 1 tablespoon of water until no liquid is left, then stir in the sesame oil to coat. Set aside.",
+        "Toast the peanuts in a dry pan over low heat, stirring now and then, until lightly browned. Tip onto a plate to cool.",
+        "Mix all the sauce ingredients together with 1 tablespoon of water. Set aside.",
+        "Heat a wok over high heat, add the oil, then the dried chillies and Sichuan peppercorn. The moment they smell fragrant, add the marinated chicken and stir fry 30 seconds.",
+        "Add the scallions, garlic and ginger and fry until the chicken has completely lost its pink colour. Do not overcook.",
+        "Stir the sauce again, pour it in, and toss to coat. Turn off the heat as soon as it thickens.",
+        "Stir in the toasted peanuts and serve straight away over plain rice, 100 g per portion."
+      ],
+      "flags": [
+        "ingredient_not_found",
+        "nutrition_estimated"
+      ],
+      "per_portion": {
+        "kcal": 912,
+        "protein_g": 45.7,
+        "price_pln": 11.17
       }
     }
   ]
