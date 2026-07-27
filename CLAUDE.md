@@ -72,10 +72,11 @@ Working notes and throwaway scripts go in the session scratchpad, never in the r
    and is never divided per portion.
 8. **A week is exactly 3 dishes and therefore 5 or 6 lunches.** Dish count is fixed, lunch count is
    not. Nutrition averages are **per lunch, weighted by portions** — never a mean across dishes.
-9. **Size dishes to the lunch target.** A portion lands near ~1000 kcal with ≥ ~50 g protein. If a
-   source recipe is far above that, trim its amounts — cutting fat and starch (oil, rice, cheese,
-   cream) before protein, so the protein floor survives. Never move the target to fit a recipe, and
-   never re-split portions to disguise the size.
+9. **Size dishes to the lunch target.** A portion lands near ~1000 kcal. Protein around ~50 g is a
+   **guideline, not a floor** — more or less is fine, and a dish is never rejected for missing it.
+   If a source recipe is far above the kcal target, trim its amounts; prefer cutting fat and starch
+   (oil, rice, cheese, cream) before protein, but a proportional trim is acceptable when asked for.
+   Never move the kcal target to fit a recipe, and never re-split portions to disguise the size.
 10. **Nothing enters `menu.json` without the user's explicit approval.**
 11. **Price and calorie lookup happens once, when a dish is added**, covering every ingredient,
     scaled to the recipe amount (2 tbsp of oil, not the bottle). Frozen afterwards. Never recomputed.
@@ -86,8 +87,12 @@ Working notes and throwaway scripts go in the session scratchpad, never in the r
     later.
 14. **The breakfast/dinner set is reserved.** A lunch ingredient never draws it down. Weekly list =
     top-up to target + full lunch need.
-15. **Never invent a number.** A price or kcal figure that wasn't looked up doesn't get written. An
-    unfound ingredient gets a flag, not a zero.
+15. **Never invent a number.** A **price** always comes from a shop listing. **Nutrition** comes from
+    the shop's panel where it exists, and from a standard food-composition reference where it does
+    not — Frisco publishes none for much of its range. A reference figure must be labelled
+    `nutrition_source: "reference"` and its dish flagged `nutrition_estimated`; guessing is never
+    allowed, and neither is passing a reference figure off as the shop's. An unfound ingredient gets
+    a flag, not a zero. A shop's own `0.00` placeholder is an absence, not a zero.
 16. **Whole units only.** No partial-pack tracking in v1.
 
 ---

@@ -59,8 +59,15 @@ them.
 
 ### Reject if
 
-- Any number was estimated without a shop lookup, or a price appears for an ingredient that was
-  never found.
+- A **price** was written that wasn't taken from a shop listing, or a price appears for an
+  ingredient that was never found.
+- A **nutrition** figure was guessed. Frisco publishes no nutrition panel for a large share of its
+  range — fresh meat especially — so kcal and protein may come from a standard food-composition
+  reference where the shop has none. Such a line must say so in `nutrition_source`, and its dish
+  must carry `nutrition_estimated`. An unlabelled reference figure, or a figure from neither the
+  shop nor a reference, fails.
+- A shop's own **placeholder** was taken at face value. Frisco serves `0.00 kcal` with no protein
+  row for many spices; that is an absence, not a zero, and must be treated as one.
 - Ingredient names have been normalised, translated into shop language, or slugified.
 - The dish's stored totals don't reconcile with its ingredient lines.
 
@@ -99,7 +106,8 @@ by the output it produces, not by reading the instructions.
 
 - A dish is added without my approval.
 - A skill-added dish would fail `checks/check_menu.py`.
-- Any price or calorie figure was estimated instead of looked up.
+- A price was written that wasn't taken from a shop listing, or a nutrition figure was guessed
+  rather than taken from the shop or a labelled reference (same bar as M1).
 - The skill re-derives shop behaviour from scratch instead of carrying M1's findings forward.
 
 ---
@@ -160,10 +168,11 @@ exactly like a right one.
 
 1. A plan picks **exactly 3 dishes**. Total lunches = the sum of their `portions`, so **5 or 6**.
    The plan **states the lunch count**, and a 5-lunch week is a valid result, not an error.
-2. Average lunch nutrition sits in the target band: **kcal within ~850–1150, protein ≥ 48 g**.
-   The average is **per lunch — weighted by portions**, not a mean across the 3 dishes. If no
-   combination in the menu can satisfy it, the plan says so explicitly rather than silently
-   returning a bad pick.
+2. Average lunch nutrition sits in the kcal band: **~850–1150 kcal**, averaged **per lunch —
+   weighted by portions**, not a mean across the 3 dishes. If no combination in the menu can
+   satisfy the kcal band, the plan says so explicitly rather than silently returning a bad pick.
+   **Protein is reported, not gated.** ~50 g per lunch is the guideline; the plan states the
+   figure so it can be judged, and a pick is never rejected for falling under it.
 3. Variety rules hold: no dish repeated within a plan, and the pick avoids dishes from recent plans
    where the menu is big enough to allow it.
 4. **Price never influences selection.** Feeding the planner a menu with wildly different prices and
