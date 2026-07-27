@@ -1,0 +1,87 @@
+// Shared helpers for every page.
+//
+// The JSON files under data/ are the only source of truth. Pages read them over
+// HTTP and never keep a transformed copy: nothing is cached in localStorage, and
+// nothing derived is stored. A hand-edit to a data file shows up on the next reload.
+
+const DATA = '../data/';
+
+/** Fetch a file from data/. Cache-busted so a hand-edit is never served stale. */
+async function loadData(name) {
+  const res = await fetch(`${DATA}${name}?t=${Date.now()}`, { cache: 'no-store' });
+  if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`);
+  return res.json();
+}
+
+/** Repo-relative path (site/img/x.jpg) → usable from a page inside site/. */
+function assetPath(p) {
+  return p ? '../' + p : null;
+}
+
+const fmt = {
+  /** 12.7 → "12,73 zł" — Polish decimal comma. */
+  pln: (v) => v == null ? '—' : v.toFixed(2).replace('.', ',') + ' zł',
+  kcal: (v) => v == null ? '—' : Math.round(v) + ' kcal',
+  gram: (v) => v == null ? '—' : trimZero(v) + ' g',
+  /** Drop a trailing ",0" so 45.0 reads 45 but 45.7 keeps its digit. */
+  num: (v) => v == null ? '—' : trimZero(v),
+  /** {prep_min, cook_min, passive_min} → "25 min" (+ passive noted separately). */
+  time: (t) => {
+    if (!t) return '—';
+    const active = (t.prep_min || 0) + (t.cook_min || 0);
+    let s = `${active} min`;
+    if (t.passive_min) s += ` + ${t.passive_min} min czekania`;
+    return s;
+  },
+  rating: (r) => r == null ? 'brak oceny' : '★'.repeat(r) + '☆'.repeat(5 - r),
+  shop: (s) => SHOP_NAMES[s] || '—',
+  /** Polish counts inflect: 1 porcja, 2-4 porcje, 5+ porcji. */
+  portions: (n) => `${n} ${plural(n, 'porcja', 'porcje', 'porcji')}`,
+  dishes: (n) => `${n} ${plural(n, 'danie', 'dania', 'dań')}`,
+};
+
+/** Polish plural: singular / few (2-4) / many (5+, and the teens). */
+function plural(n, one, few, many) {
+  if (n === 1) return one;
+  const last2 = n % 100, last = n % 10;
+  if (last >= 2 && last <= 4 && !(last2 >= 12 && last2 <= 14)) return few;
+  return many;
+}
+
+const SHOP_NAMES = {
+  frisco: 'Frisco',
+  kuchnie_swiata: 'Kuchnie Świata',
+};
+
+function trimZero(v) {
+  return String(Math.round(v * 10) / 10).replace('.', ',');
+}
+
+/** A line that carries no price or nutrition, and why. Null when it counts normally. */
+function exclusion(ing) {
+  if (ing.flagged)  return { label: 'brak w sklepach', kind: 'flagged' };
+  if (ing.to_taste) return { label: 'do smaku',        kind: 'to_taste' };
+  if (ing.optional) return { label: 'opcjonalnie',     kind: 'optional' };
+  return null;
+}
+
+/** Escape for interpolation into HTML. Polish recipe text is user data, not markup. */
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  }[c]));
+}
+
+/** Render a fetch failure with the likely cause, since file:// is the usual one. */
+function showLoadError(target, err) {
+  const isFileUrl = location.protocol === 'file:';
+  target.innerHTML = `
+    <div class="error">
+      <p><strong>Nie udało się wczytać danych.</strong> ${esc(err.message)}</p>
+      ${isFileUrl ? `<p>Strona jest otwarta przez <code>file://</code>, a przeglądarka
+        nie pozwala wtedy czytać plików z <code>data/</code>. Uruchom serwer w katalogu
+        repozytorium:</p>
+        <p><code>python3 -m http.server 8000</code></p>
+        <p>i otwórz <code>http://localhost:8000/site/menu.html</code>.</p>` : ''}
+    </div>`;
+}
