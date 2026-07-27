@@ -190,10 +190,38 @@ sansho as "pieprz syczuański", a different plant; plain whole dried red chilli;
 dry sherry is the usual swap; fire-roasted tomatoes — nothing in Poland, price against plain
 chopped. These arrive on the list's `unavailable` section already; do not go hunting for them again.
 
-**Near-duplicate ingredient names are expected.** The list keeps each recipe's own words, so one
-week can carry `garlic`, `garlic, minced` and `minced garlic` as three lines. They are one product.
-Buy it once, at the summed amount, and record the same product against **each** of those line names
-in `bought_against` — one staged item per line, so every line traces back and nothing looks unfilled.
+**Near-duplicate and repeated ingredient names are expected.** The list keeps each recipe's own
+words, so one week can carry `garlic`, `garlic, minced` and `minced garlic` as three lines, and
+chicken tikka carries `lemon` twice — 60 ml of juice and 60 g of wedges. They are one product in the
+shop. Buy it **once**, at the summed amount, and stage **one item per actual purchase**: the primary
+line in `bought_against`, the rest in `also_covers`. Staging it once per line would make record-cart
+add the packs to the pantry two or three times over.
 
 **The browse daemon wedges** occasionally, returning "No active page. Use browse goto first." for
 every command including `status`. `browse disconnect` force-cleans it; then `goto` afresh.
+
+**The main add button is NOT a bare `.cart-button_add`.** A Frisco product page carries ~26 of
+those — every tile in the related-products carousels has one, and the first match is off-screen to
+the right, so clicking it does nothing and the cart silently stays put. The real one is scoped to
+the product panel:
+
+```
+.new-product-page__actions .cart-button_add
+```
+
+Diagnose a suspicious run by geometry, not by class: query every element whose text is
+`Do koszyka` and keep the one inside the viewport below the fold (`y > 300`, `x < innerWidth`).
+The carousel buttons cluster at one y with x values past the viewport width.
+
+**The stepper's plus needs a direct `.click()`.** `browse click` on the plus selector is unreliable
+— a `qty 2` line came back with one pack. Use
+`document.querySelectorAll('.new-product-page__actions .cart-button__button')[1].click()`
+(index 0 is minus, 1 is plus) and re-read the total after each press.
+
+**Verify every add by the cart total, not by the click's return.** Read
+`Mój koszyk\s*([\d ]+,\d\d)` from the header before and after; the delta must equal the product's
+price. That is what caught the missing second garlic head, and 13 adds that never landed.
+
+**`https://www.frisco.pl/koszyk` 404s.** The cart is a drawer: click the header's
+`Mój koszyk` button and read the panel. Each entry ends with an `Usuń` line, which makes the panel
+text easy to split into rows.

@@ -117,10 +117,21 @@ def main():
                              f"{item['line_unit']!r}; the line is (name, unit)")
                 bad(f"{where}: bought_against {name!r} is not on the plan's lunch list{extra}")
             else:
-                line = lunch_by_key[key]
-                if item["pack_size"] * item["qty"] + 1e-9 < line["amount"]:
+                # One purchase can satisfy several lines (a bag of lemons covers both
+                # the juice line and the wedges line), so it must cover their total.
+                needed = lunch_by_key[key]["amount"]
+                for extra in item.get("also_covers") or []:
+                    ekey = (extra.get("name"), extra.get("unit"))
+                    if ekey not in lunch_by_key:
+                        bad(f"{where}: also_covers names {extra.get('name')!r} "
+                            f"({extra.get('unit')}), which is not on the lunch list")
+                    elif ekey == key:
+                        bad(f"{where}: also_covers repeats the item's own line")
+                    elif extra.get("unit") == item["pack_unit"]:
+                        needed += lunch_by_key[ekey]["amount"]
+                if item["pack_size"] * item["qty"] + 1e-9 < needed:
                     bad(f"{where}: {item['qty']}×{item['pack_size']}{item['pack_unit']} does not "
-                        f"cover the needed {line['amount']}{line['unit']}")
+                        f"cover the needed {round(needed, 2)}{item['pack_unit']}")
 
         elif kind == "topup":
             pid = item["pantry_item_id"]
@@ -133,8 +144,13 @@ def main():
             bad(f"{where}: 'for' must be 'lunch' or 'topup', got {kind!r}")
 
     # ---- criterion 7: an unfilled line is reported, with a reason -------------
-    staged_keys = {(i.get("bought_against"), i.get("line_unit"))
-                   for i in pending.get("items", []) if i.get("for") == "lunch"}
+    staged_keys = set()
+    for i in pending.get("items", []):
+        if i.get("for") != "lunch":
+            continue
+        staged_keys.add((i.get("bought_against"), i.get("line_unit")))
+        for extra in i.get("also_covers") or []:
+            staged_keys.add((extra.get("name"), extra.get("unit")))
     for n, line in enumerate(pending.get("unfilled", [])):
         for field in ("name", "amount", "unit", "reason"):
             if field not in line:

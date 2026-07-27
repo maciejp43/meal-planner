@@ -209,8 +209,16 @@ two user-triggered steps that never chain.
 | `for` | `"lunch"` \| `"topup"` | Which section of the list it came from |
 | `bought_against` | string \| null | **The shopping-list ingredient name.** Set for `lunch` items; this is the link record-cart writes into the pantry, and the only bridge from a recipe word to a real product. Identifies a line together with `line_unit` — see below |
 | `pantry_item_id` | string \| null | Set for `topup` items: the existing `pantry.json` row to increment, so a top-up never creates a duplicate row |
+| `also_covers` | array \| null | Other list lines this same purchase satisfies, as `[{name, unit}]`. See below |
 | `line_amount`, `line_unit` | number, string | What the list asked for. Kept so a reviewer can see pack ≥ need without reopening the plan |
 | `note` | string \| null | Why a substitution or an odd pack choice happened |
+
+**`also_covers` exists because one product can satisfy several list lines.** Chicken tikka needs
+`lemon` twice — 60 ml of juice and 60 g of wedges — and a single bag of lemons covers both. Staging
+it as two items would make record-cart add the packs to the pantry twice, so instead there is **one
+staged item per actual purchase**, and the extra lines it satisfies are listed in `also_covers`.
+Every line still traces back, and the pantry still receives what was really bought. Amount coverage
+is checked against the sum of the primary line and everything in `also_covers`.
 
 ### UnfilledLine — a list line deliberately left unbought
 
