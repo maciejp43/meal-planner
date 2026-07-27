@@ -7,7 +7,7 @@
       "cuisine": "meksykańska",
       "portions": 2,
       "source": "https://www.youtube.com/watch?v=QfjbGlsAq6A",
-      "source_note": "Video states the spice-blend amounts only. Main amounts, rice, cheddar, sour cream and lime specified by the user; beef stock deliberately omitted. Ground oregano is the user's substitution for the video's whole Mexican oregano. Amounts trimmed proportionally by x0.564 at add-time to bring a portion to ~1000 kcal.",
+      "source_note": "Video states the spice-blend amounts only. Main amounts, rice, cheddar, sour cream and lime specified by the user; beef stock deliberately omitted. Ground oregano is the user's substitution for the video's whole Mexican oregano. Amounts trimmed proportionally by x0.564 at add-time to bring a portion to ~1000 kcal. On 2026-07-27 the user replaced the 2 tsp of whole cumin seed with 1 tsp of ground cumin, which removed this dish's only unstocked ingredient; the dish totals were recomputed for that line.",
       "photo": "site/img/chili-con-carne.jpg",
       "time": {
         "prep_min": 20,
@@ -20,19 +20,20 @@
           "name": "Chili powder",
           "ingredients": [
             {
-              "name": "cumin seed",
-              "amount": 2,
+              "name": "cumin powder",
+              "amount": 1,
               "unit": "tsp",
               "buy": {
-                "amount": 4,
+                "amount": 2.1,
                 "unit": "g"
               },
-              "shop": null,
-              "price_pln": null,
-              "kcal": null,
-              "protein_g": null,
-              "flagged": true,
-              "note": "Whole cumin seed stocked by neither Frisco nor Kuchnie Świata — both carry ground only"
+              "shop": "frisco",
+              "price_pln": 0.38,
+              "kcal": 7.9,
+              "protein_g": 0.4,
+              "nutrition_source": "reference",
+              "note": "Replaces the 2 tsp of whole cumin seed the video used, which neither shop stocks. 1 tsp is the user's stated amount, so it is not scaled by the dish's x0.564 trim. Frisco publishes no nutrition panel for this product or for the BIG NATURE sibling, so kcal and protein are reference values for ground cumin.",
+              "product_priced_against": "KOTANYI Kmin rzymski mielony 15 g 183,33 zł/kg Cena 2,75 zł"
             },
             {
               "name": "coriander seed",
@@ -352,8 +353,8 @@
         }
       ],
       "steps": [
-        "Toast the cumin and coriander seed in a dry pan over medium heat until aromatic, then cool to room temperature and grind.",
-        "Whisk the ground seed together with the oregano, both paprikas, cayenne and black pepper to make the chili powder.",
+        "Toast the coriander seed in a dry pan over medium heat until aromatic, then cool to room temperature and grind.",
+        "Whisk the ground coriander together with the cumin powder, the oregano, both paprikas, cayenne and black pepper to make the chili powder.",
         "Heat the olive oil in a Dutch oven over medium. Sweat the onion with a pinch of salt 5–7 minutes without colouring it.",
         "Add the garlic and cook 1 minute, then the red bell pepper and jalapeño until glossy and just tender.",
         "Add the chili powder to the hot pan and let it bloom, then add the tomato paste and brown it.",
@@ -363,14 +364,13 @@
         "Serve over the rice with grated cheddar, sour cream and a squeeze of lime."
       ],
       "flags": [
-        "ingredient_not_found",
         "nutrition_estimated",
         "amounts_trimmed"
       ],
       "per_portion": {
-        "kcal": 1000,
-        "protein_g": 45.7,
-        "price_pln": 15.53
+        "kcal": 1004,
+        "protein_g": 45.9,
+        "price_pln": 15.72
       }
     },
     {

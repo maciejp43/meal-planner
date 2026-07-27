@@ -7,38 +7,38 @@
       "portions": 2,
       "cuisine": "meksykańska",
       "per_portion": {
+        "kcal": 1004,
+        "protein_g": 45.9,
+        "price_pln": 15.72
+      }
+    },
+    {
+      "id": "chicken-tikka-air-fryer",
+      "name": "Kurczak tikka z frytkownicy powietrznej",
+      "portions": 2,
+      "cuisine": "indyjska",
+      "per_portion": {
+        "kcal": 913,
+        "protein_g": 56.9,
+        "price_pln": 12.73
+      }
+    },
+    {
+      "id": "losos-smazony-z-ziemniakami",
+      "name": "Łosoś smażony z ziemniakami i sałatką",
+      "portions": 1,
+      "cuisine": "europejska",
+      "per_portion": {
         "kcal": 1000,
-        "protein_g": 45.7,
-        "price_pln": 15.53
-      }
-    },
-    {
-      "id": "mapo-tofu",
-      "name": "Mapo tofu z ryżem",
-      "portions": 2,
-      "cuisine": "chińska",
-      "per_portion": {
-        "kcal": 946,
-        "protein_g": 44.9,
-        "price_pln": 18.11
-      }
-    },
-    {
-      "id": "gochujang-chicken",
-      "name": "Sticky Gochujang Chicken",
-      "portions": 2,
-      "cuisine": "koreańska",
-      "per_portion": {
-        "kcal": 979,
-        "protein_g": 66.6,
-        "price_pln": 13.58
+        "protein_g": 36.1,
+        "price_pln": 23.7
       }
     }
   ],
-  "lunches": 6,
+  "lunches": 5,
   "per_lunch": {
-    "kcal": 975.0,
-    "protein_g": 52.4
+    "kcal": 966.8,
+    "protein_g": 48.3
   },
   "nutrition": {
     "kcal_band": [
@@ -48,9 +48,27 @@
     "kcal_ok": true,
     "protein_note": "reported, not gated"
   },
-  "price_pln": 94.44,
+  "price_pln": 80.6,
   "shopping_list": {
     "lunch": [
+      {
+        "name": "arugula",
+        "amount": 30.38,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "losos-smazony-z-ziemniakami"
+        ]
+      },
+      {
+        "name": "black olives",
+        "amount": 48.6,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "losos-smazony-z-ziemniakami"
+        ]
+      },
       {
         "name": "black pepper",
         "amount": 1.34,
@@ -58,16 +76,17 @@
         "shop": "frisco",
         "dishes": [
           "chili-con-carne",
-          "gochujang-chicken"
+          "losos-smazony-z-ziemniakami"
         ]
       },
       {
         "name": "cayenne pepper",
-        "amount": 0.25,
+        "amount": 1.15,
         "unit": "g",
         "shop": "frisco",
         "dishes": [
-          "chili-con-carne"
+          "chili-con-carne",
+          "chicken-tikka-air-fryer"
         ]
       },
       {
@@ -80,12 +99,30 @@
         ]
       },
       {
-        "name": "chicken breast, diced",
-        "amount": 500,
+        "name": "cherry tomatoes",
+        "amount": 121.51,
         "unit": "g",
         "shop": "frisco",
         "dishes": [
-          "gochujang-chicken"
+          "losos-smazony-z-ziemniakami"
+        ]
+      },
+      {
+        "name": "chicken thighs",
+        "amount": 454,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chicken-tikka-air-fryer"
+        ]
+      },
+      {
+        "name": "cider vinegar",
+        "amount": 9.11,
+        "unit": "ml",
+        "shop": "frisco",
+        "dishes": [
+          "losos-smazony-z-ziemniakami"
         ]
       },
       {
@@ -98,22 +135,39 @@
         ]
       },
       {
-        "name": "cornstarch",
-        "amount": 56,
+        "name": "cucumber",
+        "amount": 150,
         "unit": "g",
         "shop": "frisco",
         "dishes": [
-          "mapo-tofu",
-          "gochujang-chicken"
+          "chicken-tikka-air-fryer"
         ]
       },
       {
-        "name": "fermented black beans",
-        "amount": 15,
+        "name": "cumin powder",
+        "amount": 2.1,
         "unit": "g",
-        "shop": "kuchnie_swiata",
+        "shop": "frisco",
         "dishes": [
-          "mapo-tofu"
+          "chili-con-carne"
+        ]
+      },
+      {
+        "name": "curry powder",
+        "amount": 7.5,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chicken-tikka-air-fryer"
+        ]
+      },
+      {
+        "name": "dijon mustard",
+        "amount": 3.04,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "losos-smazony-z-ziemniakami"
         ]
       },
       {
@@ -127,38 +181,31 @@
       },
       {
         "name": "garlic",
-        "amount": 6.77,
+        "amount": 32.59,
         "unit": "g",
         "shop": "frisco",
         "dishes": [
-          "chili-con-carne"
+          "chili-con-carne",
+          "chicken-tikka-air-fryer",
+          "losos-smazony-z-ziemniakami"
         ]
       },
       {
-        "name": "garlic, minced",
-        "amount": 9,
+        "name": "ginger",
+        "amount": 12,
         "unit": "g",
         "shop": "frisco",
         "dishes": [
-          "gochujang-chicken"
+          "chicken-tikka-air-fryer"
         ]
       },
       {
-        "name": "ginger, grated",
-        "amount": 2,
+        "name": "greek yogurt",
+        "amount": 120,
         "unit": "g",
         "shop": "frisco",
         "dishes": [
-          "gochujang-chicken"
-        ]
-      },
-      {
-        "name": "gochujang",
-        "amount": 45,
-        "unit": "g",
-        "shop": "frisco",
-        "dishes": [
-          "gochujang-chicken"
+          "chicken-tikka-air-fryer"
         ]
       },
       {
@@ -171,12 +218,12 @@
         ]
       },
       {
-        "name": "ground chilli",
-        "amount": 8,
+        "name": "ground cardamom",
+        "amount": 1,
         "unit": "g",
         "shop": "frisco",
         "dishes": [
-          "mapo-tofu"
+          "chicken-tikka-air-fryer"
         ]
       },
       {
@@ -186,24 +233,6 @@
         "shop": "frisco",
         "dishes": [
           "chili-con-carne"
-        ]
-      },
-      {
-        "name": "ground Sichuan pepper",
-        "amount": 1,
-        "unit": "g",
-        "shop": "kuchnie_swiata",
-        "dishes": [
-          "mapo-tofu"
-        ]
-      },
-      {
-        "name": "honey",
-        "amount": 21,
-        "unit": "g",
-        "shop": "frisco",
-        "dishes": [
-          "gochujang-chicken"
         ]
       },
       {
@@ -217,11 +246,40 @@
       },
       {
         "name": "jasmine rice",
-        "amount": 112.87,
+        "amount": 312.87,
         "unit": "g",
         "shop": "frisco",
         "dishes": [
-          "chili-con-carne"
+          "chili-con-carne",
+          "chicken-tikka-air-fryer"
+        ]
+      },
+      {
+        "name": "lemon",
+        "amount": 60,
+        "unit": "ml",
+        "shop": "frisco",
+        "dishes": [
+          "chicken-tikka-air-fryer"
+        ]
+      },
+      {
+        "name": "lemon",
+        "amount": 60,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chicken-tikka-air-fryer"
+        ],
+        "optional": true
+      },
+      {
+        "name": "lettuce",
+        "amount": 60.75,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "losos-smazony-z-ziemniakami"
         ]
       },
       {
@@ -234,57 +292,23 @@
         ]
       },
       {
-        "name": "minced beef",
-        "amount": 100,
-        "unit": "g",
+        "name": "oil spray",
+        "amount": 1,
+        "unit": "szt",
         "shop": "frisco",
         "dishes": [
-          "mapo-tofu"
-        ]
-      },
-      {
-        "name": "minced garlic",
-        "amount": 9,
-        "unit": "g",
-        "shop": "frisco",
-        "dishes": [
-          "mapo-tofu"
-        ]
-      },
-      {
-        "name": "minced ginger",
-        "amount": 5,
-        "unit": "g",
-        "shop": "frisco",
-        "dishes": [
-          "mapo-tofu"
-        ]
-      },
-      {
-        "name": "neutral cooking oil",
-        "amount": 30,
-        "unit": "ml",
-        "shop": "frisco",
-        "dishes": [
-          "mapo-tofu"
-        ]
-      },
-      {
-        "name": "neutral oil",
-        "amount": 15,
-        "unit": "ml",
-        "shop": "frisco",
-        "dishes": [
-          "gochujang-chicken"
-        ]
+          "chicken-tikka-air-fryer"
+        ],
+        "optional": true
       },
       {
         "name": "olive oil",
-        "amount": 25.4,
+        "amount": 70.97,
         "unit": "ml",
         "shop": "frisco",
         "dishes": [
-          "chili-con-carne"
+          "chili-con-carne",
+          "losos-smazony-z-ziemniakami"
         ]
       },
       {
@@ -298,20 +322,21 @@
       },
       {
         "name": "paprika",
-        "amount": 3.89,
+        "amount": 10.79,
         "unit": "g",
         "shop": "frisco",
         "dishes": [
-          "chili-con-carne"
+          "chili-con-carne",
+          "chicken-tikka-air-fryer"
         ]
       },
       {
-        "name": "plain steamed rice",
-        "amount": 200,
+        "name": "potatoes",
+        "amount": 182.26,
         "unit": "g",
         "shop": "frisco",
         "dishes": [
-          "mapo-tofu"
+          "losos-smazony-z-ziemniakami"
         ]
       },
       {
@@ -333,77 +358,41 @@
         ]
       },
       {
-        "name": "regular tofu",
-        "amount": 600,
+        "name": "red onion",
+        "amount": 80,
         "unit": "g",
         "shop": "frisco",
         "dishes": [
-          "mapo-tofu"
+          "chicken-tikka-air-fryer"
         ]
       },
       {
-        "name": "rice vinegar",
-        "amount": 15,
-        "unit": "ml",
+        "name": "salad cheese",
+        "amount": 60.75,
+        "unit": "g",
         "shop": "frisco",
         "dishes": [
-          "gochujang-chicken"
+          "losos-smazony-z-ziemniakami"
+        ]
+      },
+      {
+        "name": "salmon fillet",
+        "amount": 121.51,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "losos-smazony-z-ziemniakami"
         ]
       },
       {
         "name": "salt",
-        "amount": 10.39,
+        "amount": 15.39,
         "unit": "g",
         "shop": "frisco",
         "dishes": [
           "chili-con-carne",
-          "mapo-tofu",
-          "gochujang-chicken"
-        ]
-      },
-      {
-        "name": "scallions",
-        "amount": 15,
-        "unit": "g",
-        "shop": "frisco",
-        "dishes": [
-          "mapo-tofu"
-        ]
-      },
-      {
-        "name": "scallions, sliced",
-        "amount": 30,
-        "unit": "g",
-        "shop": "frisco",
-        "dishes": [
-          "gochujang-chicken"
-        ]
-      },
-      {
-        "name": "sesame oil",
-        "amount": 5,
-        "unit": "ml",
-        "shop": "frisco",
-        "dishes": [
-          "gochujang-chicken"
-        ]
-      },
-      {
-        "name": "sesame seeds",
-        "amount": 9,
-        "unit": "g",
-        "shop": "frisco",
-        "dishes": [
-          "gochujang-chicken"
-        ]
-      },
-      {
-        "name": "Sichuan chilli bean paste",
-        "amount": 32,
-        "unit": "g",
-        "shop": "kuchnie_swiata",
-        "dishes": [
-          "mapo-tofu"
+          "chicken-tikka-air-fryer",
+          "losos-smazony-z-ziemniakami"
         ]
       },
       {
@@ -425,24 +414,6 @@
         ]
       },
       {
-        "name": "soy sauce",
-        "amount": 30,
-        "unit": "ml",
-        "shop": "frisco",
-        "dishes": [
-          "gochujang-chicken"
-        ]
-      },
-      {
-        "name": "sugar",
-        "amount": 19,
-        "unit": "g",
-        "shop": "frisco",
-        "dishes": [
-          "gochujang-chicken"
-        ]
-      },
-      {
         "name": "tomato paste",
         "amount": 27.09,
         "unit": "g",
@@ -452,12 +423,12 @@
         ]
       },
       {
-        "name": "white rice, dry",
-        "amount": 200,
-        "unit": "g",
+        "name": "vegetable oil",
+        "amount": 30,
+        "unit": "ml",
         "shop": "frisco",
         "dishes": [
-          "gochujang-chicken"
+          "chicken-tikka-air-fryer"
         ]
       }
     ],
@@ -478,26 +449,7 @@
       }
     ],
     "covered": [],
-    "unavailable": [
-      {
-        "name": "cumin seed",
-        "amount": 4,
-        "unit": "g",
-        "shop": null,
-        "dishes": [
-          "chili-con-carne"
-        ]
-      },
-      {
-        "name": "Shaoxing rice wine",
-        "amount": 15,
-        "unit": "ml",
-        "shop": null,
-        "dishes": [
-          "mapo-tofu"
-        ]
-      }
-    ]
+    "unavailable": []
   },
   "generated_at": "2026-07-27"
 }
