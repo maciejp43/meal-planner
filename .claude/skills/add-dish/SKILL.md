@@ -202,15 +202,31 @@ Earned while entering the seed dishes. Each one cost real time to discover.
 | whole spice seed | ground (`mielony`) — check, the recipe may need to toast them |
 | boneless thigh meat | bone-in `udziec` / `podudzie` / `ćwiartka` |
 | pure ground beef | `wieprzowo-wołowe` mix, `metka`, tartare, burgers |
+| fermented black beans | tinned black beans (`czarna fasola` → DAWTONA) — a wholly different food |
+| scallions / spring onion | chives (`szczypiorek`) or shallot (`szalotka`) |
 | fresh produce | juice, purée, baby food, or household cleaner — `ogórek` has returned dish soap |
 
 For fresh produce, prefer the `FRISCO FRESH` line and exclude `sok`/`mus`/`napój`/`dla dzieci`/
 `płyn`. Sanity-check that the chosen product is actually the food you meant.
 
 **Things neither shop stocks.** Whole cumin seed — both carry ground only. Fire-roasted tomatoes —
-nothing in Poland; price against plain chopped and note the substitution. Brand specifics in a
-recipe (`preferably S&B` curry powder) are a preference, not part of the ingredient name; ignore
-them when matching.
+nothing in Poland; price against plain chopped and note the substitution. Shaoxing rice wine —
+neither shop; dry sherry is the usual swap but it is the user's call. True Sichuan peppercorn —
+KŚ sells Japanese sansho under the name `pieprz syczuański`, a relative, not the same thing.
+Brand specifics in a recipe (`preferably S&B` curry powder) are a preference, not part of the
+ingredient name; ignore them when matching.
+
+**Kuchnie Świata search.** The site is where the Asian specialities live — doubanjiang, TRS and
+Real Thai lines, fermented soy products. Two cautions: its search returns loosely-related products
+rather than nothing when it has no match, so read the names and do not assume the first hit is
+relevant; and prices scraped by climbing the DOM from a product link pick up a neighbouring tile's
+figure. Read the price off the product's own text (`… 368g LKK 18,19 zł/szt`) instead.
+
+**Non-purchased ingredients.** Recipes list things you do not buy — water above all. The schema has
+no `not_purchased` marker and `check_menu.py` requires a price on any line that is not `flagged`,
+so a water line written as `to_taste` **fails the check**. Until a proper marker exists, write it
+as `flagged` with a note; it is literally true that no shop supplies it. Do not give it a price of
+0 — that is a claim, not an absence.
 
 **Sources**
 

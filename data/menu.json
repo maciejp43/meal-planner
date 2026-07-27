@@ -945,6 +945,285 @@
         "protein_g": 36.1,
         "price_pln": 23.7
       }
+    },
+    {
+      "id": "mapo-tofu",
+      "name": "Mapo tofu z ryżem",
+      "cuisine": "chińska",
+      "portions": 2,
+      "source": "https://redhousespice.com/mapo-tofu/",
+      "source_note": "Amounts and yield (2 servings) taken verbatim from the recipe's JSON-LD; no scaling was needed. Jasmine rice at 100 g per portion is the user's addition — the source names steamed rice as a serving suggestion without an amount. Two product substitutions are noted on their lines. The source states 584 kcal per serving; this dish's lines compute to 590 kcal per serving before rice, an independent 1% cross-check.",
+      "photo": "site/img/mapo-tofu.jpg",
+      "time": {
+        "prep_min": 8,
+        "cook_min": 12,
+        "passive_min": 0
+      },
+      "rating": null,
+      "components": [
+        {
+          "name": "Danie",
+          "ingredients": [
+            {
+              "name": "regular tofu",
+              "amount": 600,
+              "unit": "g",
+              "buy": {
+                "amount": 600,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 19.78,
+              "kcal": 504.0,
+              "protein_g": 51.6,
+              "nutrition_source": "frisco",
+              "note": "soft or medium firm",
+              "product_priced_against": "WELL WELL Tofu miękkie naturalne 400 g (32,97 zł/kg)"
+            },
+            {
+              "name": "salt",
+              "amount": 1,
+              "unit": "tsp",
+              "buy": {
+                "amount": 6,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.04,
+              "kcal": 0.0,
+              "protein_g": 0.0,
+              "nutrition_source": "frisco",
+              "product_priced_against": "PRYMAT Sól morska jodowana drobnoziarnista 1 kg (6,59 zł/kg)"
+            },
+            {
+              "name": "neutral cooking oil",
+              "amount": 2,
+              "unit": "Tbsp",
+              "buy": {
+                "amount": 30,
+                "unit": "ml"
+              },
+              "shop": "frisco",
+              "price_pln": 0.23,
+              "kcal": 270.0,
+              "protein_g": 0.0,
+              "nutrition_source": "frisco",
+              "product_priced_against": "KUJAWSKI Olej rzepakowy z pierwszego tłoczenia 1 l (7,79 zł/l)"
+            },
+            {
+              "name": "minced beef",
+              "amount": 100,
+              "unit": "g",
+              "buy": {
+                "amount": 100,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 4.75,
+              "kcal": 254.0,
+              "protein_g": 17.2,
+              "nutrition_source": "reference",
+              "note": "or pork",
+              "product_priced_against": "SOKOŁÓW Mięso mielone wołowe 400 g (47,47 zł/kg)"
+            },
+            {
+              "name": "minced ginger",
+              "amount": 1,
+              "unit": "tsp",
+              "buy": {
+                "amount": 5,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.11,
+              "kcal": 3.4,
+              "protein_g": 0.1,
+              "nutrition_source": "frisco",
+              "product_priced_against": "FRISCO FRESH Imbir świeży kłącze 1 szt. ~200 g (21,45 zł/kg)"
+            },
+            {
+              "name": "Sichuan chilli bean paste",
+              "amount": 2,
+              "unit": "Tbsp",
+              "buy": {
+                "amount": 32,
+                "unit": "g"
+              },
+              "shop": "kuchnie_swiata",
+              "price_pln": 1.58,
+              "kcal": 19.2,
+              "protein_g": 1.3,
+              "nutrition_source": "reference",
+              "note": "Not stocked by Frisco",
+              "product_priced_against": "Toban Djan (Doubanjiang) ze sfermentowaną pastą z soi i bobu 368 g LKK (18,19 zł/szt)"
+            },
+            {
+              "name": "fermented black beans",
+              "amount": 1,
+              "unit": "Tbsp",
+              "buy": {
+                "amount": 15,
+                "unit": "g"
+              },
+              "shop": "kuchnie_swiata",
+              "price_pln": 0.96,
+              "kcal": 30.0,
+              "protein_g": 3.0,
+              "nutrition_source": "reference",
+              "note": "Substitution: only fermented black soybean in chilli oil is stocked, not the plain salted kind the recipe rinses and chops. Nutrition is referenced for plain douchi",
+              "product_priced_against": "Soja czarna fermentowana w oleju chili 280 g LaoGanMa (17,99 zł/szt)"
+            },
+            {
+              "name": "ground chilli",
+              "amount": 1,
+              "unit": "Tbsp",
+              "buy": {
+                "amount": 8,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 1.49,
+              "kcal": 16.2,
+              "protein_g": 1.4,
+              "nutrition_source": "frisco",
+              "note": "or chilli flakes",
+              "product_priced_against": "KAMIS Chili 15 g (186,00 zł/kg)"
+            },
+            {
+              "name": "minced garlic",
+              "amount": 1,
+              "unit": "Tbsp",
+              "buy": {
+                "amount": 9,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.79,
+              "kcal": 13.1,
+              "protein_g": 0.6,
+              "nutrition_source": "frisco",
+              "product_priced_against": "FRISCO FRESH Czosnek biały 1 główka Polski 30 g (88,33 zł/kg)"
+            },
+            {
+              "name": "Shaoxing rice wine",
+              "amount": 1,
+              "unit": "Tbsp",
+              "buy": {
+                "amount": 15,
+                "unit": "ml"
+              },
+              "shop": null,
+              "price_pln": null,
+              "kcal": null,
+              "protein_g": null,
+              "flagged": true,
+              "note": "Stocked by neither Frisco nor Kuchnie Świata. Dry sherry is the usual swap"
+            },
+            {
+              "name": "water",
+              "amount": 400,
+              "unit": "ml",
+              "buy": {
+                "amount": 400,
+                "unit": "ml"
+              },
+              "shop": null,
+              "price_pln": null,
+              "kcal": null,
+              "protein_g": null,
+              "flagged": true,
+              "note": "Tap water — bought in neither shop, so flagged and unpriced. The schema has no 'not_purchased' marker, and flagged is the only honest fit: it is genuinely not obtainable from Frisco or Kuchnie Świata"
+            },
+            {
+              "name": "cornstarch",
+              "amount": 2,
+              "unit": "Tbsp",
+              "buy": {
+                "amount": 16,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.36,
+              "kcal": 61.0,
+              "protein_g": 0.0,
+              "nutrition_source": "reference",
+              "note": "mixed with 3 tablespoons water",
+              "product_priced_against": "BIO PLANET Skrobia kukurydziana BIO 400 g (22,47 zł/kg)"
+            },
+            {
+              "name": "ground Sichuan pepper",
+              "amount": 0.5,
+              "unit": "tsp",
+              "buy": {
+                "amount": 1,
+                "unit": "g"
+              },
+              "shop": "kuchnie_swiata",
+              "price_pln": 3.1,
+              "kcal": 3.3,
+              "protein_g": 0.1,
+              "nutrition_source": "reference",
+              "note": "Substitution: Japanese sansho, sold as 'pieprz syczuański'. A relative of true Sichuan peppercorn, which neither shop stocks",
+              "product_priced_against": "Japońska przyprawa Sansho, pieprz syczuański 8 g (24,80 zł/szt)"
+            },
+            {
+              "name": "scallions",
+              "amount": 1,
+              "unit": "stalk",
+              "buy": {
+                "amount": 15,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 0.98,
+              "kcal": 4.8,
+              "protein_g": 0.3,
+              "nutrition_source": "reference",
+              "note": "finely chopped",
+              "product_priced_against": "FRISCO FRESH Szczypior Parade - pęczek 50 g (65,00 zł/kg)"
+            }
+          ]
+        },
+        {
+          "name": "Do podania",
+          "ingredients": [
+            {
+              "name": "plain steamed rice",
+              "amount": 200,
+              "unit": "g",
+              "buy": {
+                "amount": 200,
+                "unit": "g"
+              },
+              "shop": "frisco",
+              "price_pln": 2.06,
+              "kcal": 712.0,
+              "protein_g": 14.2,
+              "nutrition_source": "reference",
+              "note": "100 g per portion. The source names steamed rice without an amount; this quantity is the user's",
+              "product_priced_against": "KRESTO HORECA Ryż jaśminowy XXL 2 kg (10,29 zł/kg)"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "Cut the tofu into 2.5 cm cubes, slide them into a pot of water, add the salt, bring to a boil and simmer 1 minute. Drain and set aside.",
+        "Heat a dry wok until hot, add the oil, then the minced beef and ginger. Stir fry over high heat until the meat turns pale.",
+        "Add the chilli bean paste, fermented black beans, ground chilli and garlic, and fry until fragrant.",
+        "Pour in the Shaoxing wine and the water, bring to a boil, then gently slide in the tofu and boil uncovered about 5 minutes.",
+        "Turn the heat to medium. Stir the cornstarch slurry well, add half, simmer briefly, then add the rest until the sauce just coats the spatula.",
+        "Add the ground Sichuan pepper and scallions, mix gently and take it off the heat immediately.",
+        "Serve hot over plain steamed rice, 100 g per portion."
+      ],
+      "flags": [
+        "ingredient_not_found",
+        "nutrition_estimated"
+      ],
+      "per_portion": {
+        "kcal": 946,
+        "protein_g": 44.9,
+        "price_pln": 18.11
+      }
     }
   ]
 }
