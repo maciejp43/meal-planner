@@ -34,6 +34,10 @@ REAL_DATA = REPO / "data"
 WEEK1, WEEK2 = "2026-09-07", "2026-09-14"
 
 
+class Seam(Exception):
+    """A handoff between two files is broken — usually a renamed field."""
+
+
 def fingerprint(directory):
     """Hash every file under a directory, so a stray write anywhere is visible."""
     h = hashlib.sha256()
@@ -119,6 +123,16 @@ def suite(r, tmp):
 
     # ---- 3. the list ------------------------------------------------------
     sl1 = plan1["shopping_list"]
+
+    # Named sections first: a renamed key is the commonest seam break, and it must
+    # produce a readable failure rather than a KeyError twenty lines later.
+    missing = [s for s in ("lunch", "pantry_topup", "covered", "unavailable")
+               if s not in sl1]
+    if missing:
+        raise Seam(f"shopping_list is missing section(s) {missing} — the plan's own "
+                   f"consumers (fill-cart, the plan page, this check) all read them by "
+                   f"name, so a rename breaks every one of them")
+
     r.check(sl1["lunch"], "the shopping list must not be empty")
 
     forbidden = {"pid", "product_id", "ks_id", "sku", "ean", "barcode", "id"}
@@ -169,6 +183,13 @@ def suite(r, tmp):
     # ---- 5. record a cart -------------------------------------------------
     pan_after, report = PO.record_cart(pan, staged_cart(WEEK1), WEEK1)
     PO.write_json(data / "pantry.json", pan_after)
+
+    for field in ("bought_against", "name", "pack_size", "pack_unit", "qty", "cel"):
+        absent = [i.get("id", "?") for i in pan_after["items"] if field not in i]
+        if absent:
+            raise Seam(f"recorded pantry row(s) {absent} have no {field!r} field. "
+                       f"record-cart writes it and both the plan's diff and cook "
+                       f"deduction read it — a rename here silently strands the stock")
 
     rows = {i["bought_against"]: i for i in pan_after["items"] if i["cel"] is None}
     r.equal(len(report["added"]), 2, "the two lunch products must be added")
@@ -246,6 +267,13 @@ def main():
     tmp = Path(tempfile.mkdtemp(prefix="e2e-"))
     try:
         suite(r, tmp)
+    except Seam as e:
+        r.check(False, f"broken handoff: {e}")
+    except KeyError as e:
+        # Any field this flow reads but no longer exists. Report it as the wiring
+        # failure it is, rather than as a traceback the reader has to decode.
+        r.check(False, f"a field this flow depends on is missing: {e}. Something was "
+                       f"renamed and its consumers were not updated.")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
