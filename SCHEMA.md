@@ -183,5 +183,53 @@ the only bridge from a recipe word to a real product.
 
 ## `data/cart_pending.json`
 
-Defined at M6. Not yet designed — adding it here before the cart-fill skill exists would be
-guessing.
+Written by `/fill-cart`, consumed by `/record-cart`, transient. It is the handover between "I put
+these products in a cart" and "these products are now in my kitchen", and those are deliberately
+two user-triggered steps that never chain.
+
+```jsonc
+{
+  "staged_at": "2026-07-27",
+  "plan_date": "2026-07-27",        // which plan's list this cart was filled from
+  "items": [ /* StagedItem */ ],
+  "unfilled": [ /* UnfilledLine */ ],
+  "totals": { "frisco": 128.4, "kuchnie_swiata": 34.9 }
+}
+```
+
+### StagedItem — one product actually in the cart
+
+| Field | Type | Notes |
+|---|---|---|
+| `product` | string | The **real product name**, read off the shop, verbatim |
+| `shop` | `"frisco"` \| `"kuchnie_swiata"` | |
+| `pack_size`, `pack_unit` | number, string | The **real** pack, read off the product. Not a catalogue default |
+| `qty` | integer | Packs in the cart |
+| `price_pln` | number \| null | What the cart shows for this line |
+| `for` | `"lunch"` \| `"topup"` | Which section of the list it came from |
+| `bought_against` | string \| null | **The shopping-list ingredient name.** Set for `lunch` items; this is the link record-cart writes into the pantry, and the only bridge from a recipe word to a real product. Identifies a line together with `line_unit` — see below |
+| `pantry_item_id` | string \| null | Set for `topup` items: the existing `pantry.json` row to increment, so a top-up never creates a duplicate row |
+| `line_amount`, `line_unit` | number, string | What the list asked for. Kept so a reviewer can see pack ≥ need without reopening the plan |
+| `note` | string \| null | Why a substitution or an odd pack choice happened |
+
+### UnfilledLine — a list line deliberately left unbought
+
+| Field | Type | Notes |
+|---|---|---|
+| `name`, `amount`, `unit` | | Copied from the list line |
+| `shop` | string \| null | Where it was looked for |
+| `reason` | string | Why. An unfindable item is **reported, never silently substituted** |
+
+**A list line is identified by `(name, unit)`, not by name alone.** One dish can hold the same
+ingredient twice in different units, because names stay in the recipe's own words: chicken tikka
+has `lemon` as `60 ml` of juice in the marinade and `60 g` of wedges to serve. Both are the same
+lemon in the shop and both belong on the list. So `bought_against` alone is ambiguous, and it is
+`bought_against` + `line_unit` that pins the line — the same pair the pantry diff already matches
+on in `plan.py`.
+
+**Every staged item traces back to a list line** — `bought_against` + `line_unit` for lunch items,
+`pantry_item_id` for top-ups. That is criterion 2 of M6 and `checks/check_cart_pending.py`
+asserts it mechanically: an item in the cart that matches no line on the plan's list is the
+exact failure that happened last time, when filling was done from raw recipes instead of the list.
+
+**`fill-cart` never writes `pantry.json`.** Only `record-cart` does, and only when the user runs it.
