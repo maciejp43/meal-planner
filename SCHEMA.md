@@ -71,9 +71,20 @@ but recipes say `2 tsp` and `1 puszka`. That conversion is ingredient-specific �
 2 tsp of salt are different weights — so the planner cannot do it generically. It is worked out
 once at add-time, when the price is being scaled off a pack anyway, and stored.
 
-**Lines excluded from the totals:** any line with `to_taste`, `optional`, or `flagged` set. Those
-carry `null` for price and nutrition. A flagged line must never carry a zero — zero is a claim that
-something is free, `null` is an admission that it is unknown.
+**Lines excluded from the totals:** any line with `to_taste`, `optional`, or `flagged` set.
+
+The two kinds of exclusion carry different things, and the difference is not cosmetic:
+
+- A **`flagged`** line is stocked by neither shop, so `shop`, `price_pln`, `kcal` and `protein_g`
+  are all `null`. It must never carry a zero — zero claims something is free, `null` admits it is
+  unknown.
+- A **`to_taste`** or **`optional`** line *is* stocked and *is* bought: salt and an oil spray go in
+  the cart like anything else. So it keeps its real `shop` and `price_pln`, and only its nutrition
+  is `null` — either because no meaningful amount is used, or because the shop publishes none.
+
+Both are excluded from `per_portion`. Keeping the price on a purchasable line is deliberate: the
+shopping list has to ask for it, and cart-fill has to buy it. `checks/check_menu.py` enforces the
+split.
 
 **Ingredients that are not bought are not lines.** Tap water is the usual case. It is not an
 ingredient line at all: the amount lives in the dish's `steps`, so a cook still sees it, and it

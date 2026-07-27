@@ -20,7 +20,7 @@
       "per_portion": {
         "kcal": 913,
         "protein_g": 56.9,
-        "price_pln": 12.73
+        "price_pln": 14.6
       }
     },
     {
@@ -48,27 +48,9 @@
     "kcal_ok": true,
     "protein_note": "reported, not gated"
   },
-  "price_pln": 80.6,
+  "price_pln": 84.34,
   "shopping_list": {
     "lunch": [
-      {
-        "name": "arugula",
-        "amount": 30.38,
-        "unit": "g",
-        "shop": "frisco",
-        "dishes": [
-          "losos-smazony-z-ziemniakami"
-        ]
-      },
-      {
-        "name": "black olives",
-        "amount": 48.6,
-        "unit": "g",
-        "shop": "frisco",
-        "dishes": [
-          "losos-smazony-z-ziemniakami"
-        ]
-      },
       {
         "name": "black pepper",
         "amount": 1.34,
@@ -77,61 +59,6 @@
         "dishes": [
           "chili-con-carne",
           "losos-smazony-z-ziemniakami"
-        ]
-      },
-      {
-        "name": "cayenne pepper",
-        "amount": 1.15,
-        "unit": "g",
-        "shop": "frisco",
-        "dishes": [
-          "chili-con-carne",
-          "chicken-tikka-air-fryer"
-        ]
-      },
-      {
-        "name": "cheddar cheese",
-        "amount": 56.43,
-        "unit": "g",
-        "shop": "frisco",
-        "dishes": [
-          "chili-con-carne"
-        ]
-      },
-      {
-        "name": "cherry tomatoes",
-        "amount": 121.51,
-        "unit": "g",
-        "shop": "frisco",
-        "dishes": [
-          "losos-smazony-z-ziemniakami"
-        ]
-      },
-      {
-        "name": "chicken thighs",
-        "amount": 454,
-        "unit": "g",
-        "shop": "frisco",
-        "dishes": [
-          "chicken-tikka-air-fryer"
-        ]
-      },
-      {
-        "name": "cider vinegar",
-        "amount": 9.11,
-        "unit": "ml",
-        "shop": "frisco",
-        "dishes": [
-          "losos-smazony-z-ziemniakami"
-        ]
-      },
-      {
-        "name": "coriander seed",
-        "amount": 1.02,
-        "unit": "g",
-        "shop": "frisco",
-        "dishes": [
-          "chili-con-carne"
         ]
       },
       {
@@ -153,8 +80,8 @@
         ]
       },
       {
-        "name": "curry powder",
-        "amount": 7.5,
+        "name": "Diamond Crystal kosher salt",
+        "amount": 5.6,
         "unit": "g",
         "shop": "frisco",
         "dishes": [
@@ -162,86 +89,22 @@
         ]
       },
       {
-        "name": "dijon mustard",
-        "amount": 3.04,
-        "unit": "g",
-        "shop": "frisco",
-        "dishes": [
-          "losos-smazony-z-ziemniakami"
-        ]
-      },
-      {
-        "name": "fire-roasted tomatoes",
-        "amount": 225.73,
-        "unit": "g",
-        "shop": "frisco",
-        "dishes": [
-          "chili-con-carne"
-        ]
-      },
-      {
-        "name": "garlic",
-        "amount": 32.59,
-        "unit": "g",
-        "shop": "frisco",
-        "dishes": [
-          "chili-con-carne",
-          "chicken-tikka-air-fryer",
-          "losos-smazony-z-ziemniakami"
-        ]
-      },
-      {
-        "name": "ginger",
-        "amount": 12,
-        "unit": "g",
-        "shop": "frisco",
-        "dishes": [
-          "chicken-tikka-air-fryer"
-        ]
-      },
-      {
-        "name": "greek yogurt",
-        "amount": 120,
-        "unit": "g",
-        "shop": "frisco",
-        "dishes": [
-          "chicken-tikka-air-fryer"
-        ]
-      },
-      {
-        "name": "ground beef",
-        "amount": 282.17,
-        "unit": "g",
-        "shop": "frisco",
-        "dishes": [
-          "chili-con-carne"
-        ]
-      },
-      {
-        "name": "ground cardamom",
+        "name": "Flaky sea salt",
         "amount": 1,
         "unit": "g",
         "shop": "frisco",
         "dishes": [
           "chicken-tikka-air-fryer"
-        ]
+        ],
+        "optional": true
       },
       {
-        "name": "ground oregano",
-        "amount": 1.69,
-        "unit": "g",
+        "name": "fresh lemon juice",
+        "amount": 60,
+        "unit": "ml",
         "shop": "frisco",
         "dishes": [
-          "chili-con-carne"
-        ]
-      },
-      {
-        "name": "jalapeno",
-        "amount": 11.29,
-        "unit": "g",
-        "shop": "frisco",
-        "dishes": [
-          "chili-con-carne"
+          "chicken-tikka-air-fryer"
         ]
       },
       {
@@ -255,44 +118,7 @@
         ]
       },
       {
-        "name": "lemon",
-        "amount": 60,
-        "unit": "ml",
-        "shop": "frisco",
-        "dishes": [
-          "chicken-tikka-air-fryer"
-        ]
-      },
-      {
-        "name": "lemon",
-        "amount": 60,
-        "unit": "g",
-        "shop": "frisco",
-        "dishes": [
-          "chicken-tikka-air-fryer"
-        ],
-        "optional": true
-      },
-      {
-        "name": "lettuce",
-        "amount": 60.75,
-        "unit": "g",
-        "shop": "frisco",
-        "dishes": [
-          "losos-smazony-z-ziemniakami"
-        ]
-      },
-      {
-        "name": "lime",
-        "amount": 19.75,
-        "unit": "g",
-        "shop": "frisco",
-        "dishes": [
-          "chili-con-carne"
-        ]
-      },
-      {
-        "name": "oil spray",
+        "name": "Nonstick vegetable oil spray",
         "amount": 1,
         "unit": "szt",
         "shop": "frisco",
@@ -312,114 +138,13 @@
         ]
       },
       {
-        "name": "onion",
-        "amount": 84.65,
-        "unit": "g",
-        "shop": "frisco",
-        "dishes": [
-          "chili-con-carne"
-        ]
-      },
-      {
-        "name": "paprika",
-        "amount": 10.79,
-        "unit": "g",
-        "shop": "frisco",
-        "dishes": [
-          "chili-con-carne",
-          "chicken-tikka-air-fryer"
-        ]
-      },
-      {
-        "name": "potatoes",
-        "amount": 182.26,
-        "unit": "g",
-        "shop": "frisco",
-        "dishes": [
-          "losos-smazony-z-ziemniakami"
-        ]
-      },
-      {
-        "name": "red bell pepper",
-        "amount": 101.58,
-        "unit": "g",
-        "shop": "frisco",
-        "dishes": [
-          "chili-con-carne"
-        ]
-      },
-      {
-        "name": "red kidney beans",
-        "amount": 225.73,
-        "unit": "g",
-        "shop": "frisco",
-        "dishes": [
-          "chili-con-carne"
-        ]
-      },
-      {
-        "name": "red onion",
-        "amount": 80,
-        "unit": "g",
-        "shop": "frisco",
-        "dishes": [
-          "chicken-tikka-air-fryer"
-        ]
-      },
-      {
-        "name": "salad cheese",
-        "amount": 60.75,
-        "unit": "g",
-        "shop": "frisco",
-        "dishes": [
-          "losos-smazony-z-ziemniakami"
-        ]
-      },
-      {
-        "name": "salmon fillet",
-        "amount": 121.51,
-        "unit": "g",
-        "shop": "frisco",
-        "dishes": [
-          "losos-smazony-z-ziemniakami"
-        ]
-      },
-      {
         "name": "salt",
-        "amount": 15.39,
+        "amount": 4.39,
         "unit": "g",
         "shop": "frisco",
         "dishes": [
           "chili-con-carne",
-          "chicken-tikka-air-fryer",
           "losos-smazony-z-ziemniakami"
-        ]
-      },
-      {
-        "name": "smoked paprika",
-        "amount": 1.3,
-        "unit": "g",
-        "shop": "frisco",
-        "dishes": [
-          "chili-con-carne"
-        ]
-      },
-      {
-        "name": "sour cream",
-        "amount": 56.43,
-        "unit": "g",
-        "shop": "frisco",
-        "dishes": [
-          "chili-con-carne"
-        ]
-      },
-      {
-        "name": "tomato paste",
-        "amount": 27.09,
-        "unit": "g",
-        "shop": "frisco",
-        "dishes": [
-          "chili-con-carne"
         ]
       },
       {
@@ -434,21 +159,500 @@
     ],
     "pantry_topup": [
       {
-        "name": "PIĄTNICA SKYR Jogurt typu islandzkiego naturalny 450 g",
-        "packs": 2,
-        "pack_size": 450,
-        "pack_unit": "g",
-        "shop": "frisco"
-      },
-      {
         "name": "WYBIEGANE KURY Jaja kurze z wolnego wybiegu (rozmiar L) - 10 szt.",
-        "packs": 2,
+        "packs": 1,
         "pack_size": 10,
         "pack_unit": "szt",
         "shop": "frisco"
       }
     ],
-    "covered": [],
+    "covered": [
+      {
+        "name": "arugula",
+        "amount": 30.38,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "losos-smazony-z-ziemniakami"
+        ],
+        "had": {
+          "amount": 30.38,
+          "from": [
+            "MIOORTO Rukola 100 g"
+          ]
+        }
+      },
+      {
+        "name": "black olives",
+        "amount": 48.6,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "losos-smazony-z-ziemniakami"
+        ],
+        "had": {
+          "amount": 48.6,
+          "from": [
+            "OLE! Oliwki drylowane czarne 225 g"
+          ]
+        }
+      },
+      {
+        "name": "cayenne pepper",
+        "amount": 1.15,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chili-con-carne",
+          "chicken-tikka-air-fryer"
+        ],
+        "had": {
+          "amount": 1.15,
+          "from": [
+            "KOTANYI Pieprz cayenne mielony 25 g"
+          ]
+        }
+      },
+      {
+        "name": "cheddar cheese",
+        "amount": 56.43,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chili-con-carne"
+        ],
+        "had": {
+          "amount": 56.43,
+          "from": [
+            "APETINA Ser tarty Red Cheddar 200 g"
+          ]
+        }
+      },
+      {
+        "name": "cherry tomatoes",
+        "amount": 121.51,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "losos-smazony-z-ziemniakami"
+        ],
+        "had": {
+          "amount": 121.51,
+          "from": [
+            "FRISCO FRESH Pomidory Cherry 250 g"
+          ]
+        }
+      },
+      {
+        "name": "cider vinegar",
+        "amount": 9.11,
+        "unit": "ml",
+        "shop": "frisco",
+        "dishes": [
+          "losos-smazony-z-ziemniakami"
+        ],
+        "had": {
+          "amount": 9.11,
+          "from": [
+            "BRIVIO Ocet jabłowy (filtrowany) BIO 500 ml"
+          ]
+        }
+      },
+      {
+        "name": "coriander seed",
+        "amount": 1.02,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chili-con-carne"
+        ],
+        "had": {
+          "amount": 1.02,
+          "from": [
+            "KAMIS Kolendra (nasiona) 15 g"
+          ]
+        }
+      },
+      {
+        "name": "dijon mustard",
+        "amount": 3.04,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "losos-smazony-z-ziemniakami"
+        ],
+        "had": {
+          "amount": 3.04,
+          "from": [
+            "DEVELEY Premium Musztarda Dijon bezglutenowa 270 g"
+          ]
+        }
+      },
+      {
+        "name": "fire-roasted tomatoes",
+        "amount": 225.73,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chili-con-carne"
+        ],
+        "had": {
+          "amount": 225.73,
+          "from": [
+            "MUTTI Pomidory drobno krojone (bez skórki) 400 g"
+          ]
+        }
+      },
+      {
+        "name": "garlic",
+        "amount": 32.59,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chili-con-carne",
+          "chicken-tikka-air-fryer",
+          "losos-smazony-z-ziemniakami"
+        ],
+        "had": {
+          "amount": 32.59,
+          "from": [
+            "FRISCO FRESH Czosnek 1 główka 30 g"
+          ]
+        }
+      },
+      {
+        "name": "ginger",
+        "amount": 12,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chicken-tikka-air-fryer"
+        ],
+        "had": {
+          "amount": 12,
+          "from": [
+            "FRISCO FRESH Imbir świeży kłącze 1 szt. ~200 g"
+          ]
+        }
+      },
+      {
+        "name": "ground beef",
+        "amount": 282.17,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chili-con-carne"
+        ],
+        "had": {
+          "amount": 282.17,
+          "from": [
+            "SOKOŁÓW Mięso mielone wołowe 400 g"
+          ]
+        }
+      },
+      {
+        "name": "ground cardamom",
+        "amount": 1,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chicken-tikka-air-fryer"
+        ],
+        "had": {
+          "amount": 1,
+          "from": [
+            "KOTANYI Kardamon mielony 10 g"
+          ]
+        }
+      },
+      {
+        "name": "ground oregano",
+        "amount": 1.69,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chili-con-carne"
+        ],
+        "had": {
+          "amount": 1.69,
+          "from": [
+            "KOTANYI Oregano otarte 10 g"
+          ]
+        }
+      },
+      {
+        "name": "jalapeno",
+        "amount": 11.29,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chili-con-carne"
+        ],
+        "had": {
+          "amount": 11.29,
+          "from": [
+            "FRISCO FRESH Papryka Jalapeno zielona 13-15 szt ~300 g"
+          ]
+        }
+      },
+      {
+        "name": "lemon wedges",
+        "amount": 60,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chicken-tikka-air-fryer"
+        ],
+        "optional": true,
+        "had": {
+          "amount": 60,
+          "from": [
+            "FRISCO FRESH Cytryny drobne 5-7 szt ~500 g"
+          ]
+        }
+      },
+      {
+        "name": "lettuce",
+        "amount": 60.75,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "losos-smazony-z-ziemniakami"
+        ],
+        "had": {
+          "amount": 60.75,
+          "from": [
+            "FRISCO FRESH Sałata masłowa 180 g"
+          ]
+        }
+      },
+      {
+        "name": "lime",
+        "amount": 19.75,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chili-con-carne"
+        ],
+        "had": {
+          "amount": 19.75,
+          "from": [
+            "FRISCO FRESH Limonka 1szt. 70 g"
+          ]
+        }
+      },
+      {
+        "name": "mild curry powder (preferably S&B)",
+        "amount": 7.5,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chicken-tikka-air-fryer"
+        ],
+        "had": {
+          "amount": 7.5,
+          "from": [
+            "PRYMAT Curry 20 g"
+          ]
+        }
+      },
+      {
+        "name": "onion",
+        "amount": 84.65,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chili-con-carne"
+        ],
+        "had": {
+          "amount": 84.65,
+          "from": [
+            "FRISCO FRESH Cebula 6-12 szt. ~1 kg"
+          ]
+        }
+      },
+      {
+        "name": "paprika",
+        "amount": 10.79,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chili-con-carne",
+          "chicken-tikka-air-fryer"
+        ],
+        "had": {
+          "amount": 10.79,
+          "from": [
+            "PRYMAT Papryka słodka mielona XL 50 g"
+          ]
+        }
+      },
+      {
+        "name": "plain whole-milk Greek yogurt",
+        "amount": 120,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chicken-tikka-air-fryer"
+        ],
+        "had": {
+          "amount": 120,
+          "from": [
+            "GREEK STYLE Jogurt naturalny typu greckiego (tł. 10%) 340 g"
+          ]
+        }
+      },
+      {
+        "name": "potatoes",
+        "amount": 182.26,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "losos-smazony-z-ziemniakami"
+        ],
+        "had": {
+          "amount": 182.26,
+          "from": [
+            "FRISCO FRESH Ziemniaki wczesne krajowe ~2 kg"
+          ]
+        }
+      },
+      {
+        "name": "red bell pepper",
+        "amount": 101.58,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chili-con-carne"
+        ],
+        "had": {
+          "amount": 101.58,
+          "from": [
+            "FRISCO FRESH Papryka czerwona 1 szt. ~250 g"
+          ]
+        }
+      },
+      {
+        "name": "red kidney beans",
+        "amount": 225.73,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chili-con-carne"
+        ],
+        "had": {
+          "amount": 225.73,
+          "from": [
+            "ROLNIK Fasola czerwona 400 g"
+          ]
+        }
+      },
+      {
+        "name": "red onion",
+        "amount": 80,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chicken-tikka-air-fryer"
+        ],
+        "had": {
+          "amount": 80,
+          "from": [
+            "FRISCO FRESH Cebula czerwona 3-7 szt. ~650 g"
+          ]
+        }
+      },
+      {
+        "name": "salad cheese",
+        "amount": 60.75,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "losos-smazony-z-ziemniakami"
+        ],
+        "had": {
+          "amount": 60.75,
+          "from": [
+            "FAVITA Ser sałatkowo-kanapkowy tłusty 18% 270 g"
+          ]
+        }
+      },
+      {
+        "name": "salmon fillet",
+        "amount": 121.51,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "losos-smazony-z-ziemniakami"
+        ],
+        "had": {
+          "amount": 121.51,
+          "from": [
+            "FRISCO FISH Łosoś norweski filet extra ze skórą - surowy (porcja) 180 g"
+          ]
+        }
+      },
+      {
+        "name": "skinless, boneless chicken thighs",
+        "amount": 454,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chicken-tikka-air-fryer"
+        ],
+        "had": {
+          "amount": 454,
+          "from": [
+            "FRISCO FRESH Mięso z udźca kurczaka (440g-660g) ~550 g"
+          ]
+        }
+      },
+      {
+        "name": "smoked paprika",
+        "amount": 1.3,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chili-con-carne"
+        ],
+        "had": {
+          "amount": 1.3,
+          "from": [
+            "KOTANYI Papryka wędzona słodka (mielona) 22 g"
+          ]
+        }
+      },
+      {
+        "name": "sour cream",
+        "amount": 56.43,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chili-con-carne"
+        ],
+        "had": {
+          "amount": 56.43,
+          "from": [
+            "PIĄTNICA Śmietana 18% 200 g"
+          ]
+        }
+      },
+      {
+        "name": "tomato paste",
+        "amount": 27.09,
+        "unit": "g",
+        "shop": "frisco",
+        "dishes": [
+          "chili-con-carne"
+        ],
+        "had": {
+          "amount": 27.09,
+          "from": [
+            "PUDLISZKI Koncentrat pomidorowy 30% 90 g"
+          ]
+        }
+      }
+    ],
     "unavailable": []
   },
   "generated_at": "2026-07-27"

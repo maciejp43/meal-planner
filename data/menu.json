@@ -379,7 +379,7 @@
       "cuisine": "indyjska",
       "portions": 2,
       "source": "https://www.youtube.com/watch?v=0plYffjo39U",
-      "source_note": "Amounts from the written recipe at epicurious.com/recipes/food/views/ba-syn-air-fryer-chicken-tikka (stated yield 2–4 servings; taken at 2). Rice chosen by the user from the recipe's own 'naan or cooked rice' serving suggestion.",
+      "source_note": "Amounts from the written recipe at bonappetit.com/recipe/air-fryer-chicken-tikka (the canonical page behind the Epicurious video in `source`; stated yield 2-4 servings, taken at 2, so no scaling was applied). The source's serving line reads \"Cucumber spears, thinly sliced red onion, warm naan or cooked rice, and lemon wedges (for serving)\" and gives NO amounts, so the cucumber at 150 g, the red onion at 80 g, the half lemon of wedges and the 200 g of rice are all the user's, not the source's. Corrected 2026-07-27 after an independent audit against the source page: eight ingredient names had been stripped of qualifiers the source states, the salt was converted at fine-salt density instead of Diamond Crystal's, and the lemon juice was priced as 60 g of fruit rather than the two lemons it takes.",
       "photo": "site/img/chicken-tikka-air-fryer.jpg",
       "time": {
         "prep_min": 15,
@@ -422,7 +422,7 @@
               "product_priced_against": "FRISCO FRESH Imbir świeży kłącze 1 szt. ~200 g 21,45 zł/kg Cena 4,29 zł"
             },
             {
-              "name": "greek yogurt",
+              "name": "plain whole-milk Greek yogurt",
               "amount": 0.5,
               "unit": "cup",
               "buy": {
@@ -437,7 +437,7 @@
               "product_priced_against": "MLEKOVITA Jogurt naturalny typu greckiego 400 g 11,13 zł/kg Cena 4,45 zł"
             },
             {
-              "name": "lemon",
+              "name": "fresh lemon juice",
               "amount": 0.25,
               "unit": "cup",
               "buy": {
@@ -445,11 +445,11 @@
                 "unit": "ml"
               },
               "shop": "frisco",
-              "price_pln": 1.33,
+              "price_pln": 5.1,
               "kcal": 13.2,
               "protein_g": 0.2,
               "nutrition_source": "reference",
-              "note": "juice of ~2 lemons",
+              "note": "juice of ~2 lemons. Priced as 2 whole lemons, since that is what yields 60 ml — the buy amount is the juice, the price is the fruit.",
               "product_priced_against": "FRISCO FRESH Cytryna 1szt 115 g 22,17 zł/kg Cena 2,55 zł"
             },
             {
@@ -468,7 +468,7 @@
               "product_priced_against": "KUJAWSKI Olej rzepakowy z pierwszego tłoczenia 1 l 7,79 zł/l friscontowa cena Cena 7,79 zł"
             },
             {
-              "name": "curry powder",
+              "name": "mild curry powder (preferably S&B)",
               "amount": 1,
               "unit": "Tbsp",
               "buy": {
@@ -498,19 +498,20 @@
               "product_priced_against": "PRYMAT Papryka słodka mielona XL 50 g 69,80 zł/kg Cena 3,49 zł"
             },
             {
-              "name": "salt",
+              "name": "Diamond Crystal kosher salt",
               "amount": 2,
               "unit": "tsp",
               "buy": {
-                "amount": 10,
+                "amount": 5.6,
                 "unit": "g"
               },
               "shop": "frisco",
-              "price_pln": 0.07,
+              "price_pln": 0.04,
               "kcal": 0.0,
               "protein_g": 0.0,
               "nutrition_source": "frisco",
-              "product_priced_against": "PRYMAT Sól morska jodowana drobnoziarnista 1 kg 6,59 zł/kg Cena 6,59 zł"
+              "product_priced_against": "PRYMAT Sól morska jodowana drobnoziarnista 1 kg 6,59 zł/kg Cena 6,59 zł",
+              "note": "2 tsp of Diamond Crystal, which is flake salt at ~2.8 g/tsp — not the ~5 g/tsp of the fine sea salt it is priced against. Weighed at the source's intent, not the jar's."
             },
             {
               "name": "cayenne pepper",
@@ -548,7 +549,7 @@
           "name": "Kurczak",
           "ingredients": [
             {
-              "name": "chicken thighs",
+              "name": "skinless, boneless chicken thighs",
               "amount": 454,
               "unit": "g",
               "buy": {
@@ -564,7 +565,7 @@
               "product_priced_against": "FRISCO FRESH Mięso z udźca kurczaka (440g-660g) ~550 g 32,71 zł/kg Cena 17,99 zł"
             },
             {
-              "name": "oil spray",
+              "name": "Nonstick vegetable oil spray",
               "amount": 1,
               "unit": "szt",
               "buy": {
@@ -573,10 +574,10 @@
               },
               "shop": "frisco",
               "optional": true,
-              "price_pln": 0.09,
+              "price_pln": 18.69,
               "kcal": null,
               "protein_g": null,
-              "note": "for the air-fryer basket",
+              "note": "For the basket. Priced as the whole bottle, since 1 szt is what you buy; the line is optional and excluded from the dish totals anyway.",
               "product_priced_against": "MONINI CLASSICO Oliwa z oliwek extra vergine (spray) 200 ml 93,45 zł/l Promocja Cena promocyjna 18,69 zł 21,59 zł najniższa cena z"
             }
           ]
@@ -585,7 +586,7 @@
           "name": "Do podania",
           "ingredients": [
             {
-              "name": "salt",
+              "name": "Flaky sea salt",
               "amount": 1,
               "unit": "szczypta",
               "buy": {
@@ -647,7 +648,7 @@
               "product_priced_against": "KRESTO HORECA Ryż jaśminowy XXL 2 kg 10,29 zł/kg Cena 20,59 zł"
             },
             {
-              "name": "lemon",
+              "name": "lemon wedges",
               "amount": 0.5,
               "unit": "szt",
               "buy": {
@@ -678,7 +679,7 @@
       "per_portion": {
         "kcal": 913,
         "protein_g": 56.9,
-        "price_pln": 12.73
+        "price_pln": 14.6
       }
     },
     {

@@ -87,14 +87,14 @@
     },
     {
       "id": "frisco-fresh-mieso-z-udzca-kurczaka-550-g",
-      "name": "FRISCO FRESH Mięso z udźca kurczaka ~550 g",
+      "name": "FRISCO FRESH Mięso z udźca kurczaka (440g-660g) ~550 g",
       "shop": "frisco",
       "pack_size": 550.0,
       "pack_unit": "g",
       "qty": 1,
       "cel": null,
       "set": null,
-      "bought_against": "chicken thighs",
+      "bought_against": "skinless, boneless chicken thighs",
       "added_at": "2026-07-27"
     },
     {
@@ -130,12 +130,12 @@
       "qty": 1,
       "cel": null,
       "set": null,
-      "bought_against": "curry powder",
+      "bought_against": "mild curry powder (preferably S&B)",
       "added_at": "2026-07-27"
     },
     {
       "id": "develey-premium-musztarda-dijon-270-g",
-      "name": "DEVELEY PREMIUM Musztarda Dijon 270 g",
+      "name": "DEVELEY Premium Musztarda Dijon bezglutenowa 270 g",
       "shop": "frisco",
       "pack_size": 270.0,
       "pack_unit": "g",
@@ -190,7 +190,7 @@
       "qty": 1,
       "cel": null,
       "set": null,
-      "bought_against": "greek yogurt",
+      "bought_against": "plain whole-milk Greek yogurt",
       "added_at": "2026-07-27"
     },
     {
@@ -250,7 +250,7 @@
       "qty": 1,
       "cel": null,
       "set": null,
-      "bought_against": "lemon",
+      "bought_against": "lemon wedges",
       "added_at": "2026-07-27"
     },
     {

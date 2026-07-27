@@ -76,6 +76,14 @@ def check_ingredient(w, ing):
             if not isinstance(ing.get(f), (int, float)):
                 err(w, f"{f} must be a number on a line that is not "
                        f"flagged/to_taste/optional, got {ing.get(f)!r}")
+    elif not flagged:
+        # to_taste / optional: the line IS stocked and IS bought, so it keeps its real
+        # shop and price — the shopping list has to ask for it. But its nutrition must
+        # be null, because a figure there would belong in totals it is excluded from.
+        for f in ("kcal", "protein_g"):
+            if ing.get(f) is not None:
+                err(w, f"{f} is {ing[f]!r} on a to_taste/optional line, which is excluded "
+                       f"from the totals — the figure is either unused or a lie")
 
     # buy quantities must be in units a cart can act on (SPEC: ml / g / pieces)
     buy = ing.get("buy")
