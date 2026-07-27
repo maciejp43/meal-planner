@@ -72,19 +72,23 @@ Working notes and throwaway scripts go in the session scratchpad, never in the r
    and is never divided per portion.
 8. **A week is exactly 3 dishes and therefore 5 or 6 lunches.** Dish count is fixed, lunch count is
    not. Nutrition averages are **per lunch, weighted by portions** — never a mean across dishes.
-9. **Nothing enters `menu.json` without the user's explicit approval.**
-10. **Price and calorie lookup happens once, when a dish is added**, covering every ingredient,
+9. **Size dishes to the lunch target.** A portion lands near ~1000 kcal with ≥ ~50 g protein. If a
+   source recipe is far above that, trim its amounts — cutting fat and starch (oil, rice, cheese,
+   cream) before protein, so the protein floor survives. Never move the target to fit a recipe, and
+   never re-split portions to disguise the size.
+10. **Nothing enters `menu.json` without the user's explicit approval.**
+11. **Price and calorie lookup happens once, when a dish is added**, covering every ingredient,
     scaled to the recipe amount (2 tbsp of oil, not the bottle). Frozen afterwards. Never recomputed.
     Prices are a reference only.
-11. **Frisco takes priority over Kuchnie Świata** for any ingredient both carry. Ingredients in
+12. **Frisco takes priority over Kuchnie Świata** for any ingredient both carry. Ingredients in
     neither shop are flagged and left unpriced — they do not block the dish.
-12. **Price never influences dish selection.** Pruning by cost is a manual decision the user makes
+13. **Price never influences dish selection.** Pruning by cost is a manual decision the user makes
     later.
-13. **The breakfast/dinner set is reserved.** A lunch ingredient never draws it down. Weekly list =
+14. **The breakfast/dinner set is reserved.** A lunch ingredient never draws it down. Weekly list =
     top-up to target + full lunch need.
-14. **Never invent a number.** A price or kcal figure that wasn't looked up doesn't get written. An
+15. **Never invent a number.** A price or kcal figure that wasn't looked up doesn't get written. An
     unfound ingredient gets a flag, not a zero.
-15. **Whole units only.** No partial-pack tracking in v1.
+16. **Whole units only.** No partial-pack tracking in v1.
 
 ---
 

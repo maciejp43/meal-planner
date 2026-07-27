@@ -205,6 +205,12 @@ No multi-user support, no accounts, no sharing in v1.
 - **No partial packs.** Pantry quantities are whole units. Deferred, low priority.
 - **Portions are per dish, not global** (2026-07-26, discovered entering the seed dishes). Most
   dishes are 2 portions; a salmon fillet is 1.
+- **Dishes are sized to the lunch target** (2026-07-27). A recipe whose portion lands far above
+  ~1000 kcal gets its **amounts trimmed** at add-time until it does. The target is not moved to fit
+  the recipes, and portions are not re-split to hide the size.
+  **Trim fat and starch before protein** — oil, rice, cheese, cream — because the ~50 g protein
+  floor has to survive the cut. Trimming proportionally would drop protein below it.
+  The trimmed amounts are what goes in the menu; price and calories are scaled with them.
 - **The planner picks exactly 3 dishes, and a week is 5 or 6 lunches.** Dish count is the fixed
   thing, not lunch count — it keeps cooking sessions and shopping predictable. A 1-portion dish
   costs a lunch and that's accepted; the plan says so explicitly.
