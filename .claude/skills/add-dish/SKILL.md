@@ -193,6 +193,22 @@ Earned while entering the seed dishes. Each one cost real time to discover.
 - Fresh meat commonly ships only a `Składniki` section — the Sokołów ground beef lists
   `MIĘSO WOŁOWE (100%)` and nothing else.
 
+**Verifying a product really is the right thing.** When the recipe cares about form or purity —
+"pure chilli with no other spices or salt", "regular tofu not silken" — the tile name is not enough.
+Read the product's own ingredient list out of the same `brandbank` blob:
+
+```js
+// sections come as ~:sectionName","<name>","~:content","<escaped html>"
+const re = /~:sectionName","([^"]+)","~:content","((?:[^"\\]|\\.)*)"/g;
+```
+
+**Do not grep the page text for `Składniki`.** Frisco embeds recipe suggestions on product pages
+that begin with exactly that word, so a plain-text search returns someone's stir-fry recipe rather
+than the product's composition — and it looks entirely plausible. Two checks this settled:
+`KAMIS Chili` lists `chili` alone, so it is pure; `WELL WELL Tofu miękkie` lists calcium sulfate as
+coagulant and is labelled `miękkie` rather than `jedwabiste`, so it is pressed block tofu, not
+silken. Record the finding in the line's `note` so nobody repeats the work.
+
 **Product form traps** — the cheapest keyword match is often the wrong food:
 
 | Wanted | What you get if careless |
