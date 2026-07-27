@@ -1216,7 +1216,7 @@
       "cuisine": "chińska",
       "portions": 2,
       "source": "https://redhousespice.com/kung-pao-chicken/",
-      "source_note": "Amounts and yield (2 servings) taken verbatim from the recipe's JSON-LD; no scaling was needed. Jasmine rice at 100 g per portion is the user's addition — the source says to serve with plain rice without giving an amount. The recipe's two water lines are not recorded as ingredients because water is not purchased; the amounts stay in the method. Three ingredients are stocked by neither shop, including the dried chillies and Sichuan peppercorn that give the dish its málà character — it cannot be cooked authentically until those are sourced elsewhere. The source states 526 kcal per serving; these lines compute to 556 before rice, with the three flagged lines contributing nothing.",
+      "source_note": "Amounts and yield (2 servings) taken verbatim from the recipe's JSON-LD; no scaling was needed. Jasmine rice at 100 g per portion is the user's addition — the source says to serve with plain rice without giving an amount. The recipe's two water lines are not recorded as ingredients because water is not purchased; the amounts stay in the method. Three ingredients are stocked by neither shop, including the dried chillies and Sichuan peppercorn that give the dish its málà character — it cannot be cooked authentically until those are sourced elsewhere. The source states 526 kcal per serving; these lines compute to 556 before rice, with the three flagged lines contributing nothing. The pasted article text confirms the sauce ratio and the 2-serving yield, and states that only the scallion stems are used; it also permits any available dried chilli.",
       "photo": "site/img/kung-pao-chicken.jpg",
       "time": {
         "prep_min": 10,
@@ -1451,10 +1451,10 @@
               },
               "shop": "frisco",
               "price_pln": 5.85,
-              "kcal": 28.8,
-              "protein_g": 1.6,
+              "kcal": 16.0,
+              "protein_g": 0.9,
               "nutrition_source": "reference",
-              "note": "cut into chunks",
+              "note": "cut into chunks. The source uses the stem part only, so all 6 stalks (90 g) are bought but nutrition is on the ~50 g of stem actually eaten — the green tops are discarded",
               "product_priced_against": "FRISCO FRESH Szczypior Parade - pęczek 50 g (65,00 zł/kg)"
             },
             {
@@ -1526,8 +1526,8 @@
         "nutrition_estimated"
       ],
       "per_portion": {
-        "kcal": 912,
-        "protein_g": 45.7,
+        "kcal": 905,
+        "protein_g": 45.4,
         "price_pln": 11.17
       }
     }
