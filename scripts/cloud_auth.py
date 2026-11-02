@@ -1,11 +1,13 @@
 """Google ID-token verification and signed, owner-only browser sessions."""
 import hmac
 import os
+import time
+from email.utils import formatdate
 from http.cookies import SimpleCookie
 
 SESSION_COOKIE = '__Host-meal_session'
 NONCE_COOKIE = '__Host-meal_nonce'
-MAX_AGE = 30 * 24 * 60 * 60
+MAX_AGE = 90 * 24 * 60 * 60
 
 
 def serializer(salt):
@@ -63,7 +65,8 @@ def verify_identity(credential, nonce, verify=None):
 
 
 def cookie(name, value='', age=MAX_AGE):
-    return f'{name}={value}; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age={age}'
+    expires = formatdate(time.time() + age if age else 0, usegmt=True)
+    return f'{name}={value}; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age={age}; Expires={expires}'
 
 
 def same_origin(origin, host):

@@ -113,8 +113,10 @@ window.fetch = async (...args) => {
   return response;
 };
 if (!['localhost','127.0.0.1'].includes(location.hostname)) {
-  originalFetch('/api/auth/session', {cache:'no-store'}).then(res=>res.json()).then(session=>{
-    if (!session.authenticated) { location.replace('/site/login.html'); return; }
+  originalFetch('/api/auth/session', {cache:'no-store',credentials:'include'}).then(async res=>{
+    if (!res.ok) return;
+    const session = await res.json();
+    if (session.authenticated === false) { location.replace('/site/login.html'); return; }
     const nav = document.querySelector('.site-header nav');
     if (!nav) return;
     const logout = document.createElement('button');

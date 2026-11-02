@@ -1,3 +1,18 @@
+# Remembered sign-in and login-loop fix (2026-11-02)
+
+A successful Google sign-in must remain authenticated on the next request and after
+closing/reopening the browser. Accept equivalent combined or repeated Cookie headers.
+Issue one persistent session cookie on sign-in, with Secure, HttpOnly, SameSite=Lax,
+Path=/, Max-Age and Expires. Keep the owner signed in for 90 days since the last visit;
+authenticated session checks renew that period. Anonymous/invalid sessions never renew.
+The short-lived login nonce expires independently. Confirm session persistence before
+leaving the login page; if persistence fails, show a recoverable error without bouncing
+between pages. Temporary API errors must not be treated as a signed-out session.
+Verify repeated-cookie headers, browser cookie-jar save/reopen, renewal near expiry,
+expiration, logout, and frontend navigation only after confirmed authentication.
+
+---
+
 # Hosted private planner (2026-11-02)
 
 User requested GitHub backup and Vercel hosting usable across devices, private to one

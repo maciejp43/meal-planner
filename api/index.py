@@ -19,6 +19,10 @@ class handler(BaseHTTPRequestHandler):
         parsed = urlsplit(self.path)
         return parse_qs(parsed.query).get('route', [parsed.path])[0]
 
+    def cookie_header(self):
+        # HTTP/2 and proxies may preserve cookies as repeated header fields.
+        return '; '.join(self.headers.get_all('Cookie', []))
+
     def send(self, payload, status=200, cookies=(), headers=None):
         blob = json.dumps(payload, ensure_ascii=False).encode()
         self.send_response(status)
@@ -44,9 +48,10 @@ class handler(BaseHTTPRequestHandler):
                 self.send({'configured': True, 'client_id': os.environ['GOOGLE_CLIENT_ID'], 'nonce': nonce},
                           cookies=[auth.cookie(auth.NONCE_COOKIE, auth.serializer('nonce').dumps(nonce), age=600)])
                 return
-            user = auth.session(self.headers.get('Cookie'))
+            user = auth.session(self.cookie_header())
             if route == '/api/auth/session':
-                self.send({'authenticated': bool(user), 'email': user['email'] if user else None})
+                self.send({'authenticated': bool(user), 'email': user['email'] if user else None},
+                          cookies=[auth.cookie(auth.SESSION_COOKIE, auth.serializer('session').dumps(user))] if user else [])
                 return
             if not user:
                 self.send({'error': 'Zaloguj się, aby otworzyć swój planer.'}, 401)
@@ -90,7 +95,7 @@ class handler(BaseHTTPRequestHandler):
             route = self.route()
             if route == '/api/auth/google':
                 try:
-                    nonce = auth.serializer('nonce').loads(auth.cookies(self.headers.get('Cookie')).get(auth.NONCE_COOKIE, ''), max_age=600)
+                    nonce = auth.serializer('nonce').loads(auth.cookies(self.cookie_header()).get(auth.NONCE_COOKIE, ''), max_age=600)
                     credential = body.get('credential')
                     if not isinstance(credential, str) or not isinstance(nonce, str):
                         raise ValueError()
@@ -98,12 +103,14 @@ class handler(BaseHTTPRequestHandler):
                 except Exception:
                     self.send({'error': 'Nie udało się zalogować. Użyj swojego konta Google i spróbuj ponownie.'}, 403)
                     return
-                self.send({'authenticated': True}, cookies=[auth.cookie(auth.SESSION_COOKIE, auth.serializer('session').dumps(user)), auth.cookie(auth.NONCE_COOKIE, age=0)])
+                # One Set-Cookie field avoids embedded-browser header folding.
+                # The nonce has its own ten-minute expiry.
+                self.send({'authenticated': True}, cookies=[auth.cookie(auth.SESSION_COOKIE, auth.serializer('session').dumps(user))])
                 return
             if route == '/api/auth/logout':
                 self.send({'authenticated': False}, cookies=[auth.cookie(auth.SESSION_COOKIE, age=0)])
                 return
-            if not auth.session(self.headers.get('Cookie')):
+            if not auth.session(self.cookie_header()):
                 self.send({'error': 'Zaloguj się ponownie.'}, 401)
                 return
             operation = serve.ROUTES.get(route)

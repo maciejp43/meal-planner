@@ -32,7 +32,7 @@ Required Vercel environment variables:
 Create the Google web client at https://console.cloud.google.com/auth/clients.
 Use only the default sign-in scopes. The app verifies signed Google ID tokens,
 audience, issuer, verified owner email and nonce before setting a Secure/HttpOnly
-session cookie. Missing configuration never enables public access. The login
+session cookie lasting 90 days, renewed on each visit. Missing configuration never enables public access. The login
 screen shows that setup is pending until the client ID is configured.
 
 `public/` contains only copied browser assets. `/data/*`, API reads/writes and backup
