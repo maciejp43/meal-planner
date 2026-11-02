@@ -165,6 +165,8 @@ def record_cart(pantry, staged, today):
                 raise RecordError(
                     f"{item['product']!r} is a top-up for pantry item "
                     f"{item['pantry_item_id']!r}, which does not exist")
+            if "remaining" in row:
+                row["remaining"] += item["qty"] * row["pack_size"]
             row["qty"] += item["qty"]
             bumped.append((row["id"], item["qty"], row["qty"]))
             continue
@@ -179,6 +181,8 @@ def record_cart(pantry, staged, today):
                       and i["pack_unit"] == item["pack_unit"]
                       and (i.get("cel") is None or "staples" in pantry)), None)
         if match:
+            if "remaining" in match:
+                match["remaining"] += item["qty"] * match["pack_size"]
             match["qty"] += item["qty"]
             bumped.append((match["id"], item["qty"], match["qty"]))
             continue
@@ -245,6 +249,8 @@ def cook_dish(pantry, dish, today, plan_date=None, existing_ids=()):
     the same rule the plan's diff follows.
     """
     pantry = json.loads(json.dumps(pantry))
+    if any("remaining" in i for i in pantry["items"]):
+        return cook_exact(pantry, dish, today, plan_date, existing_ids)
     deductions, shortfalls = [], []
 
     for (name, unit), need in sorted(dish_needs(dish).items()):
@@ -303,6 +309,34 @@ def cook_dish(pantry, dish, today, plan_date=None, existing_ids=()):
     return pantry, event
 
 
+def cook_exact(pantry, dish, today, plan_date, existing_ids):
+    import math
+    needs = {}
+    for (name, unit), amount in dish_needs(dish).items():
+        key = (pantry_model.key_for(pantry, name), unit)
+        needs[key] = needs.get(key, 0) + amount
+    available = pantry_model.stock(pantry)
+    shortages = [f"{name}: {amount:g} {unit}, jest {available.get((name,unit),0):g}" for (name,unit),amount in needs.items() if available.get((name,unit),0)+1e-8 < amount]
+    if shortages:
+        raise CookError('Nie odjęto zapasów. Wyjaśnij braki: ' + '; '.join(shortages))
+    deductions = []
+    for (name, unit), amount in needs.items():
+        left = amount
+        for row in pantry['items']:
+            if pantry_model.key_for(pantry, row.get('bought_against')) != name or row['pack_unit'] != unit: continue
+            take = min(left, pantry_model.remaining(row))
+            if not take: continue
+            before = json.loads(json.dumps(row))
+            row['remaining'] = round(pantry_model.remaining(row)-take,6)
+            row['qty'] = math.ceil(row['remaining']/row['pack_size'])
+            deductions.append({'pantry_item_id':row['id'],'product':row['name'],'for_ingredient':name,'packs':before['qty']-row['qty'],'amount':take,'unit':unit,'before':before,'after':json.loads(json.dumps(row))})
+            left -= take
+            if left <= 1e-8: break
+    event = {'id':unique_id(f"{today}-{dish['id']}",set(existing_ids)), 'dish_id':dish['id'], 'dish_name':dish['name'], 'date':today, 'portions':int(dish['portions']), 'plan_date':plan_date, 'deductions':deductions, 'shortfalls':[], 'pantry_updated_at_before':pantry.get('updated_at')}
+    pantry['updated_at'] = today
+    return pantry,event
+
+
 def undo_cook(pantry, event):
     """Replay the event's deductions in reverse. Never recomputes them.
 
@@ -320,7 +354,14 @@ def undo_cook(pantry, event):
             f"refund would be incomplete. Nothing was changed.")
 
     for d in event["deductions"]:
-        by_id[d["pantry_item_id"]]["qty"] += d["packs"]
+        row = by_id[d['pantry_item_id']]
+        if 'before' in d:
+            if row != d['after']: raise CookError('Późniejsza zmiana zapasów uniemożliwia cofnięcie. Skoryguj stan.')
+            row.clear(); row.update(d['before'])
+        else:
+            if 'remaining' in row:
+                row['remaining'] += d['packs'] * row['pack_size']
+            row['qty'] += d['packs']
 
     pantry["updated_at"] = event.get("pantry_updated_at_before")
     return pantry

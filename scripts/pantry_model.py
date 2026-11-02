@@ -11,13 +11,17 @@ def buy_self(pantry, name):
     return pantry.get('purchase_preferences', {}).get(key_for(pantry, name), False)
 
 
+def remaining(item):
+    return item.get('remaining', item['qty'] * item['pack_size'])
+
+
 def stock(pantry):
     result = {}
     for item in pantry.get('items', []):
         if not item.get('bought_against'):
             continue
         key = (key_for(pantry, item['bought_against']), item['pack_unit'])
-        result[key] = result.get(key, 0) + item['qty'] * item['pack_size']
+        result[key] = result.get(key, 0) + remaining(item)
     return result
 
 

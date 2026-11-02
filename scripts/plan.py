@@ -204,7 +204,7 @@ def _available(pantry, name, unit):
             continue
         if item.get("pack_unit") != unit:
             continue                                  # not comparable, do not guess
-        have = item["qty"] * item["pack_size"]
+        have = pantry_model.remaining(item)
         if have <= 0:
             continue
         total += have

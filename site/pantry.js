@@ -39,7 +39,8 @@ function write(path, body, draftKey = null, draftValue = null) {
   feedback('Zapisywanie…');
   const operation = queue.then(async () => {
     try {
-      await api('pantry/' + path, body);
+      if(path==='agent-adjust') await agentMutation('pantry/adjust',body);
+      else await api('pantry/' + path, body);
       if (draftKey && drafts.get(draftKey) === draftValue) drafts.delete(draftKey);
       return true;
     } catch (error) {
@@ -80,7 +81,7 @@ function matches(group) {
 }
 
 function shell() {
-  app.innerHTML = `<div class="page-heading"><div><h1>Spiżarnia</h1><p>Edytuj stan w opakowaniach. Zaznaczone „Kup” pozwala kupić we Frisco.</p></div><button class="primary" id="new-product">Dodaj produkt</button></div>
+  app.innerHTML = `<div class="page-heading"><div><h1>Spiżarnia</h1><p>Edytuj opakowania lub pozostałą ilość po otwarciu. Zaznaczone „Kup” pozwala kupić we Frisco.</p></div><button class="primary" id="new-product">Dodaj produkt</button></div>
     <div class="inventory-tools">
       <div class="inventory-search"><label for="pantry-search">Szukaj składnika lub produktu</label><input id="pantry-search" type="search" placeholder="np. mleko, skyr, pomidor" value="${esc(query)}"></div>
       <label class="buy-filter" for="buy-filter">Zakupy<select id="buy-filter"><option value="all">Wszystkie</option><option value="online">Kup we Frisco</option><option value="self">Kupuję sam</option></select></label>
@@ -103,7 +104,7 @@ function table(items, title, subtitle) {
   if (!items.length) return '';
   return `<section class="inventory-section"><div class="inventory-section-heading"><h2>${title} <span>${items.length}</span></h2><p>${subtitle}</p></div>
     <table class="inventory-table"><caption class="sr-only">${title}</caption>
-    <thead><tr><th scope="col">Składnik / produkt</th><th scope="col" class="pack-column">Opakowanie</th><th scope="col" class="qty-column">Stan <span class="muted">(opak.)</span></th><th scope="col" class="minimum-column">Minimum</th><th scope="col" class="buy-column">Kup</th><th scope="col" class="action-column"><span class="sr-only">Akcje</span></th></tr></thead>
+    <thead><tr><th scope="col">Składnik / produkt</th><th scope="col" class="pack-column">Opakowanie</th><th scope="col" class="qty-column">Stan</th><th scope="col" class="minimum-column">Minimum</th><th scope="col" class="buy-column">Kup</th><th scope="col" class="action-column"><span class="sr-only">Akcje</span></th></tr></thead>
     <tbody>${items.map(groupRows).join('')}</tbody></table></section>`;
 }
 
@@ -111,13 +112,13 @@ function groupRows(group) {
   const products = group.products.length ? group.products : [null];
   return products.map((item, index) => {
     const id = item?.id;
-    const count = id && drafts.has('qty-' + id) ? drafts.get('qty-' + id) : item?.qty ?? 0;
+    const count = id && drafts.has('qty-' + id) ? drafts.get('qty-' + id) : item?.remaining ?? item?.qty ?? 0;
     const preference = drafts.has('buy-' + group.name) ? drafts.get('buy-' + group.name) : !group.buy_self;
     return `<tr class="inventory-row ${have(group) === 0 ? 'no-stock' : ''}">
       <th scope="row" class="ingredient-cell">${index === 0 ? `<button class="ingredient-name ingredient-settings" data-settings="${esc(group.name)}" title="Kategoria i minimum">${esc(group.name)}</button><span class="stock-kind">${group.fixed ? 'Stałe' : 'Obiad'}</span>` : '<span class="sr-only">' + esc(group.name) + '</span>'}
         ${item ? `<span class="product-name" title="${esc(item.name)}">${esc(item.name)}</span><span class="mobile-pack">${n(item.pack_size)} ${esc(item.pack_unit)} / opak.</span>` : ''}${index === 0 && group.fixed ? `<span class="mobile-minimum">${minimumControl(group)}</span>` : ''}</th>
       <td class="pack-column">${item ? `${n(item.pack_size)} ${esc(item.pack_unit)}` : '<span class="muted">—</span>'}</td>
-      <td class="qty-column">${item ? `<input class="quantity-input" type="number" min="0" step="1" inputmode="numeric" value="${esc(count)}" data-quantity="${esc(id)}" data-focus="qty-${esc(id)}" aria-label="Stan w opakowaniach: ${esc(item.name)}">` : `<button class="setup-stock" data-add="${esc(group.name)}" aria-label="Ustaw stan: ${esc(group.name)}">0 <span>Ustaw</span></button>`}</td>
+      <td class="qty-column">${item ? `<input class="quantity-input" type="number" min="0" step="${item.remaining != null?'any':'1'}" inputmode="decimal" value="${esc(count)}" data-quantity="${esc(id)}" data-focus="qty-${esc(id)}" aria-label="Stan ${item.remaining != null?esc(item.pack_unit):'w opakowaniach'}: ${esc(item.name)}"><small>${item.remaining != null?esc(item.pack_unit):'opak.'}</small>` : `<button class="setup-stock" data-add="${esc(group.name)}" aria-label="Ustaw stan: ${esc(group.name)}">0 <span>Ustaw</span></button>`}</td>
       <td class="minimum-column">${index === 0 ? minimumControl(group) : ''}</td>
       <td class="buy-column">${index === 0 ? `<label class="buy-control"><input type="checkbox" data-preference="${esc(group.name)}" data-focus="buy-${esc(group.name)}" aria-label="Kup we Frisco: ${esc(group.name)}" ${preference ? 'checked' : ''}><span class="sr-only">Kup</span></label>` : ''}</td>
       <td class="action-column">${item ? `<button class="quiet" data-edit-product="${esc(id)}" aria-label="Edytuj produkt: ${esc(item.name)}">Edytuj</button>` : ''}${index === 0 ? `<button class="quiet remove-ingredient" data-remove-ingredient="${esc(group.name)}" aria-label="Usuń składnik: ${esc(group.name)}" title="Usuń ze spiżarni"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg><span class="sr-only">Usuń</span></button>` : ''}</td>
@@ -152,15 +153,17 @@ function renderRows() {
     input.oninput = () => { drafts.set('qty-' + input.dataset.quantity, input.value); input.setCustomValidity(''); input.removeAttribute('aria-invalid'); };
     input.onblur = () => {
       const qty = Number(input.value);
-      if (input.value === '' || !Number.isInteger(qty) || qty < 0 || !Number.isSafeInteger(qty)) {
-        input.setCustomValidity('Wpisz całkowitą liczbę opakowań, minimum 0.');
+      const item = state.document.items.find(i => i.id === input.dataset.quantity);
+      if (input.value === '' || !Number.isFinite(qty) || qty < 0 || (item.remaining==null && !Number.isSafeInteger(qty))) {
+        input.setCustomValidity('Wpisz poprawną ilość, minimum 0; opakowania muszą być całkowite.');
         input.setAttribute('aria-invalid', 'true'); input.reportValidity();
-        feedback('Nie zapisano ilości. Wpisz całkowitą liczbę opakowań, minimum 0.', true);
+        feedback('Nie zapisano ilości. Wpisz poprawną ilość, minimum 0; opakowania muszą być całkowite.', true);
         return;
       }
-      const item = state.document.items.find(i => i.id === input.dataset.quantity);
-      if (!pending && qty === item.qty) { drafts.delete('qty-' + item.id); return; }
-      write('qty', {id: item.id, qty}, 'qty-' + item.id, input.value);
+      if (!pending && qty === (item.remaining ?? item.qty)) { drafts.delete('qty-' + item.id); return; }
+      if (item.remaining != null) {
+        write('agent-adjust',{item_id:item.id,remaining:qty,unit:item.pack_unit,reason:'Ręczna korekta w spiżarni'},'qty-'+item.id,input.value);
+      } else write('qty', {id: item.id, qty}, 'qty-' + item.id, input.value);
     };
     input.onkeydown = e => {
       if (e.key === 'Enter') { e.preventDefault(); input.blur(); }

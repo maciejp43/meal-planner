@@ -1,3 +1,46 @@
+# Instinct integration (2026-11-02)
+
+Approved scope: authenticated agent API with separate meal index/details, arbitrary
+ dated plans (four days is a suggestion only), read-only shopping preview, actual
+receipt recording, exact ingredient consumption, leftovers, pending orders, stock
+correction and safe undo. Keep the repeating week as reference, not a required plan
+shape. Preserve existing data and UI. Agent instructions are versioned and fetched
+first on every task; unresolved questions go to the user, never guessed.
+
+Use a revocable owner-created bearer key scoped to agent routes. Store only its hash;
+show the value once to its owner. Browser Google authentication remains supported.
+Every mutation needs instruction version, state version and a unique request ID.
+Commit the request result, audit event and stock changes in one transaction; replay
+identical requests, reject reused IDs with different bodies, stale state and outdated
+instructions. No mutation from shopping previews. Missing nutrition never blocks
+shopping. Unknown amounts, unresolved alternatives and incompatible units are explicit
+blockers per ingredient. Keep personal-shopping requirements separate.
+
+Pantry products retain whole-pack purchase metadata and track remaining amount in
+pack units after partial use. Round purchases, not consumption. Legacy UI must display
+remaining stock and preserve it on unrelated edits. Cooking any recipe deducts the
+requested number of servings atomically or returns all shortages without deductions.
+Do not invent conversions between g, ml, pieces or ingredient forms. Explicit receipt
+links and permitted recipe alternatives determine equivalence. Record only received
+items as stock; pending orders offset future shopping but are not food on hand.
+
+Acceptance: isolated HTTP happy path context -> recipes -> flexible plan -> preview
+-> pending order -> receipt -> cook -> eat leftovers -> undo/correction -> reload.
+Test retries/concurrent duplicate submissions, different-body ID conflicts, expired
+instruction versions, stale writes, revocation, unauthenticated requests, cross-origin
+writes, token scope, rollback, missing quantities, choices, units, targets, Kup routing,
+partial packs, mixed sizes, recipe yields, leftovers and preserved legacy behavior.
+Inspect hosted UI and read-only live API. Do not test stock changes on real inventory.
+
+Verified before deployment: all 21 checks pass, including real isolated-Postgres HTTP
+flow, concurrent identical receipt requests, revocation, scope restrictions, stale
+writes, rollback, partial packs, leftovers and undo. Desktop and 320px browser checks
+pass; a 469.5 g correction persists after reload, key creation is masked and revocation
+removes access. The initial rejected-request connection reset was resolved by explicit
+Content-Length response framing. Production read-only smoke check follows deployment.
+
+---
+
 # Simplified repeating meals (2026-11-02)
 
 Supersedes the seven distinct meals per tab. Breakfasts: eggs once (5 eggs), chicken

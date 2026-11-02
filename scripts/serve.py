@@ -222,6 +222,8 @@ def pantry_edit(body):
     fields['bought_against'] = pantry_model.key_for(pantry, fields['bought_against'])
     if pantry_model.buy_self(pantry, old_name):
         pantry.setdefault('purchase_preferences', {})[fields['bought_against']] = True
+    if 'remaining' in item and any(fields[k] != item[k] for k in ('qty', 'pack_size', 'pack_unit')):
+        raise ApiError('Ten produkt ma częściowo zużyte opakowanie. Skoryguj pozostałą ilość bezpośrednio w wierszu spiżarni; nie zmieniaj jednostki bez przeliczenia.')
     item.update(fields)
     save_pantry(pantry)
     return {'item': item}
@@ -231,7 +233,10 @@ def pantry_qty(body):
     item_id = require(body, "id")
     qty = as_int(require(body, "qty"), "qty", minimum=0)
     pantry = load_pantry()
-    find_item(pantry, item_id)["qty"] = qty
+    item = find_item(pantry, item_id)
+    if "remaining" in item:
+        raise ApiError("Ten produkt jest śledzony w gramach/ml/szt. Zmień pozostałą ilość bezpośrednio w wierszu spiżarni.")
+    item["qty"] = qty
     save_pantry(pantry)
     return {"id": item_id, "qty": qty}
 
@@ -386,8 +391,11 @@ def cook_dish_route(body):
     if cloud_store.exists(DATA / "plan.json"):
         plan_date = read_json(DATA / "plan.json").get("date")
 
-    pantry, event = pantry_ops.cook_dish(
-        load_pantry(), dish, today, plan_date, {e["id"] for e in cooked["events"]})
+    try:
+        pantry, event = pantry_ops.cook_dish(
+            load_pantry(), dish, today, plan_date, {e["id"] for e in cooked["events"]})
+    except pantry_ops.CookError as error:
+        raise ApiError(str(error), 409)
 
     write_json(DATA / "pantry.json", pantry)
     cooked["events"].append(event)
@@ -459,6 +467,7 @@ def week_save(body):
                 if r.get('meal_type') not in ('breakfast', 'snack', 'dinner'):
                     continue
                 for ing in r.get('ingredients', []):
+                    if ing.get('choices'): continue
                     name = pantry_model.key_for(pantry, ing['name'])
                     if name not in names:
                         sid = unique_id(slugify(name), ids)

@@ -129,3 +129,11 @@ if (!['localhost','127.0.0.1'].includes(location.hostname)) {
     nav.append(logout);
   }).catch(()=>{});
 }
+
+// The owner uses the same versioned operations as external agents, with Google cookies.
+async function agentMutation(path, fields) {
+  const response = await fetch('/api/agent/context', {cache:'no-store'});
+  const context = await response.json();
+  if (!response.ok) throw Error(context.error || 'Nie udało się odczytać danych.');
+  return api('agent/'+path, {...fields, instruction_version:context.instruction_version, state_version:context.state_version, request_id:crypto.randomUUID()});
+}

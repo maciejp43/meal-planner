@@ -156,3 +156,6 @@
 
 .site-header nav{align-items:center}.logout-button{display:flex;align-items:center;gap:6px;font-size:14px}
 @media(max-width:600px){.workspace .site-header{flex-wrap:wrap}.workspace nav{gap:8px}.logout-button span{display:none}.workspace .stock-filters button{padding:7px;font-size:12px}}
+
+/* Keep all navigation actions reachable after adding the agent integration. */
+@media(max-width:600px){.workspace .site-header{flex-wrap:wrap;gap:8px}.workspace .site-header nav{width:100%;flex-wrap:wrap;gap:8px 16px}}
