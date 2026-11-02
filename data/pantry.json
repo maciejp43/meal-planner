@@ -42,22 +42,26 @@
     {
       "id": "ananas-mrozony",
       "name": "Ananas mrożony",
-      "aliases": []
+      "aliases": [],
+      "category": "Mrożonki"
     },
     {
       "id": "banan",
       "name": "Banan",
-      "aliases": []
+      "aliases": [],
+      "category": "Warzywa i owoce"
     },
     {
       "id": "biala-fasola-w-puszce",
       "name": "Biała fasola w puszce",
-      "aliases": []
+      "aliases": [],
+      "category": "Puszki i słoiki"
     },
     {
       "id": "borowki-mrozone",
       "name": "Borówki mrożone",
-      "aliases": []
+      "aliases": [],
+      "category": "Mrożonki"
     },
     {
       "id": "chleb-pelnoziarnisty",
@@ -67,12 +71,14 @@
         "Pieczywo",
         "Pieczywo pełnoziarniste",
         "Pieczywo tostowe"
-      ]
+      ],
+      "category": "Pieczywo"
     },
     {
       "id": "cynamon",
       "name": "Cynamon",
-      "aliases": []
+      "aliases": [],
+      "category": "Dodatki i przyprawy"
     },
     {
       "id": "czosnek",
@@ -81,216 +87,264 @@
         "garlic",
         "minced garlic",
         "garlic, minced"
-      ]
+      ],
+      "category": "Warzywa i owoce"
     },
     {
       "id": "hummus",
       "name": "Hummus",
-      "aliases": []
+      "aliases": [],
+      "category": "Puszki i słoiki"
     },
     {
       "id": "jablko",
       "name": "Jabłko",
-      "aliases": []
+      "aliases": [],
+      "category": "Warzywa i owoce"
     },
     {
       "id": "jaja",
       "name": "Jaja",
-      "aliases": []
+      "aliases": [],
+      "category": "Nabiał i jaja",
+      "minimum": {
+        "amount": 20,
+        "unit": "szt"
+      }
     },
     {
       "id": "jogurt-naturalny",
       "name": "Jogurt naturalny",
-      "aliases": []
+      "aliases": [],
+      "category": "Nabiał i jaja"
     },
     {
       "id": "kakao",
       "name": "Kakao",
-      "aliases": []
+      "aliases": [],
+      "category": "Dodatki i przyprawy"
     },
     {
       "id": "kefir",
       "name": "Kefir",
-      "aliases": []
+      "aliases": [],
+      "category": "Nabiał i jaja"
     },
     {
       "id": "koperek",
       "name": "Koperek",
-      "aliases": []
+      "aliases": [],
+      "category": "Warzywa i owoce"
     },
     {
       "id": "limonka",
       "name": "Limonka",
       "aliases": [
         "lime"
-      ]
+      ],
+      "category": "Warzywa i owoce"
     },
     {
       "id": "maliny-mrozone",
       "name": "Maliny mrożone",
-      "aliases": []
+      "aliases": [],
+      "category": "Mrożonki"
     },
     {
       "id": "mango-mrozone",
       "name": "Mango mrożone",
-      "aliases": []
+      "aliases": [],
+      "category": "Mrożonki"
     },
     {
       "id": "maslo-orzechowe",
       "name": "Masło orzechowe",
-      "aliases": []
+      "aliases": [],
+      "category": "Puszki i słoiki"
     },
     {
       "id": "mleczko-kokosowe",
       "name": "Mleczko kokosowe",
-      "aliases": []
+      "aliases": [],
+      "category": "Puszki i słoiki"
     },
     {
       "id": "mleko",
       "name": "Mleko",
-      "aliases": []
+      "aliases": [],
+      "category": "Nabiał i jaja"
     },
     {
       "id": "mozzarella",
       "name": "Mozzarella",
-      "aliases": []
+      "aliases": [],
+      "category": "Nabiał i jaja"
     },
     {
       "id": "musli",
       "name": "Musli",
-      "aliases": []
+      "aliases": [],
+      "category": "Produkty suche"
     },
     {
       "id": "ogorek",
       "name": "Ogórek",
       "aliases": [
         "cucumber"
-      ]
+      ],
+      "category": "Warzywa i owoce"
     },
     {
       "id": "oliwa-z-oliwek",
       "name": "Oliwa z oliwek",
       "aliases": [
         "olive oil"
-      ]
+      ],
+      "category": "Dodatki i przyprawy"
     },
     {
       "id": "orzechy-wloskie",
       "name": "Orzechy włoskie",
-      "aliases": []
+      "aliases": [],
+      "category": "Produkty suche"
     },
     {
       "id": "owoc-do-wyboru",
       "name": "Owoc do wyboru",
-      "aliases": []
+      "aliases": [],
+      "category": "Warzywa i owoce"
     },
     {
       "id": "owoce-jagodowe",
       "name": "Owoce jagodowe",
-      "aliases": []
+      "aliases": [],
+      "category": "Warzywa i owoce"
     },
     {
       "id": "pesto",
       "name": "Pesto",
-      "aliases": []
+      "aliases": [],
+      "category": "Puszki i słoiki"
     },
     {
       "id": "piers-z-kurczaka",
       "name": "Pierś z kurczaka",
       "aliases": [
         "chicken breast, diced"
-      ]
+      ],
+      "category": "Mięso i ryby"
     },
     {
       "id": "pomidor",
       "name": "Pomidor",
-      "aliases": []
+      "aliases": [],
+      "category": "Warzywa i owoce"
     },
     {
       "id": "pomidorki-koktajlowe",
       "name": "Pomidorki koktajlowe",
       "aliases": [
         "cherry tomatoes"
-      ]
+      ],
+      "category": "Warzywa i owoce"
     },
     {
       "id": "platki-owsiane",
       "name": "Płatki owsiane",
-      "aliases": []
+      "aliases": [],
+      "category": "Produkty suche"
     },
     {
       "id": "rukola",
       "name": "Rukola",
       "aliases": [
         "arugula"
-      ]
+      ],
+      "category": "Warzywa i owoce"
     },
     {
       "id": "rzodkiewka",
       "name": "Rzodkiewka",
-      "aliases": []
+      "aliases": [],
+      "category": "Warzywa i owoce"
     },
     {
       "id": "salata",
       "name": "Sałata",
       "aliases": [
         "lettuce"
-      ]
+      ],
+      "category": "Warzywa i owoce"
     },
     {
       "id": "ser-zolty",
       "name": "Ser żółty",
-      "aliases": []
+      "aliases": [],
+      "category": "Nabiał i jaja"
     },
     {
       "id": "serek-wiejski",
       "name": "Serek wiejski",
-      "aliases": []
+      "aliases": [],
+      "category": "Nabiał i jaja"
     },
     {
       "id": "serek-smietankowy",
       "name": "Serek śmietankowy",
-      "aliases": []
+      "aliases": [],
+      "category": "Nabiał i jaja"
     },
     {
       "id": "skyr-naturalny",
       "name": "Skyr naturalny",
-      "aliases": []
+      "aliases": [],
+      "category": "Nabiał i jaja",
+      "minimum": {
+        "amount": 900,
+        "unit": "g"
+      }
     },
     {
       "id": "szczypiorek",
       "name": "Szczypiorek",
-      "aliases": []
+      "aliases": [],
+      "category": "Warzywa i owoce"
     },
     {
       "id": "tortilla",
       "name": "Tortilla",
-      "aliases": []
+      "aliases": [],
+      "category": "Pieczywo"
     },
     {
       "id": "truskawki-mrozone",
       "name": "Truskawki mrożone",
-      "aliases": []
+      "aliases": [],
+      "category": "Mrożonki"
     },
     {
       "id": "tunczyk-w-puszce",
       "name": "Tuńczyk w puszce",
-      "aliases": []
+      "aliases": [],
+      "category": "Puszki i słoiki"
     },
     {
       "id": "twarog",
       "name": "Twaróg",
-      "aliases": []
+      "aliases": [],
+      "category": "Nabiał i jaja"
     },
     {
       "id": "wanilia",
       "name": "Wanilia",
-      "aliases": []
+      "aliases": [],
+      "category": "Dodatki i przyprawy"
     },
     {
       "id": "losos-wedzony",
       "name": "Łosoś wędzony",
-      "aliases": []
+      "aliases": [],
+      "category": "Mięso i ryby"
     }
   ],
   "purchase_preferences": {

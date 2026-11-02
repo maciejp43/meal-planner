@@ -32,6 +32,7 @@ from pathlib import Path
 import pantry_ops
 import plan as planner
 import week
+import cloud_store
 import pantry_model
 import math
 
@@ -54,12 +55,17 @@ class ApiError(Exception):
 # ---------------------------------------------------------------- file access
 
 def read_json(path):
+    if cloud_store.current.get() is not None:
+        return cloud_store.read(path)
     with open(path, encoding="utf-8") as f:
         return json.load(f)
 
 
 def write_json(path, obj):
     """Write atomically: temp file in the same dir, fsync, rename over target."""
+    if cloud_store.current.get() is not None:
+        cloud_store.write(path, obj)
+        return
     fd, tmp = tempfile.mkstemp(dir=path.parent, suffix=".tmp")
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as f:
@@ -245,6 +251,37 @@ def pantry_cel(body):
     return {"id": item_id, "cel": cel, "set": item["set"]}
 
 
+def pantry_settings(body):
+    name = require(body, 'name')
+    category = require(body, 'category')
+    fixed = require(body, 'fixed')
+    minimum = body.get('minimum')
+    if not isinstance(name, str) or not name.strip() or len(name) > 200:
+        raise ApiError('Wybierz składnik.')
+    if category not in pantry_model.CATEGORIES or not isinstance(fixed, bool):
+        raise ApiError('Wybierz kategorię i rodzaj składnika.')
+    if minimum is not None:
+        if not fixed or not isinstance(minimum, dict) or minimum.get('unit') not in PACK_UNITS:
+            raise ApiError('Minimum ustawisz tylko dla stałego składnika: g, ml lub szt.')
+        amount = as_number(require(minimum, 'amount'), 'Minimum', minimum=0)
+        if minimum['unit'] == 'szt' and amount != int(amount):
+            raise ApiError('Minimum w sztukach musi być całkowite.')
+        minimum = {'amount': amount, 'unit': minimum['unit']}
+    pantry = load_pantry()
+    name = pantry_model.key_for(pantry, name)
+    definitions = pantry.setdefault('staples', [])
+    row = next((s for s in definitions if s['name'] == name), None)
+    if row is None:
+        visible = pantry_model.view(pantry)
+        if not any(g['name'] == name for g in visible['lunches']):
+            raise ApiError('Nie znaleziono składnika.', 404)
+        row = {'id': unique_id(slugify(name), {s['id'] for s in definitions}), 'name': name, 'aliases': []}
+        definitions.append(row)
+    row.update(category=category, listed=fixed, minimum=minimum)
+    save_pantry(pantry)
+    return pantry_read()
+
+
 def pantry_remove_ingredient(body):
     """Drop an ingredient and its stock; keep aliases/preferences for future shopping."""
     name = require(body, 'name')
@@ -301,7 +338,7 @@ def _build_and_save(dish_ids, plan_date):
     # Keep the combined schedule in step with the original lunch selector.
     week_path = DATA / 'week.json'
     updated_week = None
-    if week_path.exists():
+    if cloud_store.exists(week_path):
         current_week = read_json(week_path)
         if any(r.get('legacy_dish_id') for r in current_week['recipes']):
             updated_week = week.with_lunch_plan(current_week, plan)
@@ -332,7 +369,7 @@ def plan_dishes(body):
 
 def cook_read():
     path = DATA / "cooked.json"
-    return read_json(path) if path.exists() else {"updated_at": None, "events": []}
+    return read_json(path) if cloud_store.exists(path) else {"updated_at": None, "events": []}
 
 
 def cook_dish_route(body):
@@ -346,7 +383,7 @@ def cook_dish_route(body):
 
     cooked = cook_read()
     plan_date = None
-    if (DATA / "plan.json").exists():
+    if cloud_store.exists(DATA / "plan.json"):
         plan_date = read_json(DATA / "plan.json").get("date")
 
     pantry, event = pantry_ops.cook_dish(
@@ -380,6 +417,7 @@ def cook_undo_route(body):
 ROUTES = {
     "/api/pantry/add": pantry_add,
     "/api/pantry/edit": pantry_edit,
+    "/api/pantry/settings": pantry_settings,
     "/api/pantry/preference": pantry_preference,
     "/api/pantry/link": pantry_link,
     "/api/pantry/qty": pantry_qty,

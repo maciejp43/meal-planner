@@ -27,6 +27,7 @@ The rules this file exists to get right, from SPEC.md and VERIFIER.md:
   on the list, covered by the pantry, or flagged as unavailable.
 """
 
+import cloud_store
 import pantry_model
 import argparse
 import json
@@ -224,6 +225,12 @@ def shopping_list(dishes, pantry):
             if key not in grouped:
                 grouped[key] = {**line, 'name': name, 'amount': 0}
             grouped[key]['amount'] += line['amount']
+        for key, minimum in pantry_model.minimums(pantry).items():
+            if key not in grouped:
+                grouped[key] = {'name': key[0], 'unit': key[1], 'amount': minimum,
+                                'shop': None, '_flagged': False}
+            else:
+                grouped[key]['amount'] = max(grouped[key]['amount'], minimum)
         pools = pantry_model.stock(pantry)
         result = {'lunch': [], 'personal': [], 'covered': [], 'unavailable': [], 'pantry_topup': []}
         for key, line in sorted(grouped.items()):
@@ -338,12 +345,17 @@ def build_plan(menu, pantry, history, plan_date, dish_ids=None):
 # ---------------------------------------------------------------- files
 
 def read_json(path):
+    if cloud_store.current.get() is not None:
+        return cloud_store.read(path)
     with open(path, encoding="utf-8") as f:
         return json.load(f)
 
 
 def write_json(path, obj):
     """Atomic: temp file in the same directory, fsync, rename over the target."""
+    if cloud_store.current.get() is not None:
+        cloud_store.write(path, obj)
+        return
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=path.parent, suffix=".tmp")
     try:
@@ -360,6 +372,10 @@ def write_json(path, obj):
 
 def load_history(plans_dir=PLANS, exclude_date=None):
     """Past plans, newest first. Filenames are ISO dates, so name order is time order."""
+    if cloud_store.current.get() is not None:
+        documents = cloud_store.current.get()
+        return [documents[name] for name in sorted(documents, reverse=True)
+                if name.startswith('plans/') and name.endswith('.json')]
     if not plans_dir.exists():
         return []
     history = []

@@ -22,3 +22,8 @@ __pycache__/
 
 # Transient, explicitly staged shopping cart; not deployment seed data
 data/cart_pending.json
+
+# Generated static build
+public/
+
+.venv/

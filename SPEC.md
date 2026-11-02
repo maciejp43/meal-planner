@@ -1,3 +1,36 @@
+# Hosted private planner (2026-11-02)
+
+User requested GitHub backup and Vercel hosting usable across devices, private to one
+Google account. This supersedes local-files-only and parked hosting/auth constraints.
+Local mode remains supported. Hosted mode stores the JSON documents together in Neon
+Postgres with transactional writes; deployed JSON files seed it once and never reset
+live data on cold start or redeploy. Multi-document actions commit or roll back together.
+Only the configured verified Google email may obtain an authenticated session. Protect
+all data reads, exports and writes; public static assets and login page contain no
+personal JSON. Google client ID, owner email, database URL and signing secret are server
+configuration, never committed credentials. Production must fail closed while sign-in
+is not configured. Use free Vercel Hobby and the installed Neon Free integration.
+
+---
+
+# Category pantry and minimum stock (2026-11-02)
+
+Pantry groups rows by editable food category. Each ingredient carries a small
+Stałe/Obiad indicator instead of separate permanent/lunch sections. Fixed ingredients
+have an optional minimum in g, ml or szt, editable in ingredient settings; unconfigured
+values remain unset. Preserve existing explicit product targets by converting their
+real pack sizes, but never invent other minimums. Aggregate only matching units.
+A shortage appears immediately below the minimum. Kup=true routes replenishment online;
+Kup=false keeps it visible on the personal shopping list. With known weekly need, buy
+max(weekly requirement, minimum) minus stock, never add two duplicate top-ups. Unknown
+recipe quantities remain unknown while the known minimum shortage is exposed separately.
+
+Verify persistence/reload, category and fixed/temporary changes, shortages below/at/above
+minimum, multiple pack sizes, incompatible units, purchasing routing, no duplicate
+weekly top-up and unknown requirements. Inspect desktop/mobile grouping and controls.
+
+---
+
 # Pantry removal and bread consolidation (2026-11-02)
 
 Users may remove an entire pantry ingredient, including empty permanent rows.

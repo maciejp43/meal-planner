@@ -33,4 +33,32 @@ def view(pantry):
         elif item['qty'] > 0:
             row = lunches.setdefault(key, {'name': key, 'products': [], 'buy_self': buy_self(pantry, key)})
             row['products'].append(item)
-    return {'staples': staples, 'lunches': list(lunches.values())}
+    definitions = {s['name']: s for s in pantry.get('staples', [])}
+    amounts = stock(pantry)
+    for row in staples + list(lunches.values()):
+        definition = definitions.get(row['name'], {})
+        row['fixed'] = row['name'] in by_name
+        row['category'] = definition.get('category', 'Pozostałe')
+        row['minimum'] = definition.get('minimum') if row['fixed'] else None
+        row['on_hand'] = amounts.get((row['name'], row['minimum']['unit']), 0) if row['minimum'] else None
+        row['shortage'] = round(max(0, row['minimum']['amount'] - row['on_hand']), 2) if row['minimum'] else 0
+    return {'staples': staples, 'lunches': list(lunches.values()), 'categories': CATEGORIES,
+            'replenishment': replenishment(pantry)}
+
+
+CATEGORIES = ['Pieczywo', 'Nabiał i jaja', 'Mięso i ryby', 'Warzywa i owoce',
+              'Mrożonki', 'Produkty suche', 'Puszki i słoiki', 'Dodatki i przyprawy', 'Pozostałe']
+
+
+def minimums(pantry):
+    return {(s['name'], s['minimum']['unit']): s['minimum']['amount']
+            for s in pantry.get('staples', []) if s.get('listed', True) and s.get('minimum')}
+
+
+def replenishment(pantry):
+    available = stock(pantry)
+    return [{'name': name, 'unit': unit, 'minimum': amount,
+             'on_hand': available.get((name, unit), 0),
+             'buy': round(max(0, amount - available.get((name, unit), 0)), 2),
+             'buy_self': buy_self(pantry, name)}
+            for (name, unit), amount in minimums(pantry).items()]

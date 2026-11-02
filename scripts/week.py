@@ -220,6 +220,9 @@ def summarize(doc, foods, pantry, menu=None):
     week = totals([d['nutrition'] for d in days])
     average = {k: {**v, 'known': v['known'] / 7,
                    'value': v['value'] / 7 if v['value'] is not None else None} for k, v in week.items()}
+    minimums = pantry_model.minimums(pantry)
+    for (name, unit), amount in minimums.items():
+        shopping.setdefault((name, unit), {'name': name, 'unit': unit, 'shop': None, 'amount': 0, 'missing': False})
     stock = pantry_model.stock(pantry)
     incomplete_names = {l['name'] for l in shopping.values() if l['missing']}
     lines = []
@@ -229,9 +232,13 @@ def summarize(doc, foods, pantry, menu=None):
         covered = min(need, stock.get(key, 0))
         stock[key] = stock.get(key, 0) - covered
         missing = line['name'] in incomplete_names
+        minimum = minimums.get(key, 0)
+        minimum_shortage = max(0, minimum - (stock.get(key, 0) + covered))
+        buy = max(need, minimum) - (stock.get(key, 0) + covered)
         lines.append({**line, 'known_amount': round(need, 2), 'missing': missing,
                       'amount': None if missing else round(need, 2), 'covered': round(covered, 2),
-                      'buy': None if missing else round(need - covered, 2),
+                      'buy': None if missing else round(max(0, buy), 2),
+                      'minimum': minimum or None, 'minimum_shortage': round(minimum_shortage, 2),
                       'buy_self': pantry_model.buy_self(pantry, line['name']),
                       'availability_verified': line['shop'] is not None})
     return {'days': days, 'week': week, 'average': average,
@@ -239,7 +246,7 @@ def summarize(doc, foods, pantry, menu=None):
             'prep': [{'recipe_id': rid, 'name': recipes[rid]['name'], 'servings': count,
                       'batch_yield': recipes[rid].get('yield'), 'batches': count / recipes[rid]['yield'] if recipes[rid].get('yield') else None}
                      for rid, count in counts.items()],
-            'shopping': lines,
+            'shopping': lines, 'replenishment': pantry_model.replenishment(pantry),
             'unlinked_pantry': [i['name'] for i in pantry.get('items', []) if not i.get('bought_against') and i.get('qty', 0) > 0],
             'complete_schedule': all(d['complete_schedule'] for d in days)}
 

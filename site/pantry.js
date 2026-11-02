@@ -5,7 +5,7 @@ const notice = document.getElementById('notice');
 const modal = document.getElementById('stock-editor');
 const params = new URLSearchParams(location.search);
 let query = params.get('q') || '';
-let stockFilter = ['all', 'empty', 'stocked'].includes(params.get('stock')) ? params.get('stock') : 'all';
+let stockFilter = ['all', 'empty', 'stocked', 'low'].includes(params.get('stock')) ? params.get('stock') : 'all';
 let buyingFilter = ['all', 'online', 'self'].includes(params.get('buy')) ? params.get('buy') : 'all';
 let queue = Promise.resolve(), pending = 0, saveFailed = false, modalSaving = false;
 const drafts = new Map();
@@ -75,7 +75,7 @@ function have(group) { return group.products.reduce((sum, item) => sum + item.qt
 function matches(group) {
   const text = fold([group.name, ...group.products.map(i => i.name)].join(' '));
   return text.includes(fold(query.trim()))
-    && (stockFilter === 'all' || (stockFilter === 'empty' ? have(group) === 0 : have(group) > 0))
+    && (stockFilter === 'all' || (stockFilter === 'empty' ? have(group) === 0 : stockFilter === 'low' ? group.shortage > 0 : have(group) > 0))
     && (buyingFilter === 'all' || (buyingFilter === 'self' ? group.buy_self : !group.buy_self));
 }
 
@@ -84,7 +84,7 @@ function shell() {
     <div class="inventory-tools">
       <div class="inventory-search"><label for="pantry-search">Szukaj składnika lub produktu</label><input id="pantry-search" type="search" placeholder="np. mleko, skyr, pomidor" value="${esc(query)}"></div>
       <label class="buy-filter" for="buy-filter">Zakupy<select id="buy-filter"><option value="all">Wszystkie</option><option value="online">Kup we Frisco</option><option value="self">Kupuję sam</option></select></label>
-      <div class="stock-filters" role="group" aria-label="Stan zapasów">${[['all', 'Wszystkie'], ['empty', 'Brak'], ['stocked', 'W domu']].map(([id, label]) => `<button type="button" data-filter="${id}" aria-pressed="${stockFilter === id}">${label} <span id="count-${id}"></span></button>`).join('')}</div>
+      <div class="stock-filters" role="group" aria-label="Stan zapasów">${[['all', 'Wszystkie'], ['empty', 'Brak'], ['stocked', 'W domu'], ['low', 'Poniżej min.']].map(([id, label]) => `<button type="button" data-filter="${id}" aria-pressed="${stockFilter === id}">${label} <span id="count-${id}"></span></button>`).join('')}</div>
       <span id="result-count" class="muted" role="status"></span>
     </div>
     <div id="inventory-rows"></div>`;
@@ -103,7 +103,7 @@ function table(items, title, subtitle) {
   if (!items.length) return '';
   return `<section class="inventory-section"><div class="inventory-section-heading"><h2>${title} <span>${items.length}</span></h2><p>${subtitle}</p></div>
     <table class="inventory-table"><caption class="sr-only">${title}</caption>
-    <thead><tr><th scope="col">Składnik / produkt</th><th scope="col" class="pack-column">Opakowanie</th><th scope="col" class="qty-column">Stan <span class="muted">(opak.)</span></th><th scope="col" class="buy-column">Kup</th><th scope="col" class="action-column"><span class="sr-only">Akcje</span></th></tr></thead>
+    <thead><tr><th scope="col">Składnik / produkt</th><th scope="col" class="pack-column">Opakowanie</th><th scope="col" class="qty-column">Stan <span class="muted">(opak.)</span></th><th scope="col" class="minimum-column">Minimum</th><th scope="col" class="buy-column">Kup</th><th scope="col" class="action-column"><span class="sr-only">Akcje</span></th></tr></thead>
     <tbody>${items.map(groupRows).join('')}</tbody></table></section>`;
 }
 
@@ -114,10 +114,11 @@ function groupRows(group) {
     const count = id && drafts.has('qty-' + id) ? drafts.get('qty-' + id) : item?.qty ?? 0;
     const preference = drafts.has('buy-' + group.name) ? drafts.get('buy-' + group.name) : !group.buy_self;
     return `<tr class="inventory-row ${have(group) === 0 ? 'no-stock' : ''}">
-      <th scope="row" class="ingredient-cell">${index === 0 ? `<span class="ingredient-name">${esc(group.name)}</span>` : '<span class="sr-only">' + esc(group.name) + '</span>'}
-        ${item ? `<span class="product-name" title="${esc(item.name)}">${esc(item.name)}</span><span class="mobile-pack">${n(item.pack_size)} ${esc(item.pack_unit)} / opak.</span>` : '<span class="mobile-pack">Brak zapasu</span>'}</th>
+      <th scope="row" class="ingredient-cell">${index === 0 ? `<button class="ingredient-name ingredient-settings" data-settings="${esc(group.name)}" title="Kategoria i minimum">${esc(group.name)}</button><span class="stock-kind">${group.fixed ? 'Stałe' : 'Obiad'}</span>` : '<span class="sr-only">' + esc(group.name) + '</span>'}
+        ${item ? `<span class="product-name" title="${esc(item.name)}">${esc(item.name)}</span><span class="mobile-pack">${n(item.pack_size)} ${esc(item.pack_unit)} / opak.</span>` : ''}${index === 0 && group.fixed ? `<span class="mobile-minimum">${minimumControl(group)}</span>` : ''}</th>
       <td class="pack-column">${item ? `${n(item.pack_size)} ${esc(item.pack_unit)}` : '<span class="muted">—</span>'}</td>
       <td class="qty-column">${item ? `<input class="quantity-input" type="number" min="0" step="1" inputmode="numeric" value="${esc(count)}" data-quantity="${esc(id)}" data-focus="qty-${esc(id)}" aria-label="Stan w opakowaniach: ${esc(item.name)}">` : `<button class="setup-stock" data-add="${esc(group.name)}" aria-label="Ustaw stan: ${esc(group.name)}">0 <span>Ustaw</span></button>`}</td>
+      <td class="minimum-column">${index === 0 ? minimumControl(group) : ''}</td>
       <td class="buy-column">${index === 0 ? `<label class="buy-control"><input type="checkbox" data-preference="${esc(group.name)}" data-focus="buy-${esc(group.name)}" aria-label="Kup we Frisco: ${esc(group.name)}" ${preference ? 'checked' : ''}><span class="sr-only">Kup</span></label>` : ''}</td>
       <td class="action-column">${item ? `<button class="quiet" data-edit-product="${esc(id)}" aria-label="Edytuj produkt: ${esc(item.name)}">Edytuj</button>` : ''}${index === 0 ? `<button class="quiet remove-ingredient" data-remove-ingredient="${esc(group.name)}" aria-label="Usuń składnik: ${esc(group.name)}" title="Usuń ze spiżarni"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg><span class="sr-only">Usuń</span></button>` : ''}</td>
     </tr>`;
@@ -129,16 +130,17 @@ function renderRows() {
   const focusKey = active?.dataset.focus;
   const scrollY = window.scrollY;
   const all = groups();
-  for (const [id, count] of [['all', all.length], ['empty', all.filter(g => !have(g)).length], ['stocked', all.filter(g => have(g)).length]]) {
+  for (const [id, count] of [['all', all.length], ['empty', all.filter(g => !have(g)).length], ['stocked', all.filter(g => have(g)).length], ['low', all.filter(g => g.shortage > 0).length]]) {
     document.getElementById('count-' + id).textContent = count;
   }
   app.querySelectorAll('[data-filter]').forEach(button => button.setAttribute('aria-pressed', String(stockFilter === button.dataset.filter)));
   const staples = state.staples.filter(matches), lunches = state.lunches.filter(matches);
   document.getElementById('result-count').textContent = `${staples.length + lunches.length} z ${all.length} składników`;
-  document.getElementById('inventory-rows').innerHTML = table(staples, 'Stały zestaw', 'Śniadania, shaki i kolacje · pozycje pozostają przy stanie 0')
-    + table(lunches, 'Obiady', 'Pozostałe zapasy · znikają po zużyciu')
-    + (!staples.length && !lunches.length ? '<div class="empty-results"><h2>Brak pasujących składników</h2><button id="clear-filters">Wyczyść wyszukiwanie i filtry</button></div>' : '')
-    + (staples.length && !lunches.length && !query && stockFilter === 'all' && buyingFilter === 'all' ? '<section class="inventory-section"><div class="inventory-section-heading"><h2>Obiady <span>0</span></h2><p>Brak pozostałych zapasów. Pojawią się po zapisaniu zakupów.</p></div></section>' : '');
+  const visible = [...staples, ...lunches];
+  document.getElementById('inventory-rows').innerHTML = state.categories.map(category => {
+    const rows = visible.filter(group => group.category === category).sort((a,b) => a.name.localeCompare(b.name, 'pl'));
+    return table(rows, category, '');
+  }).join('') + (!visible.length ? '<div class="empty-results"><h2>Brak pasujących składników</h2><button id="clear-filters">Wyczyść wyszukiwanie i filtry</button></div>' : '');
   const reset = document.getElementById('clear-filters');
   if (reset) reset.onclick = () => { query = ''; stockFilter = 'all'; buyingFilter = 'all'; rememberFilters(); shell(); renderRows(); document.getElementById('pantry-search').focus(); };
   app.querySelectorAll('[data-preference]').forEach(input => input.onchange = () => {
@@ -166,12 +168,53 @@ function renderRows() {
     };
   });
   app.querySelectorAll('[data-add]').forEach(button => button.onclick = () => productEditor(null, button.dataset.add));
+  app.querySelectorAll('[data-settings]').forEach(button => button.onclick = () => ingredientSettings(button.dataset.settings));
   app.querySelectorAll('[data-remove-ingredient]').forEach(button => button.onclick = () => removeIngredient(button.dataset.removeIngredient));
   app.querySelectorAll('[data-edit-product]').forEach(button => button.onclick = () => productEditor(button.dataset.editProduct));
   if (focusKey && !modal.open) {
     [...app.querySelectorAll('[data-focus]')].find(el => el.dataset.focus === focusKey)?.focus({preventScroll: true});
     window.scrollTo(0, scrollY);
   }
+}
+
+function minimumControl(group) {
+  if (!group.fixed) return '<span class="muted">—</span>';
+  const target = group.minimum;
+  return `<button class="minimum-control ${group.shortage > 0 ? 'stock-low' : ''}" data-settings="${esc(group.name)}" aria-label="Ustaw minimum: ${esc(group.name)}">${target ? `${n(target.amount)} ${esc(target.unit)}` : 'Ustaw minimum'}${group.shortage > 0 ? `<small>Brakuje ${n(group.shortage)} ${esc(target.unit)}</small>` : target ? `<small>Jest ${n(group.on_hand)} ${esc(target.unit)}</small>` : ''}</button>`;
+}
+
+async function ingredientSettings(name) {
+  while (pending) await queue;
+  if (modal.open) return;
+  const group = groups().find(group => group.name === name);
+  if (!group) return;
+  modal.innerHTML = `<div class="dialog-head"><h2 id="stock-title">${esc(name)}</h2><button class="quiet" id="close-stock" aria-label="Zamknij">✕</button></div>
+    <form id="settings-form"><label class="field">Kategoria<select name="category">${state.categories.map(category=>`<option ${category===group.category?'selected':''}>${esc(category)}</option>`).join('')}</select></label>
+    <label class="fixed-choice"><input type="checkbox" name="fixed" ${group.fixed?'checked':''}> Stały składnik</label>
+    <p class="form-hint">Stałe składniki pozostają na liście przy stanie 0. Pozostałe są oznaczone jako „Obiad”.</p>
+    <fieldset id="minimum-fields"><legend>Minimalny zapas</legend><div class="fields-row"><label class="field">Ilość<input type="number" name="amount" min="0.01" step="any" value="${group.minimum?.amount ?? ''}" placeholder="Nie ustawiono"></label><label class="field">Jednostka<select name="unit">${['g','ml','szt'].map(unit=>`<option ${unit===group.minimum?.unit?'selected':''}>${unit}</option>`).join('')}</select></label></div></fieldset>
+    <p class="form-hint">Np. gramów chleba lub sztuk jaj. Puste pole wyłącza minimum. Przy niedoborze: „Kup” zaznaczone → zakupy online, odznaczone → Twoja lista zakupów.</p>
+    <p class="form-error" role="alert"></p><div class="actions"><button type="button" id="cancel-stock">Anuluj</button><button class="primary">Zapisz</button></div></form>`;
+  const fixed = modal.querySelector('[name=fixed]');
+  fixed.onchange = () => modal.querySelector('#minimum-fields').disabled = !fixed.checked;
+  fixed.onchange();
+  modal.querySelector('#close-stock').onclick = modal.querySelector('#cancel-stock').onclick = () => { if (!modalSaving) modal.close(); };
+  modal.showModal();
+  modal.querySelector('[name=amount]').focus();
+  modal.querySelector('form').onsubmit = async event => {
+    event.preventDefault();
+    if (modalSaving) return;
+    const form = new FormData(event.target);
+    const isFixed = fixed.checked;
+    const minimum = isFixed && form.get('amount') !== '' ? {amount:Number(form.get('amount')),unit:form.get('unit')} : null;
+    modalSaving = true;
+    modal.querySelectorAll('input,select,button').forEach(el => el.disabled = true);
+    const ok = await write('settings', {name, category:form.get('category'), fixed:isFixed, minimum});
+    modalSaving = false;
+    modal.querySelectorAll('input,select,button').forEach(el => el.disabled = false);
+    fixed.onchange();
+    if (ok) modal.close(); else modal.querySelector('.form-error').textContent = notice.textContent;
+  };
 }
 
 async function removeIngredient(name) {

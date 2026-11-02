@@ -1,3 +1,37 @@
+# Hosted private planner acceptance (2026-11-02)
+
+- GitHub contains the current app and deployment configuration without credentials.
+- Anonymous requests cannot read JSON, export data, or edit state, including through
+  direct /api/index access. Reject forged, expired, wrong-audience, unverified-email,
+  wrong-owner and wrong-nonce sign-ins. Reject cross-origin writes.
+- Successful owner sign-in uses Secure, HttpOnly cookies; logout clears the session.
+- Changes persist across independent requests/processes. Concurrent changes to different
+  ingredients survive; errors roll back every affected document; repeated seeding and
+  deployment cannot overwrite live state. Verify against an isolated database schema.
+- Hosted UI and APIs work over HTTPS. Google sign-in must be tested with the real client;
+  missing OAuth configuration must be reported as incomplete, never replaced by public access.
+- Verify category/minimum pantry and existing week/recipe flows before final deployment.
+
+---
+
+# Category pantry and minimum-stock acceptance (2026-11-02)
+
+Pantry groups rows by editable food category. Each ingredient carries a small
+Stałe/Obiad indicator instead of separate permanent/lunch sections. Fixed ingredients
+have an optional minimum in g, ml or szt, editable in ingredient settings; unconfigured
+values remain unset. Preserve existing explicit product targets by converting their
+real pack sizes, but never invent other minimums. Aggregate only matching units.
+A shortage appears immediately below the minimum. Kup=true routes replenishment online;
+Kup=false keeps it visible on the personal shopping list. With known weekly need, buy
+max(weekly requirement, minimum) minus stock, never add two duplicate top-ups. Unknown
+recipe quantities remain unknown while the known minimum shortage is exposed separately.
+
+Verify persistence/reload, category and fixed/temporary changes, shortages below/at/above
+minimum, multiple pack sizes, incompatible units, purchasing routing, no duplicate
+weekly top-up and unknown requirements. Inspect desktop/mobile grouping and controls.
+
+---
+
 # Pantry removal acceptance (2026-11-02)
 
 1. An empty permanent ingredient can be removed and stays absent after reload.

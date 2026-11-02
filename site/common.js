@@ -101,3 +101,29 @@ function showLoadError(target, err) {
         <p>i otwórz <code>http://localhost:8000/site/menu.html</code>.</p>` : ''}
     </div>`;
 }
+
+// Hosted API requests require the owner's session. The local server remains usable.
+const originalFetch = window.fetch.bind(window);
+window.fetch = async (...args) => {
+  const response = await originalFetch(...args);
+  const url = new URL(typeof args[0] === 'string' ? args[0] : args[0].url, location.href);
+  if (url.origin === location.origin && response.status === 401 && !url.pathname.startsWith('/api/auth/')) {
+    location.replace('/site/login.html');
+  }
+  return response;
+};
+if (!['localhost','127.0.0.1'].includes(location.hostname)) {
+  originalFetch('/api/auth/session', {cache:'no-store'}).then(res=>res.json()).then(session=>{
+    if (!session.authenticated) { location.replace('/site/login.html'); return; }
+    const nav = document.querySelector('.site-header nav');
+    if (!nav) return;
+    const logout = document.createElement('button');
+    logout.className = 'quiet logout-button'; logout.title = 'Wyloguj'; logout.setAttribute('aria-label', 'Wyloguj');
+    logout.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 4H4v16h6M9 12h11m-4-4 4 4-4 4"/></svg><span>Wyloguj</span>';
+    logout.onclick = async () => {
+      const res = await originalFetch('/api/auth/logout', {method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+      if (res.ok) location.replace('/site/login.html');
+    };
+    nav.append(logout);
+  }).catch(()=>{});
+}

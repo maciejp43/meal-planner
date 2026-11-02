@@ -1,3 +1,21 @@
+# Hosted state and pantry minimums (2026-11-02)
+
+Hosted mode stores the JSON documents in the single Postgres `meal_state` row:
+`id=1`, `documents` JSONB keyed by relative data-file path, `revision` and
+`updated_at`. Mutations lock the row and commit all changed documents together.
+Explicit seeding inserts only when absent. Local mode retains atomic JSON writes.
+
+Staple definitions support `category` (one of `pantry_model.CATEGORIES`),
+`listed` (fixed status), and optional `minimum: {amount, unit}` in g/ml/szt.
+Missing/null minimum means unset. Compatible recorded stock is summed from whole
+packs. The pantry API exposes category, fixed status, on-hand amount and shortage.
+`POST /api/pantry/settings` accepts `{name, category, fixed, minimum}` atomically.
+Purchasing preferences still use inverse `buy_self`; the UI checkbox is `Kup`.
+Known weekly shopping uses `max(requirement, minimum) - stock`, clamped at zero.
+Unknown recipe demand remains unknown; its minimum shortage is exposed separately.
+
+---
+
 # Pantry list removal (2026-11-02)
 
 A staple may include `listed: false` after explicit removal. Omitted/true keeps the

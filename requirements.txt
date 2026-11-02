@@ -1,0 +1,4 @@
+psycopg[binary]==3.3.6
+google-auth==2.62.0
+requests==2.34.2
+itsdangerous==2.2.0
