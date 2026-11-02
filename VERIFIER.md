@@ -4,7 +4,7 @@ Supersedes the seven distinct meals per tab. Breakfasts: eggs once (5 eggs), chi
 wrap twice, hummus sandwiches twice, oatmeal with nuts and banana twice. Dinners:
 skyr with nuts and frozen fruit three times, hummus sandwiches twice, chicken wrap
 twice. Keep the existing extras in wraps, sandwiches and oatmeal. Shake daily:
-2 big spoons of peanut butter (user estimate 50 g), 1/3 litre kefir, about 100 g
+30 g weighed peanut butter (approved fixed portion), 1/3 litre kefir, about 100 g
 frozen fruit chosen from strawberries, blueberries or raspberries. Preserve lunches.
 
 Keep unfinished recipes as drafts. Store and display supplied quantities and estimate
@@ -26,7 +26,9 @@ save/reload without losing quantities. Inspect the live menu, shake details and 
 Verified 2026-11-02: live readback has 4 breakfast recipes, 1 shake, 3 dinners and
 6 unchanged lunches; all requested weekly frequencies pass. Fixed pantry definitions
 reduced from 46 to 23, preserving products, purchase preferences, minima and aliases.
-Production recipe details show the supplied quantities and 50 g estimate. Browser
+Production recipe details show the supplied quantities. The subsequently approved
+30 g peanut butter portion was saved and read back online, with the old estimate
+label removed and other ingredients, meals and pantry settings preserved. Browser
 edit/save/reload on isolated data preserves every ingredient field. Live pantry and
 weekly shopping checked; fruit remains an unresolved choice. All 19 checks pass
 (including reruns after updating the obsolete 21-draft assertion and committing the

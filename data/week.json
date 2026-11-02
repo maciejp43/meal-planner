@@ -195,9 +195,9 @@
         },
         {
           "name": "Orzechy włoskie",
+          "shop": null,
           "grams": null,
-          "food_id": null,
-          "shop": null
+          "food_id": null
         }
       ],
       "recipe_status": "draft"
@@ -215,10 +215,10 @@
         {
           "name": "Jaja",
           "shop": null,
-          "grams": null,
-          "food_id": null,
-          "amount": 5,
           "unit": "szt",
+          "grams": null,
+          "amount": 5,
+          "food_id": null,
           "quantity_note": "5 szt."
         },
         {
@@ -334,42 +334,41 @@
       "steps": [],
       "yield": 1,
       "meal_type": "snack",
-      "prep_note": "Porcja codzienna. Wybierz truskawki, borówki albo maliny; nie po 100 g każdego rodzaju. Masło orzechowe: roboczy szacunek 50 g, do potwierdzenia po zważeniu.",
+      "prep_note": "Porcja codzienna. Masło orzechowe: odważ 30 g na wadze kuchennej. Wybierz truskawki, borówki albo maliny; około 100 g owoców łącznie, nie po 100 g każdego rodzaju.",
       "total_min": null,
       "active_min": null,
       "ingredients": [
         {
           "name": "Masło orzechowe",
-          "grams": 50,
-          "food_id": null,
           "shop": null,
-          "amount": 50,
           "unit": "g",
-          "estimated": true,
-          "quantity_note": "2 duże łyżki ≈ 50 g — szacunek, do zważenia"
+          "grams": 30,
+          "amount": 30,
+          "food_id": null,
+          "quantity_note": "30 g — odważ na wadze kuchennej"
         },
         {
           "name": "Kefir",
-          "grams": null,
-          "food_id": null,
           "shop": null,
-          "amount": 333.3333333333333,
           "unit": "ml",
+          "grams": null,
+          "amount": 333.3333333333333,
+          "food_id": null,
           "quantity_note": "1/3 l (około 333 ml)"
         },
         {
           "name": "Owoce mrożone (truskawki / borówki / maliny)",
-          "grams": 100,
-          "food_id": null,
           "shop": null,
-          "amount": 100,
           "unit": "g",
-          "estimated": true,
+          "grams": 100,
+          "amount": 100,
           "choices": [
             "Truskawki mrożone",
             "Borówki mrożone",
             "Maliny mrożone"
           ],
+          "food_id": null,
+          "estimated": true,
           "quantity_note": "około 100 g łącznie — jeden rodzaj do wyboru"
         }
       ],
@@ -387,26 +386,26 @@
       "ingredients": [
         {
           "name": "Skyr naturalny",
+          "shop": null,
           "grams": null,
-          "food_id": null,
-          "shop": null
+          "food_id": null
         },
         {
           "name": "Orzechy włoskie",
+          "shop": null,
           "grams": null,
-          "food_id": null,
-          "shop": null
+          "food_id": null
         },
         {
           "name": "Owoce mrożone (truskawki / borówki / maliny)",
-          "grams": null,
-          "food_id": null,
           "shop": null,
+          "grams": null,
           "choices": [
             "Truskawki mrożone",
             "Borówki mrożone",
             "Maliny mrożone"
-          ]
+          ],
+          "food_id": null
         }
       ],
       "recipe_status": "draft"
@@ -546,7 +545,7 @@
       "legacy_dish_id": "gochujang-chicken"
     }
   ],
-  "revision": 4,
+  "revision": 5,
   "approved_at": null,
   "target_kcal": 3000,
   "target_note": "Roboczy punkt startowy, nie zweryfikowane zapotrzebowanie. Zmieniaj po obserwacji trendu masy ciała.",

@@ -4,7 +4,7 @@ Supersedes the seven distinct meals per tab. Breakfasts: eggs once (5 eggs), chi
 wrap twice, hummus sandwiches twice, oatmeal with nuts and banana twice. Dinners:
 skyr with nuts and frozen fruit three times, hummus sandwiches twice, chicken wrap
 twice. Keep the existing extras in wraps, sandwiches and oatmeal. Shake daily:
-2 big spoons of peanut butter (user estimate 50 g), 1/3 litre kefir, about 100 g
+30 g weighed peanut butter (approved fixed portion), 1/3 litre kefir, about 100 g
 frozen fruit chosen from strawberries, blueberries or raspberries. Preserve lunches.
 
 Keep unfinished recipes as drafts. Store and display supplied quantities and estimate
