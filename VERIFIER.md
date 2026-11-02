@@ -2,6 +2,8 @@
 
 A successful Google sign-in must remain authenticated on the next request and after
 closing/reopening the browser. Accept equivalent combined or repeated Cookie headers.
+Unrelated cookies, including Google’s unquoted JSON g_state, must not invalidate the
+planner’s signed session. Conflicting duplicate authentication cookies fail closed.
 Issue one persistent session cookie on sign-in, with Secure, HttpOnly, SameSite=Lax,
 Path=/, Max-Age and Expires. Keep the owner signed in for 90 days since the last visit;
 authenticated session checks renew that period. Anonymous/invalid sessions never renew.

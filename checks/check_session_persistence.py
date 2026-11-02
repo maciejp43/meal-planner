@@ -60,7 +60,9 @@ def main():
                 browser_request=urllib.request.Request('https://app.example.test/api/auth/session')
                 reopened.add_cookie_header(browser_request)
                 session_cookie=browser_request.get_header('Cookie')
-                for fields in ([nonce_cookie+'; '+session_cookie],[nonce_cookie,session_cookie]):
+                for fields in ([nonce_cookie+'; '+session_cookie],[nonce_cookie,session_cookie],
+                               ['g_state={"i_l":0}; '+nonce_cookie+'; '+session_cookie],
+                               [nonce_cookie,'g_state={"i_l":0}',session_cookie]):
                     code,renewed,data=request('/api/auth/session',cookies=fields)
                     assert code==200 and data['authenticated'] is True
                     assert len(renewed.get_all('Set-Cookie'))==1
@@ -79,6 +81,7 @@ def main():
                 req=urllib.request.Request('https://app.example.test/api/auth/session');reopened.add_cookie_header(req)
                 _,_,data=request('/api/auth/session',cookies=[req.get_header('Cookie','')])
                 assert data['authenticated'] is False
+            assert auth.cookies(auth.SESSION_COOKIE+'=one; '+auth.SESSION_COOKIE+'=two') == {}
             for cookies in ([],[auth.SESSION_COOKIE+'=invalid']):
                 _,headers,data=request('/api/auth/session',cookies=cookies)
                 assert not data['authenticated'] and headers.get_all('Set-Cookie') is None

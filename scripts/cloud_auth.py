@@ -3,7 +3,7 @@ import hmac
 import os
 import time
 from email.utils import formatdate
-from http.cookies import SimpleCookie
+from http.cookies import CookieError, SimpleCookie
 
 SESSION_COOKIE = '__Host-meal_session'
 NONCE_COOKIE = '__Host-meal_nonce'
@@ -19,12 +19,24 @@ def serializer(salt):
 
 
 def cookies(header):
-    result = SimpleCookie()
-    try:
-        result.load(header or '')
-    except Exception:
-        return {}
-    return {name: value.value for name, value in result.items()}
+    # Google writes g_state as unquoted JSON. SimpleCookie rejects the entire
+    # Cookie header when it sees that value, discarding our valid session too.
+    # Parse only our own fields, independently of unrelated browser cookies.
+    result = {}
+    for part in (header or '').split(';'):
+        name, separator, value = part.strip().partition('=')
+        if not separator or name not in (SESSION_COOKIE, NONCE_COOKIE):
+            continue
+        parsed = SimpleCookie()
+        try:
+            parsed.load(part.strip())
+            value = parsed[name].value
+        except (CookieError, KeyError, ValueError):
+            return {}
+        if name in result and result[name] != value:
+            return {}  # Ambiguous authentication cookies fail closed.
+        result[name] = value
+    return result
 
 
 def owner(email):
