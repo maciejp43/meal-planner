@@ -19,6 +19,7 @@ silently across weeks instead of failing loudly. Two rules follow from that:
 Every function takes plain dicts so the checks can drive them with fixtures.
 """
 
+import pantry_model
 import argparse
 import json
 import os
@@ -173,10 +174,10 @@ def record_cart(pantry, staged, today):
         # because two different products are two different things in the kitchen.
         match = next((i for i in pantry["items"]
                       if i["name"] == item["product"]
-                      and i.get("bought_against") == item["bought_against"]
+                      and pantry_model.key_for(pantry, i.get("bought_against")) == pantry_model.key_for(pantry, item["bought_against"])
                       and i["pack_size"] == item["pack_size"]
                       and i["pack_unit"] == item["pack_unit"]
-                      and i.get("cel") is None), None)
+                      and (i.get("cel") is None or "staples" in pantry)), None)
         if match:
             match["qty"] += item["qty"]
             bumped.append((match["id"], item["qty"], match["qty"]))
@@ -248,8 +249,8 @@ def cook_dish(pantry, dish, today, plan_date=None, existing_ids=()):
 
     for (name, unit), need in sorted(dish_needs(dish).items()):
         candidates = [i for i in pantry["items"]
-                      if i.get("cel") is None
-                      and i.get("bought_against") == name
+                      if (i.get("cel") is None or "staples" in pantry)
+                      and pantry_model.key_for(pantry, i.get("bought_against")) == pantry_model.key_for(pantry, name)
                       and i["pack_unit"] == unit
                       and i["qty"] > 0]
         if not candidates:

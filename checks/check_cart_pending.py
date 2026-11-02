@@ -19,6 +19,7 @@ because "no cart staged" is a normal state, not a failure.
 """
 
 import json
+import hashlib
 import subprocess
 import sys
 from pathlib import Path
@@ -63,6 +64,21 @@ def main():
         return 1
     plan = json.loads(PLAN.read_text(encoding="utf-8"))
     pantry = json.loads(PANTRY.read_text(encoding="utf-8"))
+    if "week_revision" in pending:
+        sys.path.insert(0, str(REPO / "scripts"))
+        import week
+        try:
+            doc = json.loads((REPO / "data/week.json").read_text(encoding="utf-8"))
+            foods = json.loads((REPO / "data/nutrition_foods.json").read_text(encoding="utf-8"))["foods"]
+            current = week.cart_list(doc, foods, pantry, json.loads((REPO / "data/menu.json").read_text()))
+            plan = pending["shopping_snapshot"]
+            if pending["week_revision"] != current["week_revision"]:
+                bad("the fixed menu changed after this cart was staged")
+            if plan["shopping_list"] != current["shopping_list"]:
+                bad("the full-week shopping requirements changed after cart staging")
+        except (KeyError, ValueError, FileNotFoundError) as e:
+            print(f"FAIL: invalid full-week cart handoff: {e}")
+            return 1
 
     sl = plan["shopping_list"]
     # A list line is identified by (name, unit), not by name alone. One dish can
@@ -170,7 +186,11 @@ def main():
 
     # ---- criterion 6: the pantry was not touched ----------------------------
     was = committed_pantry()
-    if was is None:
+    if "week_revision" in pending:
+        actual = hashlib.sha256(PANTRY.read_bytes()).hexdigest()
+        if pending.get("pantry_before_sha256") != actual:
+            bad("the pantry changed since the full-week cart fill began")
+    elif was is None:
         print("note: could not read data/pantry.json from git; skipping the "
               "pantry-unchanged assertion", file=sys.stderr)
     elif was != pantry:

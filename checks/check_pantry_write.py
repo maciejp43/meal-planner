@@ -26,6 +26,7 @@ import socket
 import subprocess
 import sys
 import time
+import tempfile
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -151,14 +152,18 @@ def run(port):
 
 
 def main():
+    global PANTRY
     if not SERVE.exists():
         print(f"FAIL: {SERVE} does not exist")
         return 1
 
     original = PANTRY.read_bytes()
+    sandbox = tempfile.TemporaryDirectory(prefix='pantry-write-check-')
+    PANTRY = Path(sandbox.name) / 'pantry.json'
+    PANTRY.write_bytes(original)
     port = free_port()
     proc = subprocess.Popen(
-        [sys.executable, str(SERVE), "--port", str(port)],
+        [sys.executable, str(SERVE), "--port", str(port), "--data-dir", sandbox.name],
         stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
     )
     try:
@@ -175,7 +180,7 @@ def main():
         except subprocess.TimeoutExpired:
             proc.kill()
         # Always put the file back exactly as it was.
-        PANTRY.write_bytes(original)
+        sandbox.cleanup()
 
     if failures:
         print(f"FAIL: {len(failures)} problem(s) with pantry writes")

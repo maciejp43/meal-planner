@@ -1,3 +1,150 @@
+# Pantry removal acceptance (2026-11-02)
+
+1. An empty permanent ingredient can be removed and stays absent after reload.
+2. Removing a stocked ingredient deletes only its linked product records, including
+   products matched through explicit aliases. Unrelated products, purchasing choices
+   and alias grouping survive. Recipe requirements remain in shopping calculations.
+3. Confirmation identifies the ingredient and affected packs; cancel does not write.
+   Invalid requests leave the file byte-for-byte unchanged. All writes remain atomic.
+4. Re-adding a real product after removal makes that stock visible; it is not silently
+   counted while hidden. Existing cook/undo and shopping checks remain valid.
+5. Bread has one permanent row, Chleb pełnoziarnisty. All four previous names map to
+   that row, compatible stock aggregates once, and draft recipes use the chosen bread.
+6. Verify remove/reload with an isolated HTTP flow, and inspect remove/cancel and
+   compact desktop/mobile controls in the browser. Do not remove real stock in tests.
+
+Verified 2026-11-02: isolated HTTP removal/reload, preserved purchase preferences,
+recipe-save persistence, alias shopping, invalid-write rejection and re-add pass.
+Browser cancel and delete/reload passed for empty and stocked ingredients. Search
+survives; focus returns to search after removal. Actual pantry has one bread row;
+8 draft bread ingredient references were updated with stock/preferences preserved.
+Suite: 12/13 pass. Existing staged-cart failure remains: `data/pantry.json differs
+from the committed version — fill-cart must never write the pantry; that is
+record-cart's job`.
+
+---
+
+# Photo menu acceptance (2026-11-02)
+
+- Menu has three cards per row on desktop and two on phones, including at 320px.
+- All 27 meals have loading images; the 21 generated images show “Poglądowe”, while
+  original lunch photos do not. Badge classification comes from photo metadata.
+- Tabs, recipe opening, original lunch navigation and draft labels still work.
+- Inspect desktop/mobile screenshots, image loading and overflow in /browse.
+  This is a presentation change; no new layout unit tests are required.
+
+Verification on 2026-11-02: browser confirmed all 27 images decode successfully;
+21 illustrative badges and zero on original lunches; 3 columns at 1440px and 2 at
+390px/320px without page overflow; draft modal and original lunch navigation work.
+No console errors. Existing suite: 11/12 pass, with the same pre-existing staged-cart
+failure: `data/pantry.json differs from the committed version — fill-cart must never
+write the pantry; that is record-cart's job`.
+
+---
+
+# Daily usability acceptance criteria (2026-11-01)
+
+1. Pantry presents compact aligned rows with ingredient, real product/pack, directly
+   editable whole-pack stock and a labelled Kup checkbox. Empty staples remain visible;
+   setting stock for an unconfigured ingredient collects a real pack size first.
+2. Search and stock/purchasing filters remain active through saves and reloads. Empty
+   search results offer a clear reset. Keyboard users can edit quantities with Enter/Tab.
+3. Rapid edits are saved in order, never silently discarded while another write is
+   pending. Invalid edits do not change persisted data; a failed save is visibly reported.
+4. Adding or editing a product uses a focused form with labels, existing ingredient
+   choices and cancel/save. Existing pack size/name/unit/quantity can be corrected without
+   deleting the product, losing buying preferences, or creating duplicate stock.
+5. Weekly view preserves selected day/tab on reload; draft approval is unavailable with
+   an explanation when meals/energy data are incomplete. Meals precede secondary nutrient
+   details on narrow screens. Recipe browsing exposes the seven options without large cards.
+6. Verify stock edit/reload, pack correction, Kup toggle/reload, rapid edits, invalid input,
+   filters, empty results, and keyboard flow on isolated data; inspect desktop/mobile layout.
+
+
+Verification on 2026-11-01: 11/12 checks pass, including atomic product corrections,
+invalid-edit rejection and existing isolated HTTP flows. Browser checks on an isolated
+pantry passed for add/edit/reload, Kup routing, filters/reset, Enter/blur saves, rapid
+queued edits, an actively typed value surviving refresh, opening an editor immediately
+after a quantity edit, and simulated failed-save recovery. Desktop shows 12 rows in the
+first 1440×900 viewport (previously 3); page height fell from 8347 to 2831 px. At 390 px
+there is no page overflow; meals precede nutrients. Day/tab selection persists on reload.
+The pre-existing staged-cart check still fails: `data/pantry.json differs from the
+committed version — fill-cart must never write the pantry; that is record-cart's job`.
+No real pantry quantities or purchasing choices were changed by these UI checks.
+
+---
+
+# Meal library and pantry acceptance criteria (2026-11-01)
+
+1. Four recipe tabs expose seven breakfast, seven shake, six original lunch and
+   seven dinner recipes. Drafts show names/ingredients with missing quantities,
+   never invented calories or a complete shopping total. Reload preserves edits.
+2. The week schedules the 21 agreed draft meals and original five lunch portions;
+   unfilled lunches and unknown quantities remain explicit. Incomplete menus cannot
+   be approved or exported as a complete cart. Original menu/plan files are preserved.
+3. Staples stay visible with no stock; lunch-only stock disappears at zero and
+   reappears on replenishment/undo. Shared ingredients appear only under staples.
+4. The pantry checkbox is labelled "Kup": checked allows online buying, unchecked
+   means self-buy. It defaults to checked when no preference is saved.
+   Buying preference persists atomically, follows explicit ingredient links across
+   products and meal types, and survives zero stock. Self-buy requirements remain
+   visible but never appear in online cart lines, including legacy lunch exports.
+5. Shared stock is allocated once per compatible unit. No guessed g/ml/unit conversion.
+   Unknown draft quantities must not appear as zero or silently understate a total.
+6. HTTP happy path: read draft → edit/reload → assign stock to staple → mark self-buy
+   → reload → shopping routing reflects preference → deplete/refill stock. Invalid
+   inputs leave disk unchanged; checks use isolated data. Existing checks still run.
+7. Browser checks cover recipe tabs/details, pantry preference and stock edits/reload,
+   incomplete weekly shopping, and desktop/narrow layouts without browser errors.
+
+Verification on 2026-11-01: 10/11 checks pass, including isolated HTTP draft
+editing, self-buy routing, shared-stock depletion/replenishment, and lunch-selection
+sync into the combined week. Desktop and 390px browser checks pass; no console
+errors or page overflow. The existing August legacy cart still fails with:
+`data/pantry.json differs from the committed version — fill-cart must never write
+the pantry; that is record-cart's job`. No cart was filled or recorded in this task.
+
+---
+
+# Repeating full-day planner acceptance criteria (2026-09-09)
+
+These criteria govern the new system; historical checks below still protect the archive.
+
+1. A user sees exactly seven days and all scheduled eating occasions, with the same
+   schedule after reload and without regeneration when the calendar week changes.
+2. Scheduling two portions doubles all recipe nutrients and shopping quantities.
+   Recipe batch yield is divided out exactly once. Weekly averages divide by seven,
+   not by occupied days or unique recipes. Repeated ingredients aggregate once.
+3. A missing nutrient makes its total incomplete. A sourced zero remains known zero.
+   A partly empty day is visibly incomplete. No false 100%-covered vitamins.
+4. Invalid/nonfinite/negative values, missing recipe references, invalid days, malformed
+   nutrient data and stale revisions are rejected with no write. User strings render
+   as text. Sources are restricted to public HTTP(S) links.
+5. A save is on disk before success is returned and survives a server restart/read.
+   A second editor cannot overwrite the first editor's save silently.
+6. The core HTTP happy path is read → edit portions/target → reload → nutrition and
+   shopping reflect edits → approve draft. A later schedule/recipe edit revokes approval.
+   Tests run against isolated data, never real meal or pantry files.
+7. Shopping covers every ingredient from every meal; linked stock is deducted at most
+   once, legacy reserved top-ups are absent, and unverified shop availability stays explicit.
+8. Browser verification: desktop and narrow layouts; change day, inspect a recipe,
+   open nutrition and shopping, save a change/reload on isolated data; no browser errors.
+9. Every seeded nutrient value traces to a saved USDA record with the same units;
+   missing values stay null. No old dishes occur in the replacement draft.
+
+10. A staged full-week cart traces to the approved menu revision and its exact
+    shopping snapshot; changing the menu invalidates the cart handoff. The pantry
+    fingerprint is captured before filling, never compared with an unrelated git commit.
+
+Verification on 2026-09-09: `checks/check_week.py` passes (arithmetic, missing values,
+source-row provenance, validation, persisted HTTP edits, approval and cart revision).
+Desktop and 390px browser flows pass, including recipe creation/editing and reload.
+Full suite: 9/10 pass. Legacy `check_cart_pending.py` reports the pre-existing
+pantry-versus-committed-version mismatch for the existing legacy pending cart.
+New checks use isolated data; the legacy pantry-write check restores its input.
+
+---
+
 # Meal Planner — Verifier
 
 What "done and correct" means, per milestone, and how each criterion is actually checked.

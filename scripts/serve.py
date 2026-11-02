@@ -24,12 +24,16 @@ import json
 import os
 import re
 import tempfile
+import threading
 from datetime import date
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import pantry_ops
 import plan as planner
+import week
+import pantry_model
+import math
 
 REPO = Path(__file__).resolve().parent.parent
 DATA = REPO / "data"
@@ -37,6 +41,7 @@ DATA = REPO / "data"
 PACK_UNITS = {"g", "ml", "szt"}
 SHOPS = {"frisco", "kuchnie_swiata", None}
 MAX_BODY = 256 * 1024
+WEEK_LOCK = threading.RLock()
 
 class ApiError(Exception):
     """A bad request. The message is shown to the user, so keep it plain."""
@@ -85,7 +90,7 @@ def as_int(value, field, minimum=None):
 
 
 def as_number(value, field, minimum=None):
-    if isinstance(value, bool) or not isinstance(value, (int, float)):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
         raise ApiError(f"{field} must be a number, got {value!r}")
     if minimum is not None and value <= minimum:
         raise ApiError(f"{field} must be greater than {minimum}, got {value}")
@@ -116,6 +121,37 @@ def save_pantry(pantry):
     write_json(DATA / "pantry.json", pantry)
 
 
+def pantry_read():
+    pantry = load_pantry()
+    return {'document': pantry, **pantry_model.view(pantry)}
+
+
+def pantry_preference(body):
+    name = require(body, 'name')
+    value = require(body, 'buy_self')
+    if not isinstance(name, str) or not name.strip() or len(name) > 200 or not isinstance(value, bool):
+        raise ApiError('Nieprawidłowy składnik lub sposób zakupu.')
+    pantry = load_pantry()
+    name = pantry_model.key_for(pantry, name)
+    pantry.setdefault('purchase_preferences', {})[name] = value
+    save_pantry(pantry)
+    return pantry_read()
+
+
+def pantry_link(body):
+    pantry = load_pantry()
+    row = find_item(pantry, require(body, 'id'))
+    name = require(body, 'ingredient')
+    if not isinstance(name, str) or not name.strip() or len(name) > 200:
+        raise ApiError('Wybierz składnik.')
+    old_name = row.get('bought_against') or row['name']
+    row['bought_against'] = pantry_model.key_for(pantry, name)
+    if pantry_model.buy_self(pantry, old_name):
+        pantry.setdefault('purchase_preferences', {})[row['bought_against']] = True
+    save_pantry(pantry)
+    return pantry_read()
+
+
 def pantry_add(body):
     """Add an item. Nothing is guessed: pack size and unit must be supplied."""
     name = str(require(body, "name")).strip()
@@ -139,6 +175,8 @@ def pantry_add(body):
     if cel is not None:
         cel = as_int(cel, "cel", minimum=1)
 
+    if body.get('bought_against') is not None and (not isinstance(body['bought_against'], str) or not body['bought_against'].strip()):
+        raise ApiError('Nieprawidłowy składnik.')
     pantry = load_pantry()
     taken = {i["id"] for i in pantry["items"]}
     item = {
@@ -156,6 +194,31 @@ def pantry_add(body):
     pantry["items"].append(item)
     save_pantry(pantry)
     return {"item": item}
+
+
+def pantry_edit(body):
+    """Correct a recorded product in place; validate the entire edit before writing."""
+    pantry = load_pantry()
+    item = find_item(pantry, require(body, 'id'))
+    fields = {}
+    for key in ('name', 'bought_against'):
+        val = require(body, key)
+        if not isinstance(val, str) or not val.strip() or len(val) > 200:
+            raise ApiError('Podaj nazwę produktu i składnik (do 200 znaków).')
+        fields[key] = val.strip()
+    fields['pack_size'] = as_number(require(body, 'pack_size'), 'Rozmiar opakowania', minimum=0)
+    fields['qty'] = as_int(require(body, 'qty'), 'Liczba opakowań', minimum=0)
+    fields['pack_unit'] = require(body, 'pack_unit')
+    fields['shop'] = body.get('shop')
+    if fields['pack_unit'] not in PACK_UNITS or fields['shop'] not in SHOPS:
+        raise ApiError('Wybierz prawidłową jednostkę i sklep.')
+    old_name = item.get('bought_against') or item['name']
+    fields['bought_against'] = pantry_model.key_for(pantry, fields['bought_against'])
+    if pantry_model.buy_self(pantry, old_name):
+        pantry.setdefault('purchase_preferences', {})[fields['bought_against']] = True
+    item.update(fields)
+    save_pantry(pantry)
+    return {'item': item}
 
 
 def pantry_qty(body):
@@ -182,6 +245,25 @@ def pantry_cel(body):
     return {"id": item_id, "cel": cel, "set": item["set"]}
 
 
+def pantry_remove_ingredient(body):
+    """Drop an ingredient and its stock; keep aliases/preferences for future shopping."""
+    name = require(body, 'name')
+    if not isinstance(name, str) or not name.strip() or len(name) > 200:
+        raise ApiError('Wybierz składnik do usunięcia.')
+    pantry = load_pantry()
+    name = pantry_model.key_for(pantry, name)
+    visible = pantry_model.view(pantry)
+    if not any(row['name'] == name for row in visible['staples'] + visible['lunches']):
+        raise ApiError('Tego składnika nie ma już w spiżarni.', 404)
+    for staple in pantry.get('staples', []):
+        if staple['name'] == name:
+            staple['listed'] = False
+    pantry['items'] = [item for item in pantry['items']
+                       if pantry_model.key_for(pantry, item.get('bought_against') or item['name']) != name]
+    save_pantry(pantry)
+    return {'name': name, 'action': 'removed'}
+
+
 def pantry_remove(body):
     """Remove an item — but running out is not the same as dropping it.
 
@@ -192,7 +274,8 @@ def pantry_remove(body):
     pantry = load_pantry()
     item = find_item(pantry, item_id)
 
-    if item["cel"] is not None:
+    staple_names = {s['name'] for s in pantry.get('staples', [])}
+    if item["cel"] is not None or pantry_model.key_for(pantry, item.get('bought_against')) in staple_names:
         item["qty"] = 0
         save_pantry(pantry)
         return {"id": item_id, "action": "zeroed", "qty": 0}
@@ -215,7 +298,17 @@ def _build_and_save(dish_ids, plan_date):
         # A refusal to plan is a legitimate answer, not a server fault: the menu
         # cannot satisfy the nutrition gate and the user needs to hear that.
         raise ApiError(str(e)) from None
+    # Keep the combined schedule in step with the original lunch selector.
+    week_path = DATA / 'week.json'
+    updated_week = None
+    if week_path.exists():
+        current_week = read_json(week_path)
+        if any(r.get('legacy_dish_id') for r in current_week['recipes']):
+            updated_week = week.with_lunch_plan(current_week, plan)
+            week.validate(updated_week, read_json(DATA / 'nutrition_foods.json')['foods'])
     planner.save_plan(plan)
+    if updated_week is not None:
+        write_json(week_path, updated_week)
     return {"plan": plan}
 
 
@@ -286,14 +379,76 @@ def cook_undo_route(body):
 
 ROUTES = {
     "/api/pantry/add": pantry_add,
+    "/api/pantry/edit": pantry_edit,
+    "/api/pantry/preference": pantry_preference,
+    "/api/pantry/link": pantry_link,
     "/api/pantry/qty": pantry_qty,
     "/api/pantry/cel": pantry_cel,
     "/api/pantry/remove": pantry_remove,
+    "/api/pantry/remove-ingredient": pantry_remove_ingredient,
     "/api/plan/generate": plan_generate,
     "/api/plan/dishes": plan_dishes,
     "/api/cook": cook_dish_route,
     "/api/cook/undo": cook_undo_route,
 }
+
+
+def week_read():
+    with WEEK_LOCK:
+        doc = read_json(DATA / "week.json")
+        foods = read_json(DATA / "nutrition_foods.json")["foods"]
+        return {"document": doc, "summary": week.summarize(doc, foods, load_pantry(), read_json(DATA / "menu.json")),
+                "lunches": read_json(DATA / "menu.json")["dishes"], "foods": foods, "nutrients": week.metadata(), "daily_value_source": week.DV_SOURCE}
+
+
+def week_save(body):
+    with WEEK_LOCK:
+        current = read_json(DATA / "week.json")
+        foods = read_json(DATA / "nutrition_foods.json")["foods"]
+        try:
+            proposed = require(body, "document")
+            result = week.edited(current, proposed, foods)
+            week.summarize(result, foods, load_pantry(), read_json(DATA / "menu.json"))
+        except week.WeekError as e:
+            conflict = isinstance(proposed, dict) and proposed.get("revision") != current["revision"]
+            raise ApiError(str(e), 409 if conflict else 400) from None
+        # Append new staple definitions without deleting depleted or renamed entries.
+        pantry = load_pantry()
+        if 'staples' in pantry:
+            names = {s['name'] for s in pantry['staples']}
+            ids = {s['id'] for s in pantry['staples']}
+            for r in result['recipes']:
+                if r.get('meal_type') not in ('breakfast', 'snack', 'dinner'):
+                    continue
+                for ing in r.get('ingredients', []):
+                    name = pantry_model.key_for(pantry, ing['name'])
+                    if name not in names:
+                        sid = unique_id(slugify(name), ids)
+                        pantry['staples'].append({'id': sid, 'name': name, 'aliases': []})
+                        names.add(name); ids.add(sid)
+            write_json(DATA / 'pantry.json', pantry)
+        write_json(DATA / "week.json", result)
+        return week_read()
+
+
+def week_approve(body):
+    with WEEK_LOCK:
+        doc = read_json(DATA / "week.json")
+        as_int(body.get("revision"), "Wersja", minimum=0)
+        if body.get("revision") != doc["revision"]:
+            raise ApiError("Plan się zmienił. Odśwież stronę przed zatwierdzeniem.", 409)
+        foods = read_json(DATA / "nutrition_foods.json")["foods"]
+        summary = week.summarize(doc, foods, load_pantry(), read_json(DATA / "menu.json"))
+        if not summary["complete_schedule"]:
+            raise ApiError("Uzupełnij śniadanie, obiad i kolację w każdym dniu.")
+        if any(d["nutrition"]["kcal"]["value"] is None for d in summary["days"]):
+            raise ApiError("Przed zatwierdzeniem uzupełnij wartości energetyczne składników.")
+        doc.update(status="approved", approved_at=date.today().isoformat(), revision=doc["revision"] + 1)
+        write_json(DATA / "week.json", doc)
+        return week_read()
+
+
+ROUTES.update({"/api/week/save": week_save, "/api/week/approve": week_approve})
 
 
 # ---------------------------------------------------------------- http
@@ -308,6 +463,31 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store, must-revalidate")
         super().end_headers()
 
+    def do_GET(self):
+        request_path = self.path.split('?')[0]
+        if request_path.startswith('/data/') and request_path.endswith('.json'):
+            target = (DATA / request_path[len('/data/'):]).resolve()
+            if not target.is_relative_to(DATA.resolve()) or not target.is_file():
+                self.send_json({'error':'Nie znaleziono danych.'}, 404)
+            else:
+                self.send_json(read_json(target), 200)
+            return
+        if self.path.split('?')[0] == '/api/pantry':
+            self.send_json(pantry_read(), 200)
+            return
+        if self.path.split("?")[0] == "/api/week":
+            try:
+                self.send_json(week_read(), 200)
+            except (week.WeekError, FileNotFoundError, json.JSONDecodeError) as e:
+                self.send_json({"error": str(e)}, 400)
+            return
+        if self.path == "/":
+            self.send_response(302)
+            self.send_header("Location", "/site/plan.html")
+            self.end_headers()
+            return
+        super().do_GET()
+
     def do_POST(self):
         handler = ROUTES.get(self.path)
         if handler is None:
@@ -315,7 +495,8 @@ class Handler(SimpleHTTPRequestHandler):
             return
         try:
             body = self.read_body()
-            self.send_json(handler(body), 200)
+            with WEEK_LOCK:
+                self.send_json(handler(body), 200)
         except ApiError as e:
             self.send_json({"error": str(e)}, e.status)
         except Exception as e:                            # noqa: BLE001
@@ -350,14 +531,20 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 def main():
+    global DATA
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--host", default="127.0.0.1",
                     help="loopback by default; this server has no auth")
+    ap.add_argument("--data-dir", type=Path, help="isolated data directory for checks")
     args = ap.parse_args()
+    if args.data_dir:
+        DATA = args.data_dir.resolve()
+        planner.DATA = DATA
+        planner.PLANS = DATA / "plans"
 
     srv = ThreadingHTTPServer((args.host, args.port), Handler)
-    print(f"serving {REPO} at http://{args.host}:{args.port}/site/menu.html")
+    print(f"serving {REPO} at http://{args.host}:{args.port}/site/plan.html")
     print("pantry:                 "
           f"http://{args.host}:{args.port}/site/pantry.html")
     try:

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Obiady</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <h1>Obiady</h1>
+      <nav><a href="menu.html">Przepisy</a> <a href="pantry.html">Spiżarnia</a> <a href="plan.html">Tydzień</a> <a href="lunch-archive.html">Zestaw obiadów</a></nav>
+      <span class="count" id="count"></span>
+    </div>
+    <main id="view">Wczytywanie…</main>
+  </div>
+
+  <script src="common.js"></script>
+  <script>
+  // Read-only menu browser. Two views — the dish grid and one dish — switched by
+  // the URL hash, so a reload lands you back where you were.
+
+  const view  = document.getElementById('view');
+  const count = document.getElementById('count');
+  let menu = null;
+
+  async function boot() {
+    try {
+      menu = await loadData('menu.json');
+    } catch (err) {
+      showLoadError(view, err);
+      return;
+    }
+    window.addEventListener('hashchange', route);
+    route();
+  }
+
+  function route() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const dish = menu.dishes.find(d => d.id === id);
+    window.scrollTo(0, 0);
+    if (dish) renderDish(dish);
+    else renderList();
+  }
+
+  // ---------- list ----------
+
+  function renderList() {
+    const dishes = menu.dishes;
+    const lunches = dishes.reduce((n, d) => n + d.portions, 0);
+    count.textContent = `${fmt.dishes(dishes.length)} · ${fmt.portions(lunches)}`;
+
+    view.innerHTML = `<div class="dishes">${dishes.map(card).join('')}</div>`;
+    view.querySelectorAll('.dish-card').forEach(el => {
+      el.onclick = () => { location.hash = encodeURIComponent(el.dataset.id); };
+    });
+  }
+
+  function card(d) {
+    const photo = assetPath(d.photo);
+    const p = d.per_portion;
+    return `
+      <button class="dish-card" data-id="${esc(d.id)}">
+        ${photo ? `<img src="${esc(photo)}" alt="" loading="lazy">`
+                : `<div class="no-photo">bez zdjęcia</div>`}
+        <div class="body">
+          <h2>${esc(d.name)}</h2>
+          <div class="meta">${esc(d.cuisine)} · ${fmt.time(d.time)} · ${fmt.portions(d.portions)}</div>
+          <div class="stats">
+            <b>${fmt.kcal(p.kcal)}</b>
+            <span>${fmt.gram(p.protein_g)} białka</span>
+            <span>${fmt.pln(p.price_pln)}</span>
+          </div>
+        </div>
+      </button>`;
+  }
+
+  // ---------- one dish ----------
+
+  function renderDish(d) {
+    count.textContent = '';
+    const photo = assetPath(d.photo);
+    const p = d.per_portion;
+    const anyReference = d.components.some(c =>
+      c.ingredients.some(i => i.nutrition_source === 'reference'));
+
+    view.innerHTML = `
+      <button class="back">← Wszystkie dania</button>
+
+      <div class="detail-head">
+        ${photo ? `<img src="${esc(photo)}" alt="">` : ''}
+        <div class="info">
+          <h1>${esc(d.name)}</h1>
+          <div class="meta">${esc(d.cuisine)}</div>
+          <dl>
+            <dt>Czas</dt>          <dd>${fmt.time(d.time)}</dd>
+            <dt>Porcje</dt>        <dd>${d.portions}</dd>
+            <dt>Na porcję</dt>     <dd>${fmt.kcal(p.kcal)} · ${fmt.gram(p.protein_g)} białka · ${fmt.pln(p.price_pln)}</dd>
+            <dt>Ocena</dt>         <dd>${fmt.rating(d.rating)}</dd>
+            <dt>Przepis</dt>       <dd><a href="${esc(d.source)}" target="_blank" rel="noopener">źródło</a></dd>
+          </dl>
+        </div>
+      </div>
+
+      <h3>Składniki</h3>
+      ${d.components.map(component).join('')}
+      ${dishTotal(d)}
+      ${legend(d, anyReference)}
+
+      <h3>Przygotowanie</h3>
+      <ol class="steps">${d.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+
+      ${d.source_note ? `<div class="provenance"><strong>Skąd te liczby:</strong>
+        ${esc(d.source_note)}</div>` : ''}`;
+
+    view.querySelector('.back').onclick = () => { location.hash = ''; };
+  }
+
+  /** Sum only what the schema counts, so subtotals share per_portion's basis. */
+  function sum(ingredients) {
+    const t = { kcal: 0, protein_g: 0, price_pln: 0 };
+    for (const i of ingredients) {
+      if (exclusion(i)) continue;
+      t.kcal += i.kcal || 0;
+      t.protein_g += i.protein_g || 0;
+      t.price_pln += i.price_pln || 0;
+    }
+    return t;
+  }
+
+  // Every table shares one column layout so the columns line up down the page.
+  const COLS = `<colgroup>
+    <col style="width:32%"><col style="width:10%"><col style="width:11%"><col style="width:14%">
+    <col style="width:11%"><col style="width:12%"><col style="width:10%"></colgroup>`;
+
+  function component(c) {
+    const t = sum(c.ingredients);
+    return `
+      <table class="ing">
+        <caption>${esc(c.name)}</caption>
+        ${COLS}
+        <thead><tr>
+          <th>Składnik</th><th>Ilość</th><th>Do kupienia</th><th>Sklep</th>
+          <th class="num">Cena</th><th class="num">kcal</th><th class="num">Białko</th>
+        </tr></thead>
+        <tbody>${c.ingredients.map(row).join('')}</tbody>
+        <tfoot><tr>
+          <td colspan="4">Razem</td>
+          <td class="num">${fmt.pln(t.price_pln)}</td>
+          <td class="num">${fmt.kcal(t.kcal)}</td>
+          <td class="num">${fmt.gram(t.protein_g)}</td>
+        </tr></tfoot>
+      </table>`;
+  }
+
+  /** Whole dish and per portion side by side, so the header figures are checkable. */
+  function dishTotal(d) {
+    const all = d.components.flatMap(c => c.ingredients);
+    const t = sum(all);
+    const p = d.per_portion;
+    return `
+      <table class="ing total">
+        ${COLS}
+        <tbody>
+          <tr><td colspan="4">Cała potrawa (${fmt.portions(d.portions)})</td>
+            <td class="num">${fmt.pln(t.price_pln)}</td>
+            <td class="num">${fmt.kcal(t.kcal)}</td>
+            <td class="num">${fmt.gram(t.protein_g)}</td></tr>
+          <tr><td colspan="4">Na porcję</td>
+            <td class="num">${fmt.pln(p.price_pln)}</td>
+            <td class="num">${fmt.kcal(p.kcal)}</td>
+            <td class="num">${fmt.gram(p.protein_g)}</td></tr>
+        </tbody>
+      </table>`;
+  }
+
+  function row(i) {
+    const ex = exclusion(i);
+    const buy = i.buy ? `${fmt.num(i.buy.amount)} ${esc(i.buy.unit)}` : '—';
+    const badge = ex
+      ? ` <span class="badge${ex.kind === 'flagged' ? '' : ' plain'}">${ex.label}</span>`
+      : '';
+
+    // A flagged line has no shop, price or nutrition at all, so those columns
+    // collapse — showing 0 would claim it is free. A "do smaku" or optional line
+    // does have a real shop and price and only lacks nutrition, so it keeps them.
+    const cells = ex && ex.kind === 'flagged'
+      ? `<td colspan="3"></td>`
+      : `<td>${fmt.shop(i.shop)}</td>
+         <td class="num">${fmt.pln(i.price_pln)}</td>
+         <td class="num">${fmt.kcal(i.kcal)}${i.nutrition_source === 'reference' ? '*' : ''}</td>`;
+
+    return `
+      <tr class="${ex ? 'excluded' : ''}">
+        <td>${esc(i.name)}${badge}${i.note ? `<span class="note">${esc(i.note)}</span>` : ''}</td>
+        <td>${fmt.num(i.amount)} ${esc(i.unit)}</td>
+        <td>${buy}</td>
+        ${cells}
+        <td class="num">${fmt.gram(i.protein_g)}</td>
+      </tr>`;
+  }
+
+  function legend(d, anyReference) {
+    const bits = [];
+    if (d.flags.includes('ingredient_not_found'))
+      bits.push('Składniki oznaczone <span class="badge">brak w sklepach</span> nie są dostępne ' +
+                'ani w Frisco, ani w Kuchniach Świata — nie mają ceny i nie wchodzą do sumy. ' +
+                'Nie są darmowe, są nieznane.');
+    if (d.components.some(c => c.ingredients.some(i => i.to_taste || i.optional)))
+      bits.push('Składniki <span class="badge plain">do smaku</span> i ' +
+                '<span class="badge plain">opcjonalnie</span> mają cenę, ale nie wchodzą ' +
+                'do sumy kalorii ani do sumy ceny.');
+    if (anyReference)
+      bits.push('* kcal z tabel składu żywności, bo sklep nie podaje wartości odżywczych ' +
+                'dla tego produktu.');
+    if (d.flags.includes('amounts_trimmed'))
+      bits.push('Ilości zostały zmniejszone względem przepisu źródłowego, żeby porcja ' +
+                'mieściła się w celu kalorycznym.');
+    return bits.length ? `<p class="legend">${bits.join(' ')}</p>` : '';
+  }
+
+  boot();
+  </script>
+</body>
+</html>

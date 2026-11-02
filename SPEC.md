@@ -1,3 +1,130 @@
+# Pantry removal and bread consolidation (2026-11-02)
+
+Users may remove an entire pantry ingredient, including empty permanent rows.
+The row action “Usuń” opens a focused confirmation naming the ingredient and the
+number of recorded packs it removes. Removing pantry stock does not remove recipe
+requirements or turn off shopping; explain that in the confirmation. Remove all
+linked product records atomically and stop keeping that ingredient permanently
+visible. Preserve purchasing preferences and explicit aliases: retain its staple
+metadata with listed=false. A later real purchase may appear again as other stock.
+Cancel and failed requests leave data unchanged. Keep compact rows and filters.
+
+Consolidate Chleb żytni, Pieczywo, Pieczywo pełnoziarniste and Pieczywo tostowe into
+one permanent Chleb pełnoziarnisty row, retaining all old names as explicit aliases.
+Update draft recipe bread ingredient names (and the rye-bread dinner title) to match.
+Preserve real products, quantities, other preferences and original lunch recipes.
+
+---
+
+# Photo menu (2026-11-02)
+
+Recipe browsing uses photo cards: three columns on desktop, two on phones.
+Retain original lunch photos. Generate illustrative photos for the 21 draft meals,
+with a small visible Polish “Poglądowe” badge on every illustrative image and a tooltip
+explaining replacement with the eventual recipe photo. Store the asset path and
+illustrative flag by recipe ID in data/recipe_photos.json, separate from recipe status.
+Replacing a photo and setting illustrative=false removes the badge. Keep full recipe
+names, meal-type tabs, draft status and existing detail navigation.
+
+---
+
+# Daily usability refinement (2026-11-01)
+
+Optimize as a compact operational app. Pantry uses aligned rows, direct numeric
+whole-pack edits, persistent search/filter controls, and focused add/edit dialogs.
+Do not change stock units or invent pack sizes. Existing products support corrections
+of name, linked ingredient, pack size, unit, shop and count in one atomic write.
+A first stock entry needs a real product/pack; empty staple definitions are not stock.
+Keep Kup semantics (checked = may buy online), both pantry sections and existing data.
+Avoid full-page disabling or dropping edits during saves. Keep the user's place.
+Reduce introductory chrome in the plan and recipe library. Explain incomplete draft
+status and prevent a dead-end approval action. Keep meals first on mobile.
+
+---
+
+# Current scope — meal library and pantry ownership (2026-11-01)
+
+The user approved the names/ingredient concepts of seven breakfasts, seven shakes
+and seven dinners, as drafts only: quantities and recipes will be supplied later.
+No invented weights, pack sizes, nutrition, prices or stock. Draft meals appear in
+the repeating week, but unknown nutrition/requirements remain incomplete.
+Keep the original six lunch recipes in menu.json and the saved plan.json selection.
+Discard the unrequested September replacement recipes from the active week. Keep
+five saved lunch portions, leaving two days unfilled, rather than inventing lunches.
+Recipes has four tabs: breakfast, shake, lunch, dinner. Original lunch details remain
+available and their saved nutrition is reused without recomputing reference values.
+
+Pantry has persistent staple ingredient rows for breakfast/shake/dinner, and other
+lunch stock. A shared ingredient belongs only to staples. Real products remain in
+items with real pack sizes and whole-pack counts. Staple definitions and explicit
+name aliases live in pantry.json; they are not fabricated product stock. Zero lunch
+stock is hidden (retained on disk for undo), while staple rows remain at zero.
+The pantry checkbox "Kup" defaults to checked (online buying allowed). Unchecking
+it means "I buy it myself". Internally a persistent buy_self preference per ingredient
+excludes it from online cart handoffs
+and shows it on a separate personal-shopping list. It applies to shared ingredients,
+all products linked to them, and survives depletion/replenishment. No fuzzy matching.
+Unlinked products can be explicitly assigned to an ingredient in the pantry UI.
+Changing ownership invalidates an existing cart snapshot. Cart fill and recording
+remain separately triggered; this feature never fills a cart or places an order.
+
+---
+
+# Current scope — repeating full-day planner (2026-09-09)
+
+This section supersedes the lunch-only rules below. The earlier specification remains
+as documentation for the preserved lunch archive and its cart/cooking tools.
+
+## Confirmed intent
+
+One person, male, 20, 185 cm, 80 kg; goal 85 kg; trains 3–4 times/week.
+No dietary restrictions. One fixed Monday–Sunday menu repeats until edited.
+Include breakfast, lunch, dinner, snacks and drinks. Prioritize quick preparation
+and batch cooking. Calculate the planned food only; no actual-intake journal,
+weight journal, automatic weekly generation or calorie calibration algorithm.
+The initial energy target is provisional and editable, calibrated through use.
+
+## R1 — Full-week model and calculations
+
+A separate atomic `data/week.json` contains seven day schedules, recipe definitions,
+profile, provisional targets, approval status and a revision number. Nutrition is
+computed from sourced per-100-g food composition snapshots and edible ingredient
+weights, divided by the recipe yield, multiplied by scheduled portions. There is
+no global 1000-kcal lunch gate. All 7 days count in weekly averages.
+Unknown nutrient values propagate as incomplete; known subtotals are visible but
+must never masquerade as complete totals or a nutrient deficiency diagnosis.
+Reference composition is labelled estimated and linked to its exact record.
+Generic label daily values, when shown, are distinguished from personal goals.
+
+## R2 — Usable local planner
+
+The plan page is the new entry point: seven days, recipes and batch yields, editable
+meal assignments/portions and energy target, daily and weekly nutrition, shopping
+requirements summed across every scheduled meal. Changes persist atomically; stale
+browser writes fail rather than overwrite a newer edit. A draft menu can be reviewed
+and explicitly approved in the app. Editing food or schedule returns it to draft.
+New dishes do not enter the legacy `menu.json`. Old dishes/history remain accessible
+as an archive, but none is selected in the new schedule.
+
+Shopping shows full-week requirements and deducts only pantry items with an explicit
+matching ingredient/unit link. Reserved legacy breakfast targets are not separately
+topped up in this system. Unlinked stock is shown for manual review rather than guessed.
+Store availability and price are unknown until verified; no invented prices. Cart-fill
+and record-cart remain separate explicit actions; no checkout is implemented.
+
+## R3 — Replacement menu draft and verification
+
+Seed a complete new seven-day proposal with sourced nutrition and Polish recipes,
+quick assembly meals and repeated batches. Show its actual calculated energy alongside
+the provisional goal; do not silently scale or claim it meets every nutrient target.
+Offer an explicit approval button. Present micronutrient gaps honestly, including
+missing iodine/biotin data and cooking losses not modelled in raw-ingredient estimates.
+The user chooses the menu; approval is the final reviewable step, not a build blocker.
+
+---
+
+# Historical lunch-only specification
+
 # Meal Planner — Spec
 
 Personal lunch planner, rebuilt from scratch. Local-first: plain JSON files on disk are the single

@@ -5,6 +5,28 @@ description: Fill the Frisco and Kuchnie Świata carts from the current weekly p
 
 # fill-cart
 
+## Current full-week system (2026-09-09) — takes precedence below
+
+When `data/week.json` exists, do not use legacy `data/plan.json` or regenerate lunches.
+Run `python3 scripts/week.py --shopping`. It refuses unapproved draft menus. Its JSON
+is the exact shopping handoff: `shopping_list.lunch` contains ALL meals and drinks,
+not just lunch; `pantry_topup` is deliberately empty. `shop: null` means unverified:
+search Frisco first, then Kuchnie Świata. Do not treat it as unavailable.
+Review `unlinked_pantry` before filling; ask the user about existing unlinked stock
+if needed. Drinking water can be tap water; do not add bottled water unless requested.
+Ingredient amounts are edible grams: preserve the list amount but explain any
+conversion to purchasable fruit with peel or eggs with shells. Never guess product
+nutrition or silently treat a different product as an exact nutrition match.
+
+Keep the returned object as `shopping_snapshot`; stage it in `cart_pending.json`
+alongside `week_revision`, `plan_date` copied from its date, and
+`pantry_before_sha256` (SHA-256 of pantry.json bytes read BEFORE any cart action).
+Use `for: lunch` for every ingredient purchase for compatibility with record-cart.
+Each `bought_against` is the exact full-week ingredient name. A skipped line (including
+tap water) goes in `unfilled` with a reason. The existing no-checkout/no-pantry-write
+rules and browser operational instructions still apply. The legacy list-reading
+step below applies only when week.json is absent.
+
 Fill the online carts from `data/plan.json` → `shopping_list`. The plan gives **names + amounts +
 shop**, never product IDs; **you** choose the concrete product. This is the only place product
 choice happens, and it happens at buy time on purpose — see `SCHEMA.md`.

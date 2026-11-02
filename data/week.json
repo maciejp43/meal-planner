@@ -1,0 +1,1035 @@
+{
+  "schema_version": 1,
+  "revision": 3,
+  "status": "draft",
+  "approved_at": null,
+  "profile": {
+    "age": 20,
+    "height_cm": 185,
+    "weight_kg": 80,
+    "goal_kg": 85
+  },
+  "target_kcal": 3000,
+  "target_note": "Roboczy punkt startowy, nie zweryfikowane zapotrzebowanie. Zmieniaj po obserwacji trendu masy ciała.",
+  "recipes": [
+    {
+      "id": "breakfast-owsianka-nocna-ze-skyrem-bananem-i-maslem-orzechowym",
+      "name": "Owsianka nocna ze skyrem, bananem i masłem orzechowym",
+      "meal_type": "breakfast",
+      "recipe_status": "draft",
+      "yield": null,
+      "active_min": null,
+      "total_min": null,
+      "steps": [],
+      "prep_note": "Szkic — przepis i ilości do uzupełnienia.",
+      "ingredients": [
+        {
+          "name": "Płatki owsiane",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Skyr naturalny",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Banan",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Masło orzechowe",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Cynamon",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        }
+      ]
+    },
+    {
+      "id": "breakfast-jajecznica-na-tostach-z-warzywami",
+      "name": "Jajecznica na tostach z warzywami",
+      "meal_type": "breakfast",
+      "recipe_status": "draft",
+      "yield": null,
+      "active_min": null,
+      "total_min": null,
+      "steps": [],
+      "prep_note": "Szkic — przepis i ilości do uzupełnienia.",
+      "ingredients": [
+        {
+          "name": "Jaja",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Chleb pełnoziarnisty",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Pomidor",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Ogórek",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        }
+      ]
+    },
+    {
+      "id": "breakfast-skyr-z-musli-owocami-jagodowymi-i-orzechami",
+      "name": "Skyr z musli, owocami jagodowymi i orzechami",
+      "meal_type": "breakfast",
+      "recipe_status": "draft",
+      "yield": null,
+      "active_min": null,
+      "total_min": null,
+      "steps": [],
+      "prep_note": "Szkic — przepis i ilości do uzupełnienia.",
+      "ingredients": [
+        {
+          "name": "Skyr naturalny",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Musli",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Owoce jagodowe",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Orzechy włoskie",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        }
+      ]
+    },
+    {
+      "id": "breakfast-twarog-ze-szczypiorkiem-i-rzodkiewka-pieczywo-i-owoc",
+      "name": "Twaróg ze szczypiorkiem i rzodkiewką, pieczywo i owoc",
+      "meal_type": "breakfast",
+      "recipe_status": "draft",
+      "yield": null,
+      "active_min": null,
+      "total_min": null,
+      "steps": [],
+      "prep_note": "Szkic — przepis i ilości do uzupełnienia.",
+      "ingredients": [
+        {
+          "name": "Twaróg",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Szczypiorek",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Rzodkiewka",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Chleb pełnoziarnisty",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Owoc do wyboru",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        }
+      ]
+    },
+    {
+      "id": "breakfast-kanapki-z-hummusem-serem-i-warzywami",
+      "name": "Kanapki z hummusem, serem i warzywami",
+      "meal_type": "breakfast",
+      "recipe_status": "draft",
+      "yield": null,
+      "active_min": null,
+      "total_min": null,
+      "steps": [],
+      "prep_note": "Szkic — przepis i ilości do uzupełnienia.",
+      "ingredients": [
+        {
+          "name": "Chleb pełnoziarnisty",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Hummus",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Ser żółty",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Pomidor",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Ogórek",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        }
+      ]
+    },
+    {
+      "id": "breakfast-wrap-z-kurczakiem-serkiem-i-warzywami",
+      "name": "Wrap z kurczakiem, serkiem i warzywami",
+      "meal_type": "breakfast",
+      "recipe_status": "draft",
+      "yield": null,
+      "active_min": null,
+      "total_min": null,
+      "steps": [],
+      "prep_note": "Szkic — przepis i ilości do uzupełnienia.",
+      "ingredients": [
+        {
+          "name": "Tortilla",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Pierś z kurczaka",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Serek śmietankowy",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Sałata",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Pomidor",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        }
+      ]
+    },
+    {
+      "id": "breakfast-tosty-z-lososiem-wedzonym-i-serkiem-wiejskim",
+      "name": "Tosty z łososiem wędzonym i serkiem wiejskim",
+      "meal_type": "breakfast",
+      "recipe_status": "draft",
+      "yield": null,
+      "active_min": null,
+      "total_min": null,
+      "steps": [],
+      "prep_note": "Szkic — przepis i ilości do uzupełnienia.",
+      "ingredients": [
+        {
+          "name": "Chleb pełnoziarnisty",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Łosoś wędzony",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Serek wiejski",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Ogórek",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Koperek",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        }
+      ]
+    },
+    {
+      "id": "snack-shake-truskawkowo-bananowy",
+      "name": "Shake truskawkowo-bananowy",
+      "meal_type": "snack",
+      "recipe_status": "draft",
+      "yield": null,
+      "active_min": null,
+      "total_min": null,
+      "steps": [],
+      "prep_note": "Szkic — przepis i ilości do uzupełnienia.",
+      "ingredients": [
+        {
+          "name": "Mleko",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Truskawki mrożone",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Banan",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        }
+      ]
+    },
+    {
+      "id": "snack-shake-borowkowo-owsiany",
+      "name": "Shake borówkowo-owsiany",
+      "meal_type": "snack",
+      "recipe_status": "draft",
+      "yield": null,
+      "active_min": null,
+      "total_min": null,
+      "steps": [],
+      "prep_note": "Szkic — przepis i ilości do uzupełnienia.",
+      "ingredients": [
+        {
+          "name": "Mleko",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Borówki mrożone",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Płatki owsiane",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Cynamon",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        }
+      ]
+    },
+    {
+      "id": "snack-shake-mango-limonka",
+      "name": "Shake mango–limonka",
+      "meal_type": "snack",
+      "recipe_status": "draft",
+      "yield": null,
+      "active_min": null,
+      "total_min": null,
+      "steps": [],
+      "prep_note": "Szkic — przepis i ilości do uzupełnienia.",
+      "ingredients": [
+        {
+          "name": "Kefir",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Mango mrożone",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Limonka",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        }
+      ]
+    },
+    {
+      "id": "snack-shake-czekoladowo-bananowy",
+      "name": "Shake czekoladowo-bananowy",
+      "meal_type": "snack",
+      "recipe_status": "draft",
+      "yield": null,
+      "active_min": null,
+      "total_min": null,
+      "steps": [],
+      "prep_note": "Szkic — przepis i ilości do uzupełnienia.",
+      "ingredients": [
+        {
+          "name": "Mleko",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Banan",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Kakao",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Masło orzechowe",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        }
+      ]
+    },
+    {
+      "id": "snack-shake-malinowo-waniliowy",
+      "name": "Shake malinowo-waniliowy",
+      "meal_type": "snack",
+      "recipe_status": "draft",
+      "yield": null,
+      "active_min": null,
+      "total_min": null,
+      "steps": [],
+      "prep_note": "Szkic — przepis i ilości do uzupełnienia.",
+      "ingredients": [
+        {
+          "name": "Mleko",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Maliny mrożone",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Banan",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Wanilia",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        }
+      ]
+    },
+    {
+      "id": "snack-shake-ananasowo-kokosowy",
+      "name": "Shake ananasowo-kokosowy",
+      "meal_type": "snack",
+      "recipe_status": "draft",
+      "yield": null,
+      "active_min": null,
+      "total_min": null,
+      "steps": [],
+      "prep_note": "Szkic — przepis i ilości do uzupełnienia.",
+      "ingredients": [
+        {
+          "name": "Mleko",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Ananas mrożony",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Mleczko kokosowe",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        }
+      ]
+    },
+    {
+      "id": "snack-shake-bananowy-z-maslem-orzechowym",
+      "name": "Shake bananowy z masłem orzechowym",
+      "meal_type": "snack",
+      "recipe_status": "draft",
+      "yield": null,
+      "active_min": null,
+      "total_min": null,
+      "steps": [],
+      "prep_note": "Szkic — przepis i ilości do uzupełnienia.",
+      "ingredients": [
+        {
+          "name": "Mleko",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Banan",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Masło orzechowe",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Płatki owsiane",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        }
+      ]
+    },
+    {
+      "id": "dinner-wrap-z-kurczakiem-i-sosem-jogurtowo-czosnkowym",
+      "name": "Wrap z kurczakiem i sosem jogurtowo-czosnkowym",
+      "meal_type": "dinner",
+      "recipe_status": "draft",
+      "yield": null,
+      "active_min": null,
+      "total_min": null,
+      "steps": [],
+      "prep_note": "Szkic — przepis i ilości do uzupełnienia.",
+      "ingredients": [
+        {
+          "name": "Tortilla",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Pierś z kurczaka",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Sałata",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Pomidor",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Jogurt naturalny",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Czosnek",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        }
+      ]
+    },
+    {
+      "id": "dinner-serek-wiejski-z-chlebem-zytnim-i-warzywami",
+      "name": "Serek wiejski z chlebem pełnoziarnistym i warzywami",
+      "meal_type": "dinner",
+      "recipe_status": "draft",
+      "yield": null,
+      "active_min": null,
+      "total_min": null,
+      "steps": [],
+      "prep_note": "Szkic — przepis i ilości do uzupełnienia.",
+      "ingredients": [
+        {
+          "name": "Serek wiejski",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Chleb pełnoziarnisty",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Pomidorki koktajlowe",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Ogórek",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        }
+      ]
+    },
+    {
+      "id": "dinner-skyr-z-bananem-owocami-platkami-i-maslem-orzechowym",
+      "name": "Skyr z bananem, owocami, płatkami i masłem orzechowym",
+      "meal_type": "dinner",
+      "recipe_status": "draft",
+      "yield": null,
+      "active_min": null,
+      "total_min": null,
+      "steps": [],
+      "prep_note": "Szkic — przepis i ilości do uzupełnienia.",
+      "ingredients": [
+        {
+          "name": "Skyr naturalny",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Banan",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Owoce jagodowe",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Płatki owsiane",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Masło orzechowe",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        }
+      ]
+    },
+    {
+      "id": "dinner-salatka-z-tunczykiem-i-biala-fasola-pieczywo",
+      "name": "Sałatka z tuńczykiem i białą fasolą, pieczywo",
+      "meal_type": "dinner",
+      "recipe_status": "draft",
+      "yield": null,
+      "active_min": null,
+      "total_min": null,
+      "steps": [],
+      "prep_note": "Szkic — przepis i ilości do uzupełnienia.",
+      "ingredients": [
+        {
+          "name": "Tuńczyk w puszce",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Biała fasola w puszce",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Pomidor",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Ogórek",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Oliwa z oliwek",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Chleb pełnoziarnisty",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        }
+      ]
+    },
+    {
+      "id": "dinner-kanapki-z-hummusem-i-warzywami",
+      "name": "Kanapki z hummusem i warzywami",
+      "meal_type": "dinner",
+      "recipe_status": "draft",
+      "yield": null,
+      "active_min": null,
+      "total_min": null,
+      "steps": [],
+      "prep_note": "Szkic — przepis i ilości do uzupełnienia.",
+      "ingredients": [
+        {
+          "name": "Chleb pełnoziarnisty",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Hummus",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Pomidor",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Ogórek",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Rukola",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        }
+      ]
+    },
+    {
+      "id": "dinner-kanapki-z-mozzarella-pomidorem-i-pesto",
+      "name": "Kanapki z mozzarellą, pomidorem i pesto",
+      "meal_type": "dinner",
+      "recipe_status": "draft",
+      "yield": null,
+      "active_min": null,
+      "total_min": null,
+      "steps": [],
+      "prep_note": "Szkic — przepis i ilości do uzupełnienia.",
+      "ingredients": [
+        {
+          "name": "Chleb pełnoziarnisty",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Mozzarella",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Pomidor",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Pesto",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        }
+      ]
+    },
+    {
+      "id": "dinner-jogurt-z-jablkiem-cynamonem-orzechami-i-musli",
+      "name": "Jogurt z jabłkiem, cynamonem, orzechami i musli",
+      "meal_type": "dinner",
+      "recipe_status": "draft",
+      "yield": null,
+      "active_min": null,
+      "total_min": null,
+      "steps": [],
+      "prep_note": "Szkic — przepis i ilości do uzupełnienia.",
+      "ingredients": [
+        {
+          "name": "Jogurt naturalny",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Jabłko",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Cynamon",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Orzechy włoskie",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        },
+        {
+          "name": "Musli",
+          "grams": null,
+          "food_id": null,
+          "shop": null
+        }
+      ]
+    },
+    {
+      "id": "chili-con-carne",
+      "name": "Chili con carne z ryżem",
+      "meal_type": "lunch",
+      "legacy_dish_id": "chili-con-carne",
+      "yield": 2
+    },
+    {
+      "id": "chicken-tikka-air-fryer",
+      "name": "Kurczak tikka z frytkownicy powietrznej",
+      "meal_type": "lunch",
+      "legacy_dish_id": "chicken-tikka-air-fryer",
+      "yield": 2
+    },
+    {
+      "id": "losos-smazony-z-ziemniakami",
+      "name": "Łosoś smażony z ziemniakami i sałatką",
+      "meal_type": "lunch",
+      "legacy_dish_id": "losos-smazony-z-ziemniakami",
+      "yield": 1
+    },
+    {
+      "id": "mapo-tofu",
+      "name": "Mapo tofu z ryżem",
+      "meal_type": "lunch",
+      "legacy_dish_id": "mapo-tofu",
+      "yield": 2
+    },
+    {
+      "id": "kung-pao-chicken",
+      "name": "Kurczak Kung Pao z ryżem",
+      "meal_type": "lunch",
+      "legacy_dish_id": "kung-pao-chicken",
+      "yield": 2
+    },
+    {
+      "id": "gochujang-chicken",
+      "name": "Sticky Gochujang Chicken",
+      "meal_type": "lunch",
+      "legacy_dish_id": "gochujang-chicken",
+      "yield": 2
+    }
+  ],
+  "days": [
+    [
+      {
+        "slot": "breakfast",
+        "recipe_id": "breakfast-owsianka-nocna-ze-skyrem-bananem-i-maslem-orzechowym",
+        "servings": 1
+      },
+      {
+        "slot": "lunch",
+        "recipe_id": "gochujang-chicken",
+        "servings": 1
+      },
+      {
+        "slot": "snack",
+        "recipe_id": "snack-shake-truskawkowo-bananowy",
+        "servings": 1
+      },
+      {
+        "slot": "dinner",
+        "recipe_id": "dinner-wrap-z-kurczakiem-i-sosem-jogurtowo-czosnkowym",
+        "servings": 1
+      }
+    ],
+    [
+      {
+        "slot": "breakfast",
+        "recipe_id": "breakfast-jajecznica-na-tostach-z-warzywami",
+        "servings": 1
+      },
+      {
+        "slot": "lunch",
+        "recipe_id": "gochujang-chicken",
+        "servings": 1
+      },
+      {
+        "slot": "snack",
+        "recipe_id": "snack-shake-borowkowo-owsiany",
+        "servings": 1
+      },
+      {
+        "slot": "dinner",
+        "recipe_id": "dinner-serek-wiejski-z-chlebem-zytnim-i-warzywami",
+        "servings": 1
+      }
+    ],
+    [
+      {
+        "slot": "breakfast",
+        "recipe_id": "breakfast-skyr-z-musli-owocami-jagodowymi-i-orzechami",
+        "servings": 1
+      },
+      {
+        "slot": "lunch",
+        "recipe_id": "losos-smazony-z-ziemniakami",
+        "servings": 1
+      },
+      {
+        "slot": "snack",
+        "recipe_id": "snack-shake-mango-limonka",
+        "servings": 1
+      },
+      {
+        "slot": "dinner",
+        "recipe_id": "dinner-skyr-z-bananem-owocami-platkami-i-maslem-orzechowym",
+        "servings": 1
+      }
+    ],
+    [
+      {
+        "slot": "breakfast",
+        "recipe_id": "breakfast-twarog-ze-szczypiorkiem-i-rzodkiewka-pieczywo-i-owoc",
+        "servings": 1
+      },
+      {
+        "slot": "lunch",
+        "recipe_id": "mapo-tofu",
+        "servings": 1
+      },
+      {
+        "slot": "snack",
+        "recipe_id": "snack-shake-czekoladowo-bananowy",
+        "servings": 1
+      },
+      {
+        "slot": "dinner",
+        "recipe_id": "dinner-salatka-z-tunczykiem-i-biala-fasola-pieczywo",
+        "servings": 1
+      }
+    ],
+    [
+      {
+        "slot": "breakfast",
+        "recipe_id": "breakfast-kanapki-z-hummusem-serem-i-warzywami",
+        "servings": 1
+      },
+      {
+        "slot": "lunch",
+        "recipe_id": "mapo-tofu",
+        "servings": 1
+      },
+      {
+        "slot": "snack",
+        "recipe_id": "snack-shake-malinowo-waniliowy",
+        "servings": 1
+      },
+      {
+        "slot": "dinner",
+        "recipe_id": "dinner-kanapki-z-hummusem-i-warzywami",
+        "servings": 1
+      }
+    ],
+    [
+      {
+        "slot": "breakfast",
+        "recipe_id": "breakfast-wrap-z-kurczakiem-serkiem-i-warzywami",
+        "servings": 1
+      },
+      {
+        "slot": "snack",
+        "recipe_id": "snack-shake-ananasowo-kokosowy",
+        "servings": 1
+      },
+      {
+        "slot": "dinner",
+        "recipe_id": "dinner-kanapki-z-mozzarella-pomidorem-i-pesto",
+        "servings": 1
+      }
+    ],
+    [
+      {
+        "slot": "breakfast",
+        "recipe_id": "breakfast-tosty-z-lososiem-wedzonym-i-serkiem-wiejskim",
+        "servings": 1
+      },
+      {
+        "slot": "snack",
+        "recipe_id": "snack-shake-bananowy-z-maslem-orzechowym",
+        "servings": 1
+      },
+      {
+        "slot": "dinner",
+        "recipe_id": "dinner-jogurt-z-jablkiem-cynamonem-orzechami-i-musli",
+        "servings": 1
+      }
+    ]
+  ]
+}

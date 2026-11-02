@@ -14,3 +14,11 @@ __pycache__/
 .DS_Store
 .idea/
 .vscode/
+
+# Hosted deployment credentials and local configuration
+.vercel/
+.env.*
+!.env.example
+
+# Transient, explicitly staged shopping cart; not deployment seed data
+data/cart_pending.json

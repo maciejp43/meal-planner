@@ -1,3 +1,105 @@
+# Pantry list removal (2026-11-02)
+
+A staple may include `listed: false` after explicit removal. Omitted/true keeps the
+permanent zero-stock row. The definition and aliases still canonicalize recipe and
+shopping names, and purchasing preferences remain. `POST /api/pantry/remove-ingredient`
+with `{name}` deletes all matching stock records and sets listed=false in one atomic
+pantry write. Later real stock for that ingredient is visible among other supplies.
+Recipe saves must not automatically relist removed definitions.
+
+---
+
+# Meal library / pantry additions (2026-11-01)
+
+`week.json.recipes` now supports `meal_type` (`breakfast`, `snack` for shakes,
+`lunch`, `dinner`) and `recipe_status: "draft"`. Drafts have ingredient names with
+`grams: null`, `food_id: null`, no fabricated yield/times/instructions. All nutrients
+and required shopping totals remain unknown until the recipe is completed.
+`legacy_dish_id` references an unchanged dish in `menu.json`: saved kcal/protein
+and original buying quantities are read live. Other nutrients stay unknown.
+The first five lunch slots preserve the saved lunch selection; weekends are empty.
+
+`pantry.json.staples` holds persistent `{id, name, aliases}` ingredient definitions,
+not product stock. Aliases are explicit equivalences, never fuzzy matches or unit
+conversions. `items` remains actual products with whole-pack quantities. Grouping
+uses `bought_against`; the same shared ingredient appears only in staples. Zero
+lunch items remain on disk for undo but are omitted from the visible lunch group.
+`purchase_preferences` maps canonical ingredient names to `true` (buy myself) or
+`false` (online). The preference survives depletion and replenishment. New stock
+can be recorded through the pantry form with actual name/pack size/unit; unknown
+stock is not automatically created from a recipe ingredient.
+
+`GET /api/pantry` returns the document and grouped view. New write endpoints:
+`/api/pantry/preference` (`name`, boolean `buy_self`), `/api/pantry/link` (`id`,
+`ingredient`). Existing add/qty endpoints remain. All writes are atomic.
+
+Full-week shopping includes `buy_self`, `missing`, and `known_amount`; `amount`
+and `buy` are null when a draft contributes unknown requirements for that ingredient.
+The approved cart handoff excludes self-buy lines from `shopping_list.lunch` and
+exposes them under `shopping_list.personal`. Partial draft plans are not exportable.
+The legacy lunch generator also respects preferences and shares stock for the new
+pantry format. Old fixture data without `staples` keeps historical reserved rules.
+
+---
+
+# Current full-week data (2026-09-09)
+
+## `data/week.json`
+
+Atomic source of truth for the repeating template, independent of calendar dates.
+`schema_version: 1`, integer `revision`, `status: draft|approved`, `approved_at`,
+`profile` (weight_kg, goal_kg, age, height_cm), provisional `target_kcal`, `recipes`,
+and `days` (exactly seven arrays, Monday first).
+Each day entry is `{slot, recipe_id, servings}`; servings is positive and may be fractional.
+Slots are breakfast, lunch, dinner, snack, drink; multiple snacks/drinks are supported.
+Recipes have `id`, Polish `name`, integer `yield`, `active_min`, `total_min`,
+`steps`, `prep_note`, and `ingredients`. Each ingredient has its Polish name,
+`grams` of the edible portion in the reference food's stated form, `food_id`
+(the nutrition reference, NOT a shopping product ID), and a nullable verified `shop`.
+`null` shop means not checked, NOT unavailable. No price is invented.
+
+## `data/nutrition_foods.json`
+
+Snapshot of selected USDA SR Legacy rows. Dataset URL and retrieval date are saved.
+`foods` maps FDC IDs to name, exact English source description, `source_url`,
+`nutrition_source: reference`, `nutrients` per 100 g and original `source_rows`.
+Missing nutrients are null. Units and nutrient IDs are declared in `scripts/week.py`.
+No IU/RAE or mg/µg conversion is implicit. Niacin is not presented as NE.
+These are food-composition references, not a remembered shop-product mapping.
+
+## Calculation and API
+
+`GET /api/week` reads disk fresh and returns `document`, `summary`, `foods`, and
+nutrient metadata. Each nutrient result carries `known` (unrounded known subtotal),
+`missing` (number of missing contributions), `value` (null unless complete).
+Recipe totals = sum(grams / 100 × reference) / yield × scheduled servings.
+Weekly averages always divide by seven. Empty days and missing sources are incomplete;
+a day missing a main meal is labelled as an incomplete schedule even if entered foods
+have complete nutrient data. Totals describe planned intake, never actual consumption.
+
+`POST /api/week/save` takes `{document}`. It validates the entire document and compares
+revision under a lock before atomic replacement. Every edit returns to draft and
+increments revision. `POST /api/week/approve` takes `{revision}`; it requires all main
+meals and complete calorie data, then approves only that reviewed revision. No pantry
+or legacy menu/plan writes occur. `--data-dir` on the server isolates API data for checks.
+
+## Cart handoff
+
+`python3 scripts/week.py --shopping` reads an approved template and prints a fresh
+full-week shopping handoff. It writes nothing. It includes `week_revision`, current
+`date`, and the legacy-compatible `shopping_list` envelope. The `lunch` key now covers
+ALL meals; `pantry_topup` is empty. `shop: null` means search Frisco first, not unavailable.
+Do not buy drinking water automatically when the user has tap water. Edible weights
+must be converted to purchasable whole fruit/eggs with that conversion stated at fill.
+Staged carts from this system carry `week_revision` and `shopping_snapshot` (the exact
+handoff used); `for: lunch` is retained for compatible ingredient recording.
+`bought_against` must exactly match the new ingredient name. Record-cart stays separate.
+Legacy pending carts without week_revision still use the historical plan below.
+
+---
+
+# Historical lunch-only schemas
+
 # Data schemas
 
 The shape of every file under `data/`. `SPEC.md` says what we're building; this says how it is

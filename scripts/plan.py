@@ -27,6 +27,7 @@ The rules this file exists to get right, from SPEC.md and VERIFIER.md:
   on the list, covered by the pantry, or flagged as unavailable.
 """
 
+import pantry_model
 import argparse
 import json
 import os
@@ -212,6 +213,31 @@ def _available(pantry, name, unit):
 
 def shopping_list(dishes, pantry):
     """Split every planned ingredient into buy / covered / unavailable."""
+    if 'staples' in pantry:
+        # Shared ingredients use one stock pool, across all explicit aliases.
+        grouped = {}
+        for line in _ingredient_lines(dishes):
+            if line.pop('_optional'):
+                line['optional'] = True
+            name = pantry_model.key_for(pantry, line['name'])
+            key = (name, line['unit'])
+            if key not in grouped:
+                grouped[key] = {**line, 'name': name, 'amount': 0}
+            grouped[key]['amount'] += line['amount']
+        pools = pantry_model.stock(pantry)
+        result = {'lunch': [], 'personal': [], 'covered': [], 'unavailable': [], 'pantry_topup': []}
+        for key, line in sorted(grouped.items()):
+            flagged = line.pop('_flagged')
+            covered = min(line['amount'], pools.get(key, 0))
+            pools[key] = pools.get(key, 0) - covered
+            need = round(line['amount'] - covered, 2)
+            if need <= 0:
+                result['covered'].append(line)
+                continue
+            line['amount'] = need
+            target = 'personal' if pantry_model.buy_self(pantry, line['name']) else 'unavailable' if flagged else 'lunch'
+            result[target].append(line)
+        return result
     to_buy, covered, unavailable = [], [], []
 
     for line in sorted(_ingredient_lines(dishes), key=lambda l: l["name"].lower()):
@@ -251,7 +277,10 @@ def shopping_list(dishes, pantry):
                 "shop": item.get("shop"),
             })
 
+    personal = [l for l in to_buy if pantry_model.buy_self(pantry, l['name'])]
+    to_buy = [l for l in to_buy if not pantry_model.buy_self(pantry, l['name'])]
     return {
+        "personal": personal,
         "lunch": to_buy,
         "pantry_topup": topup,
         "covered": covered,
