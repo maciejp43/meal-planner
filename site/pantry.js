@@ -264,7 +264,7 @@ async function productEditor(id = null, ingredient = '') {
     <label class="field">Jednostka<select name="pack_unit">${['g', 'ml', 'szt'].map(unit => `<option ${item?.pack_unit === unit ? 'selected' : ''}>${unit}</option>`).join('')}</select></label>
     <label class="field">Liczba opakowań<input name="qty" type="number" min="0" step="1" inputmode="numeric" required value="${item?.qty ?? 1}"></label></div>
     <p class="form-hint">Np. 2 opakowania po 450 g. Dla produktów luzem podaj masę całej kupionej porcji i 1 opakowanie.</p>
-    <label class="field">Sklep<select name="shop"><option value="">Inny / nie zapisano</option><option value="frisco">Frisco</option><option value="kuchnie_swiata">Kuchnie Świata</option></select></label>
+    <label class="field">Sklep<select name="shop"><option value="">Inny / nie zapisano</option><option value="frisco">Frisco</option><option value="kuchnie_swiata">Kuchnie Świata</option>${item?.shop && !['frisco','kuchnie_swiata'].includes(item.shop)?`<option value="${esc(item.shop)}">${esc(item.shop)}</option>`:''}</select></label>
     <p class="form-error" role="alert"></p><div class="actions"><button type="button" id="cancel-stock">Anuluj</button><button class="primary" id="save-stock">${item ? 'Zapisz zmiany' : 'Dodaj zapas'}</button></div></form>`;
   modal.querySelector('[name=shop]').value = item?.shop || '';
   modal.querySelector('#close-stock').onclick = modal.querySelector('#cancel-stock').onclick = () => { if (!modalSaving) modal.close(); };

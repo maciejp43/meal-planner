@@ -216,7 +216,7 @@ def pantry_edit(body):
     fields['qty'] = as_int(require(body, 'qty'), 'Liczba opakowań', minimum=0)
     fields['pack_unit'] = require(body, 'pack_unit')
     fields['shop'] = body.get('shop')
-    if fields['pack_unit'] not in PACK_UNITS or fields['shop'] not in SHOPS:
+    if fields['pack_unit'] not in PACK_UNITS or (fields['shop'] not in SHOPS and fields['shop'] != item.get('shop')):
         raise ApiError('Wybierz prawidłową jednostkę i sklep.')
     old_name = item.get('bought_against') or item['name']
     fields['bought_against'] = pantry_model.key_for(pantry, fields['bought_against'])

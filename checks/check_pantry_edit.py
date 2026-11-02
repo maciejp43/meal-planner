@@ -46,6 +46,12 @@ def main():
             assert view['staples'][0]['buy_self']
             serve.pantry_edit({**payload,'qty':4})
             assert json.loads(path.read_text())['items'][0]['qty']==4
+            custom = json.loads(path.read_text())
+            custom['items'][0].update(shop='Biedronka',remaining=3700)
+            serve.write_json(path,custom)
+            serve.pantry_edit({**payload,'qty':4,'name':'Poprawiona nazwa','shop':'Biedronka'})
+            saved = json.loads(path.read_text())['items'][0]
+            assert saved['shop']=='Biedronka' and saved['remaining']==3700
             assert not list(serve.DATA.glob('*.tmp'))
         finally:serve.DATA=old_data
     print('OK: product corrections preserve identity/preferences; invalid fields never write; zero/refill persists.')
