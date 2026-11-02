@@ -12,7 +12,10 @@ show the value once to its owner. Browser Google authentication remains supporte
 Every mutation needs instruction version, state version and a unique request ID.
 Commit the request result, audit event and stock changes in one transaction; replay
 identical requests, reject reused IDs with different bodies, stale state and outdated
-instructions. No mutation from shopping previews. Missing nutrition never blocks
+instructions. No mutation from shopping previews. User-confirmed ingredient amounts and recipe
+yield can be stored per plan entry (or supplied for ad-hoc cooking), so answers to
+missing-quantity questions are reusable without editing base recipes. Unconfirmed
+quantity overrides are rejected; completed entries cannot change their amounts. Missing nutrition never blocks
 shopping. Unknown amounts, unresolved alternatives and incompatible units are explicit
 blockers per ingredient. Keep personal-shopping requirements separate.
 

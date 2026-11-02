@@ -102,6 +102,23 @@ def entry(docs, raw):
     for k, v in choices.items():
         if k not in allowed or v not in allowed[k]: fail('invalid_choice', 'Zamiennik nie jest dopuszczony w przepisie.', details={'ingredient': k, 'allowed': allowed.get(k)}, ask_user=True)
     result = dict(id=eid, date=iso_day(raw.get('date')), slot=text(raw.get('slot'), 'rodzaj posiłku', 60), recipe_id=rid, servings=number(raw.get('servings'), 'porcje', .01), choices=copy.deepcopy(choices))
+    amounts = raw.get('ingredient_amounts', {})
+    if not isinstance(amounts, dict): fail('invalid_input', 'ingredient_amounts musi być obiektem.')
+    if amounts or raw.get('recipe_servings') is not None:
+        if raw.get('quantities_confirmed_by_user') is not True:
+            fail('confirmation_required', 'Najpierw ustal ilości z użytkownikiem.', ask_user=True)
+        ingredients = {i['name']: i for i in recipe(docs, rid)['ingredients']}
+        for name, value in amounts.items():
+            if name not in ingredients or not isinstance(value, dict): fail('unknown_ingredient', 'Korekta ilości musi dotyczyć składnika z przepisu.', ask_user=True)
+            number(value.get('amount'), 'ilość składnika', .001)
+            if value.get('unit') not in UNITS: fail('unit_mismatch', 'Podaj g, ml lub szt.', ask_user=True)
+            original = ingredients[name]
+            if original.get('amount') is not None and value['unit'] != original['unit']:
+                fail('unit_mismatch', 'Nie zmieniaj jednostki znanej ilości bez przeliczenia przepisu.', ask_user=True)
+        result['ingredient_amounts'] = {name: {'amount': value['amount'], 'unit': value['unit']} for name,value in amounts.items()}
+        result['quantities_confirmed_by_user'] = True
+        if raw.get('recipe_servings') is not None:
+            result['recipe_servings'] = number(raw['recipe_servings'], 'liczba porcji przepisu', .01)
     if raw.get('source_batch_id'):
         bid = text(raw['source_batch_id'], 'source_batch_id', 100)
         batch = state(docs)['batches'].get(bid)
@@ -120,9 +137,11 @@ def plan(docs, raw):
 
 def requirements(docs, e):
     r = recipe(docs, e['recipe_id']); lines = []; blockers = []
-    if not r['servings_per_recipe']:
+    recipe_servings = e.get('recipe_servings', r['servings_per_recipe'])
+    if not recipe_servings:
         return [], [dict(code='missing_yield', recipe_id=r['id'], entry_id=e['id'], question=f"Na ile porcji jest przepis {r['name']}?")]
-    for i in r['ingredients']:
+    for original in r['ingredients']:
+        i = {**original, **e.get('ingredient_amounts', {}).get(original['name'], {})}
         name = i['name']; amount = i.get('amount'); unit = i.get('unit')
         if i.get('choices'):
             name = e.get('choices', {}).get(name)
@@ -134,7 +153,7 @@ def requirements(docs, e):
             blockers.append(dict(code='missing_quantity', recipe_id=r['id'], entry_id=e['id'], ingredient=name, unit=unit, question=f'Jaką ilość składnika {name} zawiera przepis?'))
             lines.append(dict(name=name, unit=unit if unit in UNITS else None, amount=None))
             continue
-        lines.append(dict(name=name, unit=unit, amount=amount / r['servings_per_recipe'] * e['servings']))
+        lines.append(dict(name=name, unit=unit, amount=amount / recipe_servings * e['servings']))
     return lines, blockers
 
 
@@ -146,7 +165,7 @@ def shopping(docs, proposed):
         previous = next((x for x in persisted.get('entries', []) if x['id'] == e['id']), None)
         if previous and previous.get('status') in ('cooked', 'eaten'):
             # Do not trust client status flags or allow a changed meal to inherit completion.
-            if any(previous.get(k) != e.get(k) for k in ('recipe_id', 'servings', 'date', 'choices', 'source_batch_id')):
+            if any(previous.get(k) != e.get(k) for k in ('recipe_id', 'servings', 'date', 'choices', 'source_batch_id', 'ingredient_amounts', 'recipe_servings')):
                 fail('completed_entry_changed', 'Ugotowanego posiłku nie można zastąpić bez cofnięcia zdarzenia.', 409, ask_user=True)
             continue
         if e.get('source_batch_id'):
@@ -215,7 +234,7 @@ def cooking_preview(docs, body):
         e = copy.deepcopy(e)
         if 'servings' in body and body['servings'] != e['servings']: fail('servings_conflict', 'Najpierw popraw liczbę porcji w planie.', 409, ask_user=True)
     else:
-        e = entry(docs, dict(id='ad-hoc', date=body.get('date', today()), slot='meal', recipe_id=body.get('recipe_id'), servings=body.get('servings'), choices=body.get('choices', {})))
+        e = entry(docs, dict(id='ad-hoc', date=body.get('date', today()), slot='meal', recipe_id=body.get('recipe_id'), servings=body.get('servings'), choices=body.get('choices', {}), ingredient_amounts=body.get('ingredient_amounts', {}), recipe_servings=body.get('recipe_servings'), quantities_confirmed_by_user=body.get('quantities_confirmed_by_user')))
     lines, blockers = requirements(docs, e); need = {}
     for i in lines:
         if i['amount'] is not None:
@@ -261,7 +280,7 @@ def apply_action(docs, path, body, event_id):
             for old in previous['entries']:
                 if old.get('status') in ('cooked', 'eaten'):
                     new = next((e for e in p['entries'] if e['id'] == old['id']), None)
-                    if not new or any(new.get(k) != old.get(k) for k in ('recipe_id', 'servings', 'date', 'choices', 'source_batch_id')):
+                    if not new or any(new.get(k) != old.get(k) for k in ('recipe_id', 'servings', 'date', 'choices', 'source_batch_id', 'ingredient_amounts', 'recipe_servings')):
                         fail('completed_entry_changed', 'Nie zmieniaj ugotowanego posiłku bez cofnięcia zdarzenia.', 409, ask_user=True)
                     new.update({k: old[k] for k in ('status', 'batch_id') if k in old})
         reserved = {}
@@ -310,7 +329,7 @@ def apply_action(docs, path, body, event_id):
                 if take: set_remaining(item, P.remaining(item) - take)
                 if left <= 1e-8: break
         e = preview['entry']; r = recipe(docs, e['recipe_id'])
-        batch = dict(id=event_id, recipe_id=e['recipe_id'], name=r['name'], remaining_servings=e['servings'], prepared_servings=e['servings'], prepared_at=timestamp(), recipe_snapshot=r, choices=e['choices'])
+        batch = dict(id=event_id, recipe_id=e['recipe_id'], name=r['name'], remaining_servings=e['servings'], prepared_servings=e['servings'], prepared_at=timestamp(), recipe_snapshot=r, choices=e['choices'], ingredient_amounts=e.get('ingredient_amounts', {}), recipe_servings=e.get('recipe_servings', r['servings_per_recipe']))
         s['batches'][event_id] = batch
         if body.get('plan_id'):
             saved = next(x for x in s['plans'][body['plan_id']]['entries'] if x['id'] == body['entry_id'])
@@ -422,7 +441,7 @@ def contract():
         'read': ['GET /context', 'GET /meals', 'GET /recipes/{recipe_id}', 'GET /pantry', 'GET /plans', 'GET /plans/{plan_id}', 'GET /template?start=YYYY-MM-DD&days=4', 'GET /batches', 'GET /orders', 'GET /events'],
         'common_write_fields': {'instruction_version': 'from context', 'state_version': 'from latest read/preview', 'request_id': 'UUID; reuse exact payload on retry'},
         'types': {
-            'entry': {'id': 'unique within plan', 'date': 'YYYY-MM-DD', 'slot': 'breakfast/snack/lunch/dinner or other label', 'recipe_id': 'from meals', 'servings': 'positive number', 'choices': {'exact recipe ingredient name': 'one permitted alternative'}, 'source_batch_id': 'optional existing prepared batch'},
+            'entry': {'id': 'unique within plan', 'date': 'YYYY-MM-DD', 'slot': 'breakfast/snack/lunch/dinner or other label', 'recipe_id': 'from meals', 'servings': 'positive number', 'choices': {'exact recipe ingredient name': 'one permitted alternative'}, 'source_batch_id': 'optional existing prepared batch', 'ingredient_amounts': 'optional {exact recipe ingredient name: {amount:number, unit:g/ml/szt}} for user-resolved missing amounts or actual quantities; amounts are for the whole recipe yield', 'recipe_servings': 'optional user-confirmed yield for those quantities', 'quantities_confirmed_by_user': 'must be true when supplying ingredient_amounts or recipe_servings; retain when reusing confirmed quantities'},
             'plan': {'id': 'stable plan ID', 'name': 'display name', 'entries': 'list of entry; any duration/subset, empty allowed'},
             'product': {'product': 'actual product name and form', 'ingredient': 'exact ingredient name or explicit pantry alias; no fuzzy substitutions', 'pack_size': 'positive number in pack_unit', 'pack_unit': 'g/ml/szt', 'packs': 'positive integer', 'shop': 'actual shop'},
         },
@@ -433,7 +452,7 @@ def contract():
             '/orders/record': {'order_id': 'actual unique order reference', 'items': 'product[]', 'confirmed_by_user': True},
             '/orders/cancel': {'order_id': 'pending order reference; records cancellation, does not cancel at the store', 'confirmed_by_user': True},
             '/purchases/record': {'items': 'actual received product[]', 'confirmed_by_user': True, 'order_id': 'optional pending order reference', 'remaining_order_items': 'required with order_id: still pending product[], [] if none'},
-            '/cooking/record': {'plan_id': 'saved plan ID', 'entry_id': 'saved entry ID; OR recipe_id + servings + choices for ad-hoc cooking'},
+            '/cooking/record': {'plan_id': 'saved plan ID', 'entry_id': 'saved entry ID; OR recipe_id + servings + choices for ad-hoc cooking', 'ad_hoc_amounts': 'ad-hoc cooking also accepts ingredient_amounts, recipe_servings, quantities_confirmed_by_user with the same meaning as entry'},
             '/meals/eat': {'plan_id': 'with entry_id; OR batch_id with servings'},
             '/pantry/adjust': {'item_id': 'pantry product ID', 'remaining': 'new absolute amount', 'unit': 'same unit as product', 'reason': 'user-provided correction/waste reason'},
             '/events/undo': {'event_id': 'event to reverse; rejects later conflicting changes'},

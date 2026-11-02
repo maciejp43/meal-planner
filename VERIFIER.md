@@ -12,7 +12,10 @@ show the value once to its owner. Browser Google authentication remains supporte
 Every mutation needs instruction version, state version and a unique request ID.
 Commit the request result, audit event and stock changes in one transaction; replay
 identical requests, reject reused IDs with different bodies, stale state and outdated
-instructions. No mutation from shopping previews. Missing nutrition never blocks
+instructions. No mutation from shopping previews. User-confirmed ingredient amounts and recipe
+yield can be stored per plan entry (or supplied for ad-hoc cooking), so answers to
+missing-quantity questions are reusable without editing base recipes. Unconfirmed
+quantity overrides are rejected; completed entries cannot change their amounts. Missing nutrition never blocks
 shopping. Unknown amounts, unresolved alternatives and incompatible units are explicit
 blockers per ingredient. Keep personal-shopping requirements separate.
 
@@ -37,7 +40,11 @@ flow, concurrent identical receipt requests, revocation, scope restrictions, sta
 writes, rollback, partial packs, leftovers and undo. Desktop and 320px browser checks
 pass; a 469.5 g correction persists after reload, key creation is masked and revocation
 removes access. The initial rejected-request connection reset was resolved by explicit
-Content-Length response framing. Production read-only smoke check follows deployment.
+Content-Length response framing. Production read-only smoke check passes: authenticated context, meal index, recipe
+details and six-day shopping preview return 200; anonymous agent access returns 401.
+User-confirmed plan quantities and yield also pass save/cook tests without changing
+the base recipe. Instinct itself must still be connected by the owner before a real
+Frisco cart run can be verified.
 
 ---
 

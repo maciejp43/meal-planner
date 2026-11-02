@@ -64,6 +64,21 @@ def main():
     result=A.shopping(d,unknown)
     assert any(i['ingredient']=='Płatki' and i['buy'] is None for i in result['online'])
     assert any(i['ingredient']=='Kefir' and i['buy']==50 for i in result['online'])
+    # A user's answer can resolve missing quantities in a saved plan without editing the base recipe.
+    unknown['entries'][0].update(ingredient_amounts={'Płatki':{'amount':80,'unit':'g'}},quantities_confirmed_by_user=True)
+    assert A.shopping(d,unknown)['ready']
+    assert next(i for i in A.shopping(d,unknown)['online'] if i['ingredient']=='Płatki')['buy']==80
+    assert d['week.json']['recipes'][1]['ingredients'][0]['amount'] is None
+    unconfirmed=copy.deepcopy(unknown);unconfirmed['entries'][0]['quantities_confirmed_by_user']=False
+    rejected(d,'confirmation_required',lambda:A.shopping(d,unconfirmed))
+    resolved=fixture();resolved['week.json']['recipes'][1]['yield']=None
+    resolved_plan=copy.deepcopy(unknown);resolved_plan['entries'][0]['recipe_servings']=2
+    write(resolved,'plans/save',plan=resolved_plan)
+    write(resolved,'purchases/record',items=[product('Płatki','g',500),product('Kefir','ml',1000)],confirmed_by_user=True)
+    write(resolved,'cooking/record',plan_id='four-days',entry_id='meal-0')
+    assert P.stock(resolved['pantry.json'])[('Płatki','g')]==460
+    assert P.stock(resolved['pantry.json'])[('Kefir','ml')]==975
+    assert resolved[A.STATE]['plans']['four-days']['entries'][0]['ingredient_amounts']['Płatki']['amount']==80
     # Orders offset shopping but cannot be cooked until received.
     items=[product('Masło orzechowe','g',500),product('Kefir','ml',1000),product('Truskawki','g',500)]
     rejected(d,'personal_item',lambda:write(d,'orders/record',order_id='bad',items=[product('Maliny','g',500)],confirmed_by_user=True))

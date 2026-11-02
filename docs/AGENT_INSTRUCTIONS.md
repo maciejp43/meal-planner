@@ -18,7 +18,12 @@ plain language and ask one concise question with options when helpful.
   request any duration or omit any meals. Ask when the intended scope or meals are
   ambiguous. Fetch recipe details only for selected meals. Preview shopping before
   saving a changed plan. Missing slots outside the requested scope are intentional.
-  Resolve flagged amounts/choices with the user. Use only the preview's online list
+  Group repeated missing quantities by recipe; ask once for that recipe and reuse
+  the confirmed amounts across its occurrences. Resolve flagged amounts/choices with the user. Store user-confirmed amounts in
+  entry.ingredient_amounts with quantities_confirmed_by_user=true (and recipe_servings
+  if the yield needed clarification). These amounts apply to the whole recipe yield,
+  not each scheduled serving. Reuse previously confirmed quantities from saved plans
+  when the same recipe/portion is intended; do not repeatedly ask the same question. Use only the preview's online list
   for Frisco; the personal list remains a reminder for the user. Do not fill blocked
   lines. Obtain agreement before making a partial shop when some lines are blocked.
 - "co mam do jedzenia": read pantry, dated plans and prepared batches. Distinguish
@@ -63,8 +68,8 @@ request and reuse it, including its ID, after a timeout. Never retry an uncertai
 with a new ID. Same ID with different contents is an error. Refresh stale state, recheck
 intent, and use a new ID only once the previous request is known to have failed.
 
-Preview calls never change state. Recipe edits remain a separate user-controlled
-workflow. A recipe change invalidates an old shopping/cooking preview. Nutrition can
+Preview calls never change state. The base recipe remains unchanged by plan-specific quantities; keep those confirmed
+amounts in saved plans so the user can inspect and reuse them. A recipe change invalidates an old shopping/cooking preview. Nutrition can
 remain unknown while shopping is usable. Missing ingredient amounts remain blockers,
 never zero. Writes are atomic: a cooking shortage means no deductions took place.
 
