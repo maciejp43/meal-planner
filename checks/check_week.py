@@ -106,7 +106,18 @@ def sourced_seed():
     assert summary['average']['iodine_ug']['value'] is None
     old={d['id'] for d in json.loads((ROOT/'data/menu.json').read_text())['dishes']}
     assert old == {r['legacy_dish_id'] for r in doc['recipes'] if r.get('legacy_dish_id')}
-    assert sum(r.get('recipe_status') == 'draft' for r in doc['recipes']) == 21
+    assert sum(r.get('recipe_status') == 'draft' for r in doc['recipes']) == 8
+    from collections import Counter
+    counts = {slot: Counter(e['recipe_id'] for day in doc['days'] for e in day if e['slot']==slot)
+              for slot in ('breakfast','snack','dinner')}
+    assert sorted(counts['breakfast'].values()) == [1,2,2,2]
+    assert sorted(counts['dinner'].values()) == [2,2,3]
+    assert list(counts['snack'].values()) == [7]
+    eggs = next(r for r in doc['recipes'] if r['name'].startswith('Jajecznica'))
+    assert counts['breakfast'][eggs['id']] == 1
+    assert next(i for i in eggs['ingredients'] if i['name']=='Jaja')['amount'] == 5
+    skyr = next(r for r in doc['recipes'] if r['id']=='dinner-skyr-z-orzechami-i-mrozonymi-owocami')
+    assert counts['dinner'][skyr['id']] == 3
 
 
 def http_flow():

@@ -23,6 +23,15 @@ lunch entries, real pantry products/preferences/minimums, and all retained photo
 Verify partial draft quantities, unknown nutrition and unresolved alternatives, and
 save/reload without losing quantities. Inspect the live menu, shake details and pantry.
 
+Verified 2026-11-02: live readback has 4 breakfast recipes, 1 shake, 3 dinners and
+6 unchanged lunches; all requested weekly frequencies pass. Fixed pantry definitions
+reduced from 46 to 23, preserving products, purchase preferences, minima and aliases.
+Production recipe details show the supplied quantities and 50 g estimate. Browser
+edit/save/reload on isolated data preserves every ingredient field. Live pantry and
+weekly shopping checked; fruit remains an unresolved choice. All 19 checks pass
+(including reruns after updating the obsolete 21-draft assertion and committing the
+intentional pantry update required by the staged-cart guard).
+
 ---
 
 # Remembered sign-in and login-loop fix (2026-11-02)
