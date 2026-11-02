@@ -1,5 +1,5 @@
 {
-  "breakfast-owsianka-nocna-ze-skyrem-bananem-i-maslem-orzechowym": {
+  "breakfast-owsianka-z-orzechami-i-bananem": {
     "path": "site/img/illustrative/breakfast-owsianka-nocna-ze-skyrem-bananem-i-maslem-orzechowym.jpg",
     "illustrative": true,
     "generation_tool": "imagegen",
@@ -11,17 +11,11 @@
     "generation_tool": "imagegen",
     "generation_prompt": "Use case: photorealistic-natural. Create a single illustrative food photograph for a personal meal-planner recipe card. Subject: Soft scrambled eggs on toast, with fresh tomato and cucumber on a plate. Natural home meal, soft window light, neutral pale kitchen table, overhead three-quarter framing, appetizing realistic textures. Entire dish or glass centered with modest margin, landscape 4:3 framing. One meal only. No text, labels, logos, borders or collage. This is an illustrative placeholder, not an exact recipe photo."
   },
-  "breakfast-skyr-z-musli-owocami-jagodowymi-i-orzechami": {
-    "path": "site/img/illustrative/breakfast-skyr-z-musli-owocami-jagodowymi-i-orzechami.jpg",
+  "breakfast-wrap-z-kurczakiem-serkiem-i-warzywami": {
+    "path": "site/img/illustrative/breakfast-wrap-z-kurczakiem-serkiem-i-warzywami.jpg",
     "illustrative": true,
     "generation_tool": "imagegen",
-    "generation_prompt": "Use case: photorealistic-natural. Create a single illustrative food photograph for a personal meal-planner recipe card. Subject: A bowl of thick white skyr with muesli, mixed berries and walnuts. Natural home meal, soft window light, neutral pale kitchen table, overhead three-quarter framing, appetizing realistic textures. Entire dish or glass centered with modest margin, landscape 4:3 framing. One meal only. No text, labels, logos, borders or collage. This is an illustrative placeholder, not an exact recipe photo."
-  },
-  "breakfast-twarog-ze-szczypiorkiem-i-rzodkiewka-pieczywo-i-owoc": {
-    "path": "site/img/illustrative/breakfast-twarog-ze-szczypiorkiem-i-rzodkiewka-pieczywo-i-owoc.jpg",
-    "illustrative": true,
-    "generation_tool": "imagegen",
-    "generation_prompt": "Use case: photorealistic-natural. Create a single illustrative food photograph for a personal meal-planner recipe card. Subject: Polish twarog fresh curd cheese mixed with chives and chopped radishes in a small bowl, bread slices and an apple alongside. Natural home meal, soft window light, neutral pale kitchen table, overhead three-quarter framing, appetizing realistic textures. Entire dish or glass centered with modest margin, landscape 4:3 framing. One meal only. No text, labels, logos, borders or collage. This is an illustrative placeholder, not an exact recipe photo."
+    "generation_prompt": "Use case: photorealistic-natural. Create a single illustrative food photograph for a personal meal-planner recipe card. Subject: A tortilla wrap with chicken breast, cream cheese, lettuce and tomato, cut in half showing its filling. Natural home meal, soft window light, neutral pale kitchen table, overhead three-quarter framing, appetizing realistic textures. Entire dish or glass centered with modest margin, landscape 4:3 framing. One meal only. No text, labels, logos, borders or collage. This is an illustrative placeholder, not an exact recipe photo."
   },
   "breakfast-kanapki-z-hummusem-serem-i-warzywami": {
     "path": "site/img/illustrative/breakfast-kanapki-z-hummusem-serem-i-warzywami.jpg",
@@ -29,83 +23,17 @@
     "generation_tool": "imagegen",
     "generation_prompt": "Use case: photorealistic-natural. Create a single illustrative food photograph for a personal meal-planner recipe card. Subject: Open-faced wholegrain bread sandwiches spread with hummus, slices of yellow cheese, tomato and cucumber. Natural home meal, soft window light, neutral pale kitchen table, overhead three-quarter framing, appetizing realistic textures. Entire dish or glass centered with modest margin, landscape 4:3 framing. One meal only. No text, labels, logos, borders or collage. This is an illustrative placeholder, not an exact recipe photo."
   },
-  "breakfast-wrap-z-kurczakiem-serkiem-i-warzywami": {
-    "path": "site/img/illustrative/breakfast-wrap-z-kurczakiem-serkiem-i-warzywami.jpg",
-    "illustrative": true,
-    "generation_tool": "imagegen",
-    "generation_prompt": "Use case: photorealistic-natural. Create a single illustrative food photograph for a personal meal-planner recipe card. Subject: A tortilla wrap with chicken breast, cream cheese, lettuce and tomato, cut in half showing its filling. Natural home meal, soft window light, neutral pale kitchen table, overhead three-quarter framing, appetizing realistic textures. Entire dish or glass centered with modest margin, landscape 4:3 framing. One meal only. No text, labels, logos, borders or collage. This is an illustrative placeholder, not an exact recipe photo."
-  },
-  "breakfast-tosty-z-lososiem-wedzonym-i-serkiem-wiejskim": {
-    "path": "site/img/illustrative/breakfast-tosty-z-lososiem-wedzonym-i-serkiem-wiejskim.jpg",
-    "illustrative": true,
-    "generation_tool": "imagegen",
-    "generation_prompt": "Use case: photorealistic-natural. Create a single illustrative food photograph for a personal meal-planner recipe card. Subject: Two toasts topped with cottage cheese, smoked salmon, cucumber slices and dill. Natural home meal, soft window light, neutral pale kitchen table, overhead three-quarter framing, appetizing realistic textures. Entire dish or glass centered with modest margin, landscape 4:3 framing. One meal only. No text, labels, logos, borders or collage. This is an illustrative placeholder, not an exact recipe photo."
-  },
-  "snack-shake-truskawkowo-bananowy": {
+  "snack-shake-kefirowy-z-maslem-orzechowym": {
     "path": "site/img/illustrative/snack-shake-truskawkowo-bananowy.jpg",
     "illustrative": true,
     "generation_tool": "imagegen",
     "generation_prompt": "Use case: photorealistic-natural. Create a single illustrative food photograph for a personal meal-planner recipe card. Subject: A single glass of pink strawberry and banana smoothie with a few strawberries and banana slices beside it. Natural home meal, soft window light, neutral pale kitchen table, overhead three-quarter framing, appetizing realistic textures. Entire dish or glass centered with modest margin, landscape 4:3 framing. One meal only. No text, labels, logos, borders or collage. This is an illustrative placeholder, not an exact recipe photo."
   },
-  "snack-shake-borowkowo-owsiany": {
-    "path": "site/img/illustrative/snack-shake-borowkowo-owsiany.jpg",
-    "illustrative": true,
-    "generation_tool": "imagegen",
-    "generation_prompt": "Use case: photorealistic-natural. Create a single illustrative food photograph for a personal meal-planner recipe card. Subject: A single glass of purple blueberry and oat smoothie with blueberries and a few oat flakes beside it. Natural home meal, soft window light, neutral pale kitchen table, overhead three-quarter framing, appetizing realistic textures. Entire dish or glass centered with modest margin, landscape 4:3 framing. One meal only. No text, labels, logos, borders or collage. This is an illustrative placeholder, not an exact recipe photo."
-  },
-  "snack-shake-bananowy-z-maslem-orzechowym": {
-    "path": "site/img/illustrative/snack-shake-bananowy-z-maslem-orzechowym.jpg",
-    "illustrative": true,
-    "generation_tool": "imagegen",
-    "generation_prompt": "Use case: photorealistic-natural. Create a single illustrative food photograph for a personal meal-planner recipe card. Subject: A single glass of creamy beige banana peanut butter smoothie with banana slices and a small spoon of peanut butter beside it. Natural home meal, soft window light, neutral pale kitchen table, overhead three-quarter framing, appetizing realistic textures. Entire dish or glass centered with modest margin, landscape 4:3 framing. One meal only. No text, labels, logos, borders or collage. This is an illustrative placeholder, not an exact recipe photo."
-  },
-  "snack-shake-mango-limonka": {
-    "path": "site/img/illustrative/snack-shake-mango-limonka.jpg",
-    "illustrative": true,
-    "generation_tool": "imagegen",
-    "generation_prompt": "Use case: photorealistic-natural. Create a single illustrative food photograph for a personal meal-planner recipe card. Subject: A single glass of golden mango lime smoothie with mango cubes and a lime wedge beside it. Natural home meal, soft window light, neutral pale kitchen table, overhead three-quarter framing, appetizing realistic textures. Entire dish or glass centered with modest margin, landscape 4:3 framing. One meal only. No text, labels, logos, borders or collage. This is an illustrative placeholder, not an exact recipe photo."
-  },
-  "snack-shake-czekoladowo-bananowy": {
-    "path": "site/img/illustrative/snack-shake-czekoladowo-bananowy.jpg",
-    "illustrative": true,
-    "generation_tool": "imagegen",
-    "generation_prompt": "Use case: photorealistic-natural. Create a single illustrative food photograph for a personal meal-planner recipe card. Subject: A single glass of chocolate banana smoothie, cocoa brown, with banana slices and a little cocoa powder beside it. Natural home meal, soft window light, neutral pale kitchen table, overhead three-quarter framing, appetizing realistic textures. Entire dish or glass centered with modest margin, landscape 4:3 framing. One meal only. No text, labels, logos, borders or collage. This is an illustrative placeholder, not an exact recipe photo."
-  },
-  "dinner-wrap-z-kurczakiem-i-sosem-jogurtowo-czosnkowym": {
-    "path": "site/img/illustrative/dinner-wrap-z-kurczakiem-i-sosem-jogurtowo-czosnkowym.jpg",
-    "illustrative": true,
-    "generation_tool": "imagegen",
-    "generation_prompt": "Use case: photorealistic-natural. Create a single illustrative food photograph for a personal meal-planner recipe card. Subject: A tortilla wrap filled with chicken, lettuce and vegetables, with yogurt garlic sauce, cut in half on a plate. Natural home meal, soft window light, neutral pale kitchen table, overhead three-quarter framing, appetizing realistic textures. Entire dish or glass centered with modest margin, landscape 4:3 framing. One meal only. No text, labels, logos, borders or collage. This is an illustrative placeholder, not an exact recipe photo."
-  },
-  "snack-shake-malinowo-waniliowy": {
-    "path": "site/img/illustrative/snack-shake-malinowo-waniliowy.jpg",
-    "illustrative": true,
-    "generation_tool": "imagegen",
-    "generation_prompt": "Use case: photorealistic-natural. Create a single illustrative food photograph for a personal meal-planner recipe card. Subject: A single glass of pink raspberry vanilla smoothie with raspberries beside it. Natural home meal, soft window light, neutral pale kitchen table, overhead three-quarter framing, appetizing realistic textures. Entire dish or glass centered with modest margin, landscape 4:3 framing. One meal only. No text, labels, logos, borders or collage. This is an illustrative placeholder, not an exact recipe photo."
-  },
-  "dinner-skyr-z-bananem-owocami-platkami-i-maslem-orzechowym": {
+  "dinner-skyr-z-orzechami-i-mrozonymi-owocami": {
     "path": "site/img/illustrative/dinner-skyr-z-bananem-owocami-platkami-i-maslem-orzechowym.jpg",
     "illustrative": true,
     "generation_tool": "imagegen",
     "generation_prompt": "Use case: photorealistic-natural. Create a single illustrative food photograph for a personal meal-planner recipe card. Subject: A bowl of thick plain skyr with sliced banana, berries, oat flakes and a spoonful of peanut butter. Natural home meal, soft window light, neutral pale kitchen table, overhead three-quarter framing, appetizing realistic textures. Entire dish or glass centered with modest margin, landscape 4:3 framing. One meal only. No text, labels, logos, borders or collage. This is an illustrative placeholder, not an exact recipe photo."
-  },
-  "dinner-serek-wiejski-z-chlebem-zytnim-i-warzywami": {
-    "path": "site/img/illustrative/dinner-serek-wiejski-z-chlebem-zytnim-i-warzywami.jpg",
-    "illustrative": true,
-    "generation_tool": "imagegen",
-    "generation_prompt": "Use case: photorealistic-natural. Create a single illustrative food photograph for a personal meal-planner recipe card. Subject: A bowl of cottage cheese with rye bread slices, cucumber and tomato alongside. Natural home meal, soft window light, neutral pale kitchen table, overhead three-quarter framing, appetizing realistic textures. Entire dish or glass centered with modest margin, landscape 4:3 framing. One meal only. No text, labels, logos, borders or collage. This is an illustrative placeholder, not an exact recipe photo."
-  },
-  "snack-shake-ananasowo-kokosowy": {
-    "path": "site/img/illustrative/snack-shake-ananasowo-kokosowy.jpg",
-    "illustrative": true,
-    "generation_tool": "imagegen",
-    "generation_prompt": "Use case: photorealistic-natural. Create a single illustrative food photograph for a personal meal-planner recipe card. Subject: A single glass of creamy pale yellow pineapple coconut smoothie with pineapple pieces and coconut flakes beside it. Natural home meal, soft window light, neutral pale kitchen table, overhead three-quarter framing, appetizing realistic textures. Entire dish or glass centered with modest margin, landscape 4:3 framing. One meal only. No text, labels, logos, borders or collage. This is an illustrative placeholder, not an exact recipe photo."
-  },
-  "dinner-salatka-z-tunczykiem-i-biala-fasola-pieczywo": {
-    "path": "site/img/illustrative/dinner-salatka-z-tunczykiem-i-biala-fasola-pieczywo.jpg",
-    "illustrative": true,
-    "generation_tool": "imagegen",
-    "generation_prompt": "Use case: photorealistic-natural. Create a single illustrative food photograph for a personal meal-planner recipe card. Subject: A simple tuna and white bean salad with tomato and greens, slices of bread alongside. Natural home meal, soft window light, neutral pale kitchen table, overhead three-quarter framing, appetizing realistic textures. Entire dish or glass centered with modest margin, landscape 4:3 framing. One meal only. No text, labels, logos, borders or collage. This is an illustrative placeholder, not an exact recipe photo."
   },
   "dinner-kanapki-z-hummusem-i-warzywami": {
     "path": "site/img/illustrative/dinner-kanapki-z-hummusem-i-warzywami.jpg",
@@ -113,16 +41,10 @@
     "generation_tool": "imagegen",
     "generation_prompt": "Use case: photorealistic-natural. Create a single illustrative food photograph for a personal meal-planner recipe card. Subject: Open-faced bread sandwiches with hummus, sliced cucumber, tomato and salad leaves. No cheese. Natural home meal, soft window light, neutral pale kitchen table, overhead three-quarter framing, appetizing realistic textures. Entire dish or glass centered with modest margin, landscape 4:3 framing. One meal only. No text, labels, logos, borders or collage. This is an illustrative placeholder, not an exact recipe photo."
   },
-  "dinner-kanapki-z-mozzarella-pomidorem-i-pesto": {
-    "path": "site/img/illustrative/dinner-kanapki-z-mozzarella-pomidorem-i-pesto.jpg",
+  "dinner-wrap-z-kurczakiem-i-sosem-jogurtowo-czosnkowym": {
+    "path": "site/img/illustrative/dinner-wrap-z-kurczakiem-i-sosem-jogurtowo-czosnkowym.jpg",
     "illustrative": true,
     "generation_tool": "imagegen",
-    "generation_prompt": "Use case: photorealistic-natural. Create a single illustrative food photograph for a personal meal-planner recipe card. Subject: Open-faced sandwiches with fresh mozzarella, tomato slices and green basil pesto. Natural home meal, soft window light, neutral pale kitchen table, overhead three-quarter framing, appetizing realistic textures. Entire dish or glass centered with modest margin, landscape 4:3 framing. One meal only. No text, labels, logos, borders or collage. This is an illustrative placeholder, not an exact recipe photo."
-  },
-  "dinner-jogurt-z-jablkiem-cynamonem-orzechami-i-musli": {
-    "path": "site/img/illustrative/dinner-jogurt-z-jablkiem-cynamonem-orzechami-i-musli.jpg",
-    "illustrative": true,
-    "generation_tool": "imagegen",
-    "generation_prompt": "Use case: photorealistic-natural. Create a single illustrative food photograph for a personal meal-planner recipe card. Subject: A bowl of thick plain yogurt with chopped apple, cinnamon, walnuts and muesli. Natural home meal, soft window light, neutral pale kitchen table, overhead three-quarter framing, appetizing realistic textures. Entire dish or glass centered with modest margin, landscape 4:3 framing. One meal only. No text, labels, logos, borders or collage. This is an illustrative placeholder, not an exact recipe photo."
+    "generation_prompt": "Use case: photorealistic-natural. Create a single illustrative food photograph for a personal meal-planner recipe card. Subject: A tortilla wrap filled with chicken, lettuce and vegetables, with yogurt garlic sauce, cut in half on a plate. Natural home meal, soft window light, neutral pale kitchen table, overhead three-quarter framing, appetizing realistic textures. Entire dish or glass centered with modest margin, landscape 4:3 framing. One meal only. No text, labels, logos, borders or collage. This is an illustrative placeholder, not an exact recipe photo."
   }
 }

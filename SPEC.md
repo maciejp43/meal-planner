@@ -1,3 +1,30 @@
+# Simplified repeating meals (2026-11-02)
+
+Supersedes the seven distinct meals per tab. Breakfasts: eggs once (5 eggs), chicken
+wrap twice, hummus sandwiches twice, oatmeal with nuts and banana twice. Dinners:
+skyr with nuts and frozen fruit three times, hummus sandwiches twice, chicken wrap
+twice. Keep the existing extras in wraps, sandwiches and oatmeal. Shake daily:
+2 big spoons of peanut butter (user estimate 50 g), 1/3 litre kefir, about 100 g
+frozen fruit chosen from strawberries, blueberries or raspberries. Preserve lunches.
+
+Keep unfinished recipes as drafts. Store and display supplied quantities and estimate
+labels; never infer missing nutrition or portions. Draft shopping can use explicit
+amounts in g/ml/szt; unresolved fruit choices must remain incomplete, never require
+100 g of every alternative or bypass an alternative's purchasing preference.
+Editing an unchanged ingredient in a draft must preserve its quantity metadata.
+
+Trim visible fixed pantry definitions to retained ingredients and the three frozen
+fruit options. Preserve actual product counts, purchasing choices, aliases and existing
+explicit minimums; no invented stock or targets. Removed fixed definitions become
+unlisted, so any real stock remains visible as temporary stock. Keep photo badges.
+
+Acceptance: assert weekly frequencies, supplied quantities/estimate labels, preserved
+lunch entries, real pantry products/preferences/minimums, and all retained photo paths.
+Verify partial draft quantities, unknown nutrition and unresolved alternatives, and
+save/reload without losing quantities. Inspect the live menu, shake details and pantry.
+
+---
+
 # Remembered sign-in and login-loop fix (2026-11-02)
 
 A successful Google sign-in must remain authenticated on the next request and after

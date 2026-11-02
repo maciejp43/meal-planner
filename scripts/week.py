@@ -99,6 +99,17 @@ def validate(doc, foods):
                 string(ing.get('name'), 'Składnik', 200)
                 if ing.get('grams') is not None:
                     number(ing['grams'], 'Masa', 0.01, 100000)
+                if ing.get('amount') is not None:
+                    number(ing['amount'], 'Ilość', 0.01, 100000)
+                    if ing.get('unit') not in ('g', 'ml', 'szt'):
+                        raise WeekError('Nieprawidłowa jednostka składnika.')
+                if ing.get('quantity_note') is not None:
+                    string(ing['quantity_note'], 'Opis ilości', 300)
+                if ing.get('choices') is not None:
+                    if not isinstance(ing['choices'], list) or not 1 <= len(ing['choices']) <= 20:
+                        raise WeekError('Nieprawidłowe zamienniki.')
+                    for choice in ing['choices']:
+                        string(choice, 'Zamiennik', 200)
                 if ing.get('food_id') is not None and ing['food_id'] not in foods:
                     raise WeekError('Nieznane źródło składnika.')
             continue
@@ -201,17 +212,21 @@ def summarize(doc, foods, pantry, menu=None):
                                for c in dish['components'] for i in c['ingredients']]
                 batch_yield = dish['portions']
             else:
-                ingredients = [{'name': i['name'], 'amount': None if recipe.get('recipe_status') == 'draft' else i['grams'],
-                                'unit': 'g', 'shop': i.get('shop')} for i in recipe['ingredients']]
+                ingredients = [{'name': i['name'],
+                                'amount': (i.get('amount', i.get('grams')) if recipe.get('recipe_status') == 'draft' else i['grams']),
+                                'unit': i.get('unit', 'g') if recipe.get('recipe_status') == 'draft' else 'g',
+                                'choices': i.get('choices'), 'shop': i.get('shop')} for i in recipe['ingredients']]
                 batch_yield = recipe.get('yield') or 1
             for ing in ingredients:
                 name = pantry_model.key_for(pantry, ing['name'])
                 key = (name, ing['unit'])
                 line = shopping.setdefault(key, {'name': name, 'unit': ing['unit'], 'shop': ing.get('shop'),
                                                   'amount': 0, 'missing': False})
-                if ing['amount'] is None:
+                if ing.get('choices'):
+                    line['choice_required'] = True
+                if ing['amount'] is None or ing.get('choices'):
                     line['missing'] = True
-                else:
+                if ing['amount'] is not None:
                     line['amount'] += ing['amount'] / batch_yield * entry['servings']
         occupied = {e['slot'] for e in entries}
         days.append({'name': DAYS[i], 'meals': meals,

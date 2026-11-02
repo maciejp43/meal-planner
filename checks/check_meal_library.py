@@ -103,8 +103,11 @@ def http():
             with urllib.request.urlopen(request) as response:return json.load(response)
         try:
             initial=req('week');doc=initial['document'];doc['recipes'][0]['name']='Owsianka — mój szkic'
+            doc['recipes'][0]['ingredients'][0].update(amount=50,unit='g',quantity_note='2 łyżki ≈ 50 g')
             req('week/save',{'document':doc})
-            assert req('week')['document']['recipes'][0]['name']=='Owsianka — mój szkic'
+            saved=req('week')['document']['recipes'][0]
+            assert saved['name']=='Owsianka — mój szkic'
+            assert saved['ingredients'][0]['amount']==50 and saved['ingredients'][0]['quantity_note']=='2 łyżki ≈ 50 g'
             p=req('pantry/add',{'name':'Real tomatoes','bought_against':'tomato','pack_size':250,'pack_unit':'g','qty':1})['item']
             req('pantry/preference',{'name':'tomato','buy_self':True})
             assert req('pantry')['staples'][0]['buy_self']
